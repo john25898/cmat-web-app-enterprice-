@@ -4,22 +4,14 @@ import { useState } from "react";
 import {
   Mail,
   ArrowRight,
-  UserCheck,
-  ShieldCheck,
-  Camera,
-  Eye,
   Clock,
   ClipboardCheck,
   Shield,
   KeyRound,
   Wallet,
+  ShieldCheck,
 } from "lucide-react";
-import {
-  authenticate,
-  type AuthUser,
-  type UserRole,
-  SECURED_ROLES,
-} from "@/lib/auth";
+import { authenticate, type AuthUser, type UserRole } from "@/lib/auth";
 import { pushStaffToBackend } from "@/lib/staffBackend";
 
 interface LoginPageProps {
@@ -33,34 +25,6 @@ const roles: {
   icon: React.ReactNode;
   color: string;
 }[] = [
-  {
-    value: "cmat_officer",
-    label: "CMAT Officer",
-    description: "Submit workplans & field reports",
-    icon: <UserCheck className="h-5 w-5" />,
-    color: "from-sky-500 to-blue-600",
-  },
-  {
-    value: "cmat_supervisor",
-    label: "CMAT Supervisor",
-    description: "Review & approve CMAT submissions",
-    icon: <ShieldCheck className="h-5 w-5" />,
-    color: "from-violet-500 to-purple-600",
-  },
-  {
-    value: "story_teller",
-    label: "Story Teller",
-    description: "Capture & share CHAK impact stories",
-    icon: <Camera className="h-5 w-5" />,
-    color: "from-teal-500 to-emerald-600",
-  },
-  {
-    value: "story_supervisor",
-    label: "Story Supervisor",
-    description: "Review & approve story submissions",
-    icon: <Eye className="h-5 w-5" />,
-    color: "from-amber-500 to-orange-600",
-  },
   {
     value: "staff",
     label: "Staff",
@@ -123,37 +87,18 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       return;
     }
 
-    // Secured roles (staff, in-charge, county rep, HR) require real credentials
-    if (SECURED_ROLES.includes(selectedRole)) {
-      const user = authenticate(email, password);
-      if (!user) {
-        setError(
-          "Invalid username or password. Check your credentials or contact Program HR.",
-        );
-        return;
-      }
-      onLogin(user);
-      // Mirror the staff roster to the shared backend (HR dashboard reads it).
-      // Fire-and-forget; login itself is completely unaffected.
-      pushStaffToBackend();
+    // Every role is credential-backed. The selected card is a hint only —
+    // the real role, facility and county are resolved from the account.
+    const user = authenticate(email, password);
+    if (!user) {
+      setError(
+        "Invalid username or password. Check your credentials or contact Program HR.",
+      );
       return;
     }
-
-    // Legacy demo roles: accept any email/password
-    const user: AuthUser = {
-      email: email.trim().toLowerCase(),
-      name: email
-        .split("@")[0]
-        .replace(/[._]/g, " ")
-        .replace(/\b\w/g, (c) => c.toUpperCase()),
-      role: selectedRole,
-      facility: "",
-      county: "",
-      jobTitle: "",
-      phone: "",
-    };
     onLogin(user);
-    // Mirror the staff roster (same as above — safe to run for any role).
+    // Mirror the staff roster to the shared backend (HR dashboard reads it).
+    // Fire-and-forget; login itself is completely unaffected.
     pushStaffToBackend();
   };
 
@@ -166,10 +111,10 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             <span className="text-xl font-bold text-white">CH</span>
           </div>
           <h1 className="text-3xl font-bold text-gray-900">
-            CHAK Field Portal
+            CHAK Timesheet Portal
           </h1>
           <p className="mt-2 text-sm text-gray-500">
-            CMAT Operations &amp; Story Content &amp; Staff Timesheets
+            Staff Timesheets, Leave &amp; Approvals
           </p>
         </div>
 
@@ -309,8 +254,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             </button>
           </form>
 
-          {/* Credential hint for secured roles */}
-          {selectedRole && SECURED_ROLES.includes(selectedRole) && (
+          {/* Credential hint */}
+          {selectedRole && (
             <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
               <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
               <p className="text-xs leading-relaxed text-amber-800">

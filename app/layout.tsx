@@ -7,9 +7,9 @@ const inter = Inter({ subsets: ["latin"] });
 const caveat = Caveat({ subsets: ["latin"], variable: "--font-caveat" });
 
 export const metadata: Metadata = {
-  title: "CHAK Story & Content Capture",
+  title: "CHAK Timesheet Portal",
   description:
-    "CHAK Story and Content Capture Tool — Share impactful stories from the field",
+    "CHAK staff timesheet capture, leave requests and multi-level approval workflow",
   generator: "v0.app",
   icons: {
     icon: [

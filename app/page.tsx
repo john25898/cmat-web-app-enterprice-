@@ -2,10 +2,6 @@
 
 import { useEffect, useState } from "react";
 import LoginPage from "@/components/LoginPage";
-import CHAKStoryCaptureTool from "@/components/CHAKStoryCaptureTool";
-import EmployeeDashboard from "@/components/EmployeeDashboard";
-import SupervisorDashboard from "@/components/SupervisorDashboard";
-import StorySupervisorDashboard from "@/components/StorySupervisorDashboard";
 import StaffTimesheetDashboard from "@/components/StaffTimesheetDashboard";
 import FacilityInchargeDashboard from "@/components/FacilityInchargeDashboard";
 import CountyRepDashboard from "@/components/CountyRepDashboard";
@@ -67,28 +63,7 @@ export default function Home() {
     return <LoginPage onLogin={handleLogin} />;
   }
 
-  const userEmail = user.email;
-
   switch (user.role) {
-    case "cmat_officer":
-      return (
-        <EmployeeDashboard userEmail={userEmail} onLogout={handleLogout} />
-      );
-    case "cmat_supervisor":
-      return (
-        <SupervisorDashboard userEmail={userEmail} onLogout={handleLogout} />
-      );
-    case "story_teller":
-      return (
-        <CHAKStoryCaptureTool userEmail={userEmail} onLogout={handleLogout} />
-      );
-    case "story_supervisor":
-      return (
-        <StorySupervisorDashboard
-          userEmail={userEmail}
-          onLogout={handleLogout}
-        />
-      );
     case "staff":
       return <StaffTimesheetDashboard user={user} onLogout={handleLogout} />;
     case "facility_incharge":
@@ -100,8 +75,7 @@ export default function Home() {
     case "finance":
       return <FinanceDashboard user={user} onLogout={handleLogout} />;
     default:
-      return (
-        <CHAKStoryCaptureTool userEmail={userEmail} onLogout={handleLogout} />
-      );
+      // Unknown or stale role in localStorage — fall back to the login screen.
+      return <LoginPage onLogin={handleLogin} />;
   }
 }

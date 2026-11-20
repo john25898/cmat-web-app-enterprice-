@@ -1,10 +1,12 @@
 import usersData from "@/data/users.json";
 
+/**
+ * CHAK Timesheet Portal roles.
+ *
+ * The CMAT and Story roles that used to live here have been moved to their own
+ * repository (github.com/john25898/CMAT). This app is now timesheets only.
+ */
 export type UserRole =
-  | "cmat_officer"
-  | "cmat_supervisor"
-  | "story_teller"
-  | "story_supervisor"
   | "staff"
   | "facility_incharge"
   | "county_rep"
@@ -43,14 +45,6 @@ export const SECURED_ROLES: UserRole[] = [
   "county_rep",
   "program_hr",
   "finance",
-];
-
-/** Roles that remain demo/legacy (any email accepted). */
-export const LEGACY_ROLES: UserRole[] = [
-  "cmat_officer",
-  "cmat_supervisor",
-  "story_teller",
-  "story_supervisor",
 ];
 
 /**
