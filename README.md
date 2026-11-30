@@ -10,7 +10,7 @@ Staff timesheet capture, leave requests and multi-level approval workflow for CH
 
 ## Roles
 
-There are five roles. Users sign in with **only their email and password** — there is no
+There are four roles. Users sign in with **only their email and password** — there is no
 role picker. The server looks up the account and derives the role, facility and county
 from it, so a person cannot claim a role they do not hold.
 
@@ -18,12 +18,11 @@ from it, so a person cannot claim a role they do not hold.
 | ---------------------- | ------------------------------------------------------------ |
 | **Staff**              | Fill in and submit daily/monthly timesheets, request leave   |
 | **Facility In-Charge** | Review and first-level approve timesheets for their facility |
-| **County Rep**         | County-level review and approval                             |
 | **Program HR**         | Final approval, employee master data and HR change requests  |
 | **Finance**            | Payroll-facing view of approved timesheets                   |
 
 Role definitions live in `lib/auth.ts` (`UserRole`, `SECURED_ROLES`, `ROLE_LABELS`).
-The 264 credentials live in `data/users.json`; `data/roster.json` is a client-safe
+The 259 credentials live in `data/users.json`; `data/roster.json` is a client-safe
 mirror of the same people **without** any password material.
 
 ---
@@ -217,7 +216,6 @@ components/
   LoginPage.tsx                 email + password sign-in form
   StaffTimesheetDashboard.tsx   staff entry, submit, leave requests
   FacilityInchargeDashboard.tsx facility-level review and approval
-  CountyRepDashboard.tsx        county-level review and approval
   ProgramHRDashboard.tsx        final approval, employee master data
   FinanceDashboard.tsx          approved-timesheet / payroll view
   TimesheetReadOnlyView.tsx     shared read-only timesheet renderer

@@ -162,7 +162,7 @@ def main():
         used_passwords.add(p)
         return p
 
-    # Facility In-Charges: one per unique facility, linked to its county (and thus its County Rep)
+    # Facility In-Charges: one per unique facility, linked to its county
     facilities = sorted({u["facility"] for u in users.values()})
     for facility in facilities:
         base = slugify(f"incharge {facility}")
@@ -175,22 +175,6 @@ def main():
             "facility": facility,
             "county": facility_county.get(facility, ""),
             "jobTitle": "Facility In-Charge",
-            "phone": "",
-        }
-
-    # County Reps: one per unique county
-    counties = sorted({u["county"] for u in users.values() if u["county"]})
-    for county in counties:
-        base = slugify(f"countyrep {county}")
-        email = f"{base}@chak.org"
-        users[email] = {
-            "email": email,
-            "password": password_for(email),
-            "role": "county_rep",
-            "name": "County Representative",
-            "facility": "",
-            "county": county,
-            "jobTitle": "County Representative",
             "phone": "",
         }
 
@@ -210,7 +194,6 @@ def main():
     demo = {
         "staff@chak.org": {"role": "staff", "name": "Staff", "facility": "Main Facility", "county": "Nairobi", "jobTitle": "Medical Officer"},
         "incharge@chak.org": {"role": "facility_incharge", "name": "Facility In-Charge", "facility": "Main Facility", "county": "Nairobi", "jobTitle": "Facility In-Charge"},
-        "countyrep@chak.org": {"role": "county_rep", "name": "County Rep", "facility": "", "county": "Embu", "jobTitle": "County Representative"},
     }
     for email, info in demo.items():
         if email not in users:
@@ -257,10 +240,6 @@ def main():
     for u in users.values():
         if u["role"] == "facility_incharge":
             print(f"  {u['email']} / {u['password']} (In-Charge: {u['facility']})")
-            break
-    for u in users.values():
-        if u["role"] == "county_rep":
-            print(f"  {u['email']} / {u['password']} (County Rep: {u['county']})")
             break
     print(f"  hr@chak.org / {users['hr@chak.org']['password']} (Program HR)")
 

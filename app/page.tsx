@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import LoginPage from "@/components/LoginPage";
 import StaffTimesheetDashboard from "@/components/StaffTimesheetDashboard";
 import FacilityInchargeDashboard from "@/components/FacilityInchargeDashboard";
-import CountyRepDashboard from "@/components/CountyRepDashboard";
 import ProgramHRDashboard from "@/components/ProgramHRDashboard";
 import FinanceDashboard from "@/components/FinanceDashboard";
 import { type AuthUser } from "@/lib/auth";
@@ -67,8 +66,6 @@ export default function Home() {
       return <StaffTimesheetDashboard user={user} onLogout={handleLogout} />;
     case "facility_incharge":
       return <FacilityInchargeDashboard user={user} onLogout={handleLogout} />;
-    case "county_rep":
-      return <CountyRepDashboard user={user} onLogout={handleLogout} />;
     case "program_hr":
       return <ProgramHRDashboard user={user} onLogout={handleLogout} />;
     case "finance":

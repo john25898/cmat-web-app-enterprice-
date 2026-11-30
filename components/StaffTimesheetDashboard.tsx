@@ -261,8 +261,9 @@ function statusColor(status: string) {
       return "bg-blue-100 text-blue-800 border-blue-200";
     case "facility_approved":
       return "bg-indigo-100 text-indigo-800 border-indigo-200";
+    // Legacy: records approved while the County Rep layer still existed.
     case "county_approved":
-      return "bg-teal-100 text-teal-800 border-teal-200";
+      return "bg-indigo-100 text-indigo-800 border-indigo-200";
     case "approved":
       return "bg-green-100 text-green-800 border-green-200";
     case "returned":
@@ -280,8 +281,9 @@ function statusLabel(status: string): string {
       return "Submitted";
     case "facility_approved":
       return "Facility Approved";
+    // Legacy: treated as still awaiting Program HR.
     case "county_approved":
-      return "County Approved";
+      return "Facility Approved";
     case "approved":
       return "Approved";
     case "returned":
@@ -525,7 +527,7 @@ export default function StaffTimesheetDashboard({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refreshLeaves]);
 
-  // Pull timesheet changes made by approvers (facility/county/HR) in the
+  // Pull timesheet changes made by approvers (facility/HR) in the
   // shared backend so the staff view stays in sync with approval status.
   useEffect(() => {
     let cancelled = false;
@@ -1618,20 +1620,18 @@ export default function StaffTimesheetDashboard({
                     <div className="p-5 space-y-5">
                       {/* ── Approval Progress Bar ── */}
                       {(() => {
-                        const levels = [
-                          "Facility In-Charge",
-                          "County Rep",
-                          "Program HR",
-                        ];
+                        // Two approvers: Facility In-Charge, then Program HR.
                         const approvedCount =
                           currentSubmission.status === "facility_approved"
                             ? 1
-                            : currentSubmission.status === "county_approved"
+                            : currentSubmission.status === "county_approved" ||
+                                currentSubmission.status === "approved"
                               ? 2
-                              : currentSubmission.status === "approved"
-                                ? 3
-                                : 0;
-                        const pct = Math.round((approvedCount / 3) * 100);
+                              : 0;
+                        const totalApprovals = 2;
+                        const pct = Math.round(
+                          (approvedCount / totalApprovals) * 100,
+                        );
                         return (
                           <div className="mb-2">
                             <div className="flex items-center justify-between mb-1.5">
@@ -1639,12 +1639,12 @@ export default function StaffTimesheetDashboard({
                                 Approval Progress
                               </span>
                               <span className="text-xs font-bold text-indigo-700">
-                                {approvedCount}/3 ({pct}%)
+                                {approvedCount}/{totalApprovals} ({pct}%)
                               </span>
                             </div>
                             <div className="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
                               <div
-                                className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-teal-500 to-green-500 transition-all duration-500"
+                                className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-green-500 transition-all duration-500"
                                 style={{ width: `${pct}%` }}
                               />
                             </div>
@@ -1656,25 +1656,16 @@ export default function StaffTimesheetDashboard({
                                     : ""
                                 }
                               >
-                                Facility
+                                Facility In-Charge
                               </span>
                               <span
                                 className={
                                   approvedCount >= 2
-                                    ? "text-teal-600 font-semibold"
-                                    : ""
-                                }
-                              >
-                                County
-                              </span>
-                              <span
-                                className={
-                                  approvedCount >= 3
                                     ? "text-green-600 font-semibold"
                                     : ""
                                 }
                               >
-                                HR
+                                Program HR
                               </span>
                             </div>
                           </div>
@@ -1733,62 +1724,6 @@ export default function StaffTimesheetDashboard({
                         </div>
                       </div>
 
-                      {/* County Rep Approval Row */}
-                      <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
-                        <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-                          <div>
-                            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                              County Rep Name
-                            </p>
-                            <p className="text-sm font-bold text-gray-900">
-                              {currentSubmission.countyRepName ||
-                                "County Representative"}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                              Designation
-                            </p>
-                            <p className="text-sm font-semibold text-gray-700">
-                              County Representative
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                              Comments
-                            </p>
-                            <p className="text-sm text-gray-700">
-                              {currentSubmission.countyRepComment || "—"}
-                            </p>
-                          </div>
-                          <div>
-                            <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                              Status
-                            </p>
-                            {currentSubmission.status === "county_approved" ||
-                            currentSubmission.status === "approved" ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs font-bold border border-green-200">
-                                <Check className="h-3 w-3" /> APPROVED
-                              </span>
-                            ) : currentSubmission.status === "returned" ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 text-red-800 px-3 py-1 text-xs font-bold border border-red-200">
-                                <X className="h-3 w-3" /> RETURNED
-                              </span>
-                            ) : currentSubmission.status ===
-                              "facility_approved" ? (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold border border-blue-200">
-                                <Clock className="h-3 w-3" /> AWAITING COUNTY
-                                REP
-                              </span>
-                            ) : (
-                              <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-bold border border-amber-200">
-                                <Clock className="h-3 w-3" /> PENDING
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-
                       {/* HR Officer Approval Row */}
                       <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
                         <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
@@ -1825,7 +1760,8 @@ export default function StaffTimesheetDashboard({
                                 <Check className="h-3 w-3" /> APPROVED
                               </span>
                             ) : currentSubmission.status ===
-                              "county_approved" ? (
+                                "facility_approved" ||
+                              currentSubmission.status === "county_approved" ? (
                               <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold border border-blue-200">
                                 <Clock className="h-3 w-3" /> AWAITING HR
                               </span>

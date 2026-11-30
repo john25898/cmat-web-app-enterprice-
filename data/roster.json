@@ -2549,46 +2549,6 @@
     "phone": "",
     "idNumber": ""
   },
-  "countyrep.embu@chak.org": {
-    "email": "countyrep.embu@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Embu",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": ""
-  },
-  "countyrep.meru@chak.org": {
-    "email": "countyrep.meru@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Meru",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": ""
-  },
-  "countyrep.nyandarua@chak.org": {
-    "email": "countyrep.nyandarua@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Nyandarua",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": ""
-  },
-  "countyrep.tharaka.nithi@chak.org": {
-    "email": "countyrep.tharaka.nithi@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Tharaka Nithi",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": ""
-  },
   "hr@chak.org": {
     "email": "hr@chak.org",
     "role": "program_hr",
@@ -2616,16 +2576,6 @@
     "facility": "Main Facility",
     "county": "Nairobi",
     "jobTitle": "Facility In-Charge",
-    "phone": "",
-    "idNumber": ""
-  },
-  "countyrep@chak.org": {
-    "email": "countyrep@chak.org",
-    "role": "county_rep",
-    "name": "County Rep",
-    "facility": "",
-    "county": "Embu",
-    "jobTitle": "County Representative",
     "phone": "",
     "idNumber": ""
   },

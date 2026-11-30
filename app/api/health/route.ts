@@ -16,7 +16,7 @@ import { readSessionToken, SESSION_COOKIE } from "@/lib/session";
  *   GET /api/health            liveness + durability flag. Unauthenticated so a
  *                              platform probe can reach it; reveals no paths.
  *   GET /api/health?detail=1   full storage diagnostics. Requires a signed-in
- *                              supervisor (county_rep / program_hr / finance).
+ *                              supervisor (program_hr / finance).
  *
  * Returns 503 when the data directory cannot be written, so a deploy that lost
  * its persistent disk fails the health check instead of silently accepting
@@ -26,7 +26,7 @@ import { readSessionToken, SESSION_COOKIE } from "@/lib/session";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SUPERVISOR_ROLES = new Set(["county_rep", "program_hr", "finance"]);
+const SUPERVISOR_ROLES = new Set(["program_hr", "finance"]);
 
 const NO_STORE = { "cache-control": "no-store" } as const;
 

@@ -124,6 +124,17 @@ function statusLabel(status: string): string {
   }
 }
 
+/**
+ * Records waiting on Program HR.
+ *
+ * `facility_approved` is the current hand-off from the Facility In-Charge.
+ * `county_approved` only appears on records created while the County Rep layer
+ * still existed; they are still reviewed here so old data keeps moving.
+ */
+function awaitingHr(status: string): boolean {
+  return status === "facility_approved" || status === "county_approved";
+}
+
 // ─── Detail View Modal ──────────────────────────────────────────────────────
 
 function HRDetailView({
@@ -189,10 +200,11 @@ export default function ProgramHRDashboard({
 
   const refresh = useCallback(() => {
     const all = loadAll();
-    // Show county-approved timesheets (awaiting HR approval) or those already HR-approved/returned
+    // Show timesheets forwarded by the Facility In-Charge (awaiting HR
+    // approval) or those already HR-approved/returned.
     const relevant = all.filter(
       (s) =>
-        s.status === "county_approved" ||
+        awaitingHr(s.status) ||
         s.status === "approved" ||
         (s.status === "returned" && s.reviewedByEmail !== undefined),
     );
@@ -206,7 +218,7 @@ export default function ProgramHRDashboard({
     const allLeaves = loadAllLeaves();
     const relevantLeaves = allLeaves.filter(
       (l) =>
-        l.status === "county_approved" ||
+        awaitingHr(l.status) ||
         l.status === "approved" ||
         (l.status === "returned" && l.reviewedByEmail !== undefined),
     );
@@ -283,7 +295,14 @@ export default function ProgramHRDashboard({
       )
         return false;
     }
-    if (filterStatus !== "all" && s.status !== filterStatus) return false;
+    if (filterStatus !== "all") {
+      if (
+        filterStatus === "pending"
+          ? !awaitingHr(s.status)
+          : s.status !== filterStatus
+      )
+        return false;
+    }
     if (filterMonth !== "all") {
       const [y, m] = filterMonth.split("-").map(Number);
       if (s.year !== y || s.month !== m) return false;
@@ -291,12 +310,10 @@ export default function ProgramHRDashboard({
     return true;
   });
 
-  const pendingCount = submissions.filter(
-    (s) => s.status === "county_approved",
-  ).length;
+  const pendingCount = submissions.filter((s) => awaitingHr(s.status)).length;
 
-  const pendingLeaveCount = leaveRequests.filter(
-    (l) => l.status === "county_approved",
+  const pendingLeaveCount = leaveRequests.filter((l) =>
+    awaitingHr(l.status),
   ).length;
 
   const handleApprove = (id: string) => {
@@ -335,7 +352,7 @@ export default function ProgramHRDashboard({
     saveAll(all);
     refresh();
     setSelectedId(null);
-    setToastMessage(`Timesheet returned to County Rep for revision`);
+    setToastMessage(`Timesheet returned to Facility In-Charge for revision`);
   };
 
   const handleApproveLeave = (id: string) => {
@@ -479,8 +496,8 @@ export default function ProgramHRDashboard({
                       Final Timesheet Approvals
                     </h2>
                     <p className="mt-1 text-sm text-gray-500">
-                      Review and final-approve timesheets pre-approved by County
-                      Reps
+                      Review and final-approve timesheets pre-approved by
+                      Facility In-Charges
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -502,7 +519,7 @@ export default function ProgramHRDashboard({
                     <div className="flex gap-1 bg-gray-100 rounded-lg p-0.5">
                       {[
                         { value: "all", label: "All" },
-                        { value: "county_approved", label: "Pending" },
+                        { value: "pending", label: "Pending" },
                         { value: "approved", label: "Approved" },
                         { value: "returned", label: "Returned" },
                       ].map((tab) => (
@@ -795,7 +812,7 @@ export default function ProgramHRDashboard({
                   <FileText className="h-4 w-4" /> Timesheet Report
                 </button>
               </div>
-              {selectedSubmission.status === "county_approved" && (
+              {awaitingHr(selectedSubmission.status) && (
                 <div className="space-y-2 pt-4">
                   <button
                     onClick={() => handleApprove(selectedSubmission.id)}
@@ -904,7 +921,7 @@ export default function ProgramHRDashboard({
                       {statusLabel(leave.status)}
                     </span>
                   </div>
-                  {leave.status === "county_approved" && (
+                  {awaitingHr(leave.status) && (
                     <div className="space-y-2 pt-4">
                       <button
                         onClick={() => handleApproveLeave(leave.id)}
@@ -953,7 +970,7 @@ export default function ProgramHRDashboard({
             setSelectedSubmissionForDetail(null);
           }}
           onApprove={
-            selectedSubmissionForDetail.status === "county_approved"
+            awaitingHr(selectedSubmissionForDetail.status)
               ? () => {
                   handleApprove(selectedSubmissionForDetail.id);
                   setShowDetailView(false);
@@ -962,7 +979,7 @@ export default function ProgramHRDashboard({
               : undefined
           }
           onReturn={
-            selectedSubmissionForDetail.status === "county_approved"
+            awaitingHr(selectedSubmissionForDetail.status)
               ? (feedback: string) => {
                   handleReturnForRevision(
                     selectedSubmissionForDetail.id,

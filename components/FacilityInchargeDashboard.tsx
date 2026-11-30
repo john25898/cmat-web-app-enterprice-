@@ -80,12 +80,6 @@ function deriveName(email: string): string {
     .replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-/** County Rep account for a county, matching data/users.json naming. */
-function countyRepEmailFor(county: string): string {
-  const slug = county.toLowerCase().replace(/[^a-z0-9]+/g, ".");
-  return `countyrep.${slug}@chak.org`;
-}
-
 const MONTHS = [
   "January",
   "February",
@@ -433,7 +427,7 @@ export default function FacilityInchargeDashboard({
     all[idx].supervisorDate = new Date().toISOString();
     saveAll(all);
     refresh();
-    setToastMessage("✓ Timesheet approved — forwarded to County Rep");
+    setToastMessage("✓ Timesheet approved — forwarded to Program HR");
   };
 
   const handleReturnForRevision = (id: string, feedback: string) => {
@@ -518,7 +512,7 @@ export default function FacilityInchargeDashboard({
                       </span>{" "}
                       → forwarded to{" "}
                       <span className="font-medium text-indigo-600">
-                        {countyRepEmailFor(user.county)}
+                        Program HR
                       </span>
                     </>
                   )}

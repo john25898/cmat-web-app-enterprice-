@@ -280,21 +280,6 @@ export function downloadTimesheetPDF(submission: TimesheetSubmission) {
       });
     }
 
-    // County Rep
-    if (
-      submission.status === "county_approved" ||
-      submission.status === "approved"
-    ) {
-      signedLevels.push({
-        title: "COUNTY REP",
-        name: submission.countyRepName || "—",
-        date: submission.countyRepDate,
-        sign: submission.countyRepSign || "Approved",
-        color: [13, 148, 136],
-        label: "County Rep",
-      });
-    }
-
     // Program HR
     if (submission.status === "approved") {
       signedLevels.push({
@@ -391,8 +376,9 @@ function displayStatus(status: string): string {
   switch (status) {
     case "facility_approved":
       return "Facility Approved";
+    // Legacy: records approved while the County Rep layer still existed.
     case "county_approved":
-      return "County Approved";
+      return "Facility Approved";
     case "approved":
       return "HR Approved";
     case "returned":

@@ -10,12 +10,7 @@
  * repository (github.com/john25898/CMAT). This app is now timesheets only.
  */
 
-export type UserRole =
-  | "staff"
-  | "facility_incharge"
-  | "county_rep"
-  | "program_hr"
-  | "finance";
+export type UserRole = "staff" | "facility_incharge" | "program_hr" | "finance";
 
 export interface AuthUser {
   email: string;
@@ -32,7 +27,6 @@ export interface AuthUser {
 export const SECURED_ROLES: UserRole[] = [
   "staff",
   "facility_incharge",
-  "county_rep",
   "program_hr",
   "finance",
 ];
@@ -40,7 +34,6 @@ export const SECURED_ROLES: UserRole[] = [
 export const ROLE_LABELS: Record<UserRole, string> = {
   staff: "Staff",
   facility_incharge: "Facility In-Charge",
-  county_rep: "County Representative",
   program_hr: "Program HR",
   finance: "Finance",
 };

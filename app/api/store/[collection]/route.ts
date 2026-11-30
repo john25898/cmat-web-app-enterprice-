@@ -16,8 +16,8 @@ import type { AuthUser } from "@/lib/auth";
 //   POST /api/store/<collection> { records }  -> { ok, accepted }
 //
 // Reads are scoped to the caller: staff only get their own records and a
-// facility in-charge only gets their facility's, while county / HR / finance
-// roles get the full pipeline they approve.
+// facility in-charge only gets their facility's, while HR and finance roles
+// get the full pipeline they approve.
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -58,7 +58,7 @@ function scopeForUser(
       return records.filter((r) => norm(r?.facility) === facility);
     }
     default:
-      // county_rep, program_hr and finance approve across facilities.
+      // program_hr and finance approve across facilities.
       return records;
   }
 }

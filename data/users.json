@@ -2804,50 +2804,6 @@
     "idNumber": "",
     "passwordHash": "$2b$10$QfSHcaVGdf8jVopEbF7tT.cKwRzQHG85mKN.lSvISqapYPbJxQYcG"
   },
-  "countyrep.embu@chak.org": {
-    "email": "countyrep.embu@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Embu",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": "",
-    "passwordHash": "$2b$10$PvW1jQ5kTqKp3oNyE8uY5uwsTFb5VmXKify29HK.vZv2hAGLPbR.m"
-  },
-  "countyrep.meru@chak.org": {
-    "email": "countyrep.meru@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Meru",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": "",
-    "passwordHash": "$2b$10$gjerQvP974E2NouXCUjGfuO2ja9G7bjurTawEAYgDsxDt5zZOHUy."
-  },
-  "countyrep.nyandarua@chak.org": {
-    "email": "countyrep.nyandarua@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Nyandarua",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": "",
-    "passwordHash": "$2b$10$kT8Cm0v94tPp5Cadij9BgO0nDpdJW60j2w2GAmfjdKWo613Ya/5R."
-  },
-  "countyrep.tharaka.nithi@chak.org": {
-    "email": "countyrep.tharaka.nithi@chak.org",
-    "role": "county_rep",
-    "name": "County Representative",
-    "facility": "",
-    "county": "Tharaka Nithi",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": "",
-    "passwordHash": "$2b$10$OFZdf4qt2VwWk6BzAfUP.uAx.5iGQEGklZr6gAIyu8DmG6kAvGLEe"
-  },
   "hr@chak.org": {
     "email": "hr@chak.org",
     "role": "program_hr",
@@ -2880,17 +2836,6 @@
     "phone": "",
     "idNumber": "",
     "passwordHash": "$2b$10$bpI2fNzbAQNY/6dBviG82O8U9Zaa1541WbzcZa3EnucTDHOYjc2tG"
-  },
-  "countyrep@chak.org": {
-    "email": "countyrep@chak.org",
-    "role": "county_rep",
-    "name": "County Rep",
-    "facility": "",
-    "county": "Embu",
-    "jobTitle": "County Representative",
-    "phone": "",
-    "idNumber": "",
-    "passwordHash": "$2b$10$7FlEgNIUsjssFX0GUjmwBut8Fz6GBm1t1hhE7GPmorE0jPCXsfGFC"
   },
   "finance@chak.org": {
     "email": "finance@chak.org",

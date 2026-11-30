@@ -2,7 +2,7 @@
 Generate 'CHAK Timesheet Portal - Login Credentials.docx'.
 
 One Word document containing every account in data/users.json, grouped by role:
-Staff, Facility In-Charge, County Rep, Program HR and Finance.
+Staff, Facility In-Charge, Program HR and Finance.
 """
 
 import json
@@ -37,11 +37,6 @@ ROLE_SECTIONS = [
         "facility_incharge",
         "Facility In-Charge",
         "Review and first-level approve the timesheets submitted by staff in their facility.",
-    ),
-    (
-        "county_rep",
-        "County Representative",
-        "County-level review and approval of timesheets from all facilities in the county.",
     ),
     (
         "program_hr",
@@ -220,7 +215,7 @@ para(
 )
 para(
     doc,
-    "Staff  \u2022  Facility In-Charge  \u2022  County Representative  \u2022  Program HR  \u2022  Finance",
+    "Staff  \u2022  Facility In-Charge  \u2022  Program HR  \u2022  Finance",
     size=10.5,
     color=GRAY,
     after=18,
@@ -293,7 +288,6 @@ para(doc, "", after=6)
 heading(doc, "Notes", size=12, color=ACCENT, before=10)
 for line in [
     "\u2022  A Facility In-Charge sees only the staff attached to their own facility.",
-    "\u2022  A County Representative sees every facility within their county.",
     "\u2022  Program HR and Finance see all counties.",
     "\u2022  Contact Program HR if a password needs to be reset or an account is missing.",
 ]:
@@ -309,21 +303,7 @@ for key, label, blurb in ROLE_SECTIONS:
     heading(doc, f"{label}  \u2014  {len(records)} account{'s' if len(records) != 1 else ''}", rule=True)
     para(doc, blurb, size=9.5, color=GRAY, italic=True, after=8)
 
-    if key in ("county_rep",):
-        headers = ["No.", "Name", "Username (Email)", "Password", "County", "Job Title"]
-        widths = [0.45, 2.0, 2.7, 1.5, 1.0, 2.2]
-        rows = [
-            (
-                str(i + 1),
-                r.get("name", ""),
-                r.get("email", ""),
-                r.get("password", ""),
-                r.get("county", ""),
-                r.get("jobTitle", ""),
-            )
-            for i, r in enumerate(records)
-        ]
-    elif key == "program_hr" or key == "finance":
+    if key == "program_hr" or key == "finance":
         headers = ["No.", "Name", "Username (Email)", "Password", "Job Title", "County"]
         widths = [0.45, 2.0, 2.7, 1.5, 2.0, 1.0]
         rows = [

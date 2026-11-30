@@ -20,7 +20,7 @@ import type { TimesheetSubmission } from "./StaffTimesheetDashboard";
 interface TimesheetReadOnlyViewProps {
   submission: TimesheetSubmission;
   onClose: () => void;
-  role: "facility_incharge" | "county_rep" | "program_hr" | "finance";
+  role: "facility_incharge" | "program_hr" | "finance";
   onApprove?: () => void;
   onReturn?: (feedback: string) => void;
 }
@@ -91,8 +91,9 @@ function statusBadgeColor(status: string) {
       return "bg-blue-100 text-blue-800 border-blue-200";
     case "facility_approved":
       return "bg-indigo-100 text-indigo-800 border-indigo-200";
+    // Legacy: records approved while the County Rep layer still existed.
     case "county_approved":
-      return "bg-teal-100 text-teal-800 border-teal-200";
+      return "bg-indigo-100 text-indigo-800 border-indigo-200";
     case "approved":
       return "bg-green-100 text-green-800 border-green-200";
     case "returned":
@@ -110,8 +111,9 @@ function statusLabel(status: string): string {
       return "Submitted";
     case "facility_approved":
       return "Facility Approved";
+    // Legacy: treated as still awaiting Program HR.
     case "county_approved":
-      return "County Approved";
+      return "Facility Approved";
     case "approved":
       return "Approved";
     case "returned":
@@ -163,43 +165,24 @@ export default function TimesheetReadOnlyView({
   const weekDays = getWeekDays(submission.year, submission.month, selectedWeek);
 
   // ── Approval progress ──
+  // Two approvers remain: the Facility In-Charge, then Program HR.
   const approvedCount =
     submission.status === "facility_approved"
       ? 1
-      : submission.status === "county_approved"
+      : submission.status === "county_approved" ||
+          submission.status === "approved"
         ? 2
-        : submission.status === "approved"
-          ? 3
-          : 0;
-  const pct = Math.round((approvedCount / 3) * 100);
+        : 0;
+  const totalApprovals = 2;
+  const pct = Math.round((approvedCount / totalApprovals) * 100);
 
   // ── Role-specific display ──
   const roleGradient =
     role === "facility_incharge"
       ? "from-indigo-50 to-white"
-      : role === "county_rep"
-        ? "from-teal-50 to-white"
-        : role === "finance"
-          ? "from-sky-50 to-white"
-          : "from-emerald-50 to-white";
-
-  const roleAccent =
-    role === "facility_incharge"
-      ? "indigo"
-      : role === "county_rep"
-        ? "teal"
-        : role === "finance"
-          ? "sky"
-          : "emerald";
-
-  const roleTitle =
-    role === "facility_incharge"
-      ? "Facility In-Charge"
-      : role === "county_rep"
-        ? "County Representative"
-        : role === "finance"
-          ? "Finance / Payroll"
-          : "Program HR";
+      : role === "finance"
+        ? "from-sky-50 to-white"
+        : "from-emerald-50 to-white";
 
   // ── Check if this role can act ──
   // Finance is strictly read-only — it never approves or returns.
@@ -208,9 +191,8 @@ export default function TimesheetReadOnlyView({
       ? false
       : role === "facility_incharge"
         ? submission.status === "pending"
-        : role === "county_rep"
-          ? submission.status === "facility_approved"
-          : submission.status === "county_approved";
+        : submission.status === "facility_approved" ||
+          submission.status === "county_approved";
 
   // ── Render day cell ──
   function renderDayCell(actId: string, day: number) {
@@ -511,12 +493,12 @@ export default function TimesheetReadOnlyView({
                     Approval Progress
                   </span>
                   <span className="text-xs font-bold text-indigo-700">
-                    {approvedCount}/3 ({pct}%)
+                    {approvedCount}/{totalApprovals} ({pct}%)
                   </span>
                 </div>
                 <div className="w-full h-2.5 bg-gray-200 rounded-full overflow-hidden">
                   <div
-                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 via-teal-500 to-green-500 transition-all duration-500"
+                    className="h-full rounded-full bg-gradient-to-r from-indigo-500 to-green-500 transition-all duration-500"
                     style={{ width: `${pct}%` }}
                   />
                 </div>
@@ -526,21 +508,14 @@ export default function TimesheetReadOnlyView({
                       approvedCount >= 1 ? "text-indigo-600 font-semibold" : ""
                     }
                   >
-                    Facility
+                    Facility In-Charge
                   </span>
                   <span
                     className={
-                      approvedCount >= 2 ? "text-teal-600 font-semibold" : ""
+                      approvedCount >= 2 ? "text-green-600 font-semibold" : ""
                     }
                   >
-                    County
-                  </span>
-                  <span
-                    className={
-                      approvedCount >= 3 ? "text-green-600 font-semibold" : ""
-                    }
-                  >
-                    HR
+                    Program HR
                   </span>
                 </div>
               </div>
@@ -595,59 +570,6 @@ export default function TimesheetReadOnlyView({
                 </div>
               </div>
 
-              {/* County Rep Row */}
-              <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
-                  <div>
-                    <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                      County Rep Name
-                    </p>
-                    <p className="text-sm font-bold text-gray-900">
-                      {submission.countyRepName || "County Representative"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                      Designation
-                    </p>
-                    <p className="text-sm font-semibold text-gray-700">
-                      County Representative
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                      Comments
-                    </p>
-                    <p className="text-sm text-gray-700">
-                      {submission.countyRepComment || "—"}
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] font-semibold text-gray-500 uppercase tracking-wide mb-1">
-                      Status
-                    </p>
-                    {submission.status === "county_approved" ||
-                    submission.status === "approved" ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs font-bold border border-green-200">
-                        <Check className="h-3 w-3" /> APPROVED
-                      </span>
-                    ) : submission.status === "returned" ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-red-100 text-red-800 px-3 py-1 text-xs font-bold border border-red-200">
-                        <X className="h-3 w-3" /> RETURNED
-                      </span>
-                    ) : submission.status === "facility_approved" ? (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold border border-blue-200">
-                        <Clock className="h-3 w-3" /> AWAITING COUNTY REP
-                      </span>
-                    ) : (
-                      <span className="inline-flex items-center gap-1.5 rounded-full bg-amber-100 text-amber-800 px-3 py-1 text-xs font-bold border border-amber-200">
-                        <Clock className="h-3 w-3" /> PENDING
-                      </span>
-                    )}
-                  </div>
-                </div>
-              </div>
-
               {/* HR Officer Row */}
               <div className="rounded-xl border border-gray-200 bg-gray-50/50 p-4">
                 <div className="grid grid-cols-1 md:grid-cols-4 gap-4 items-center">
@@ -683,7 +605,8 @@ export default function TimesheetReadOnlyView({
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-green-100 text-green-800 px-3 py-1 text-xs font-bold border border-green-200">
                         <Check className="h-3 w-3" /> APPROVED
                       </span>
-                    ) : submission.status === "county_approved" ? (
+                    ) : submission.status === "county_approved" ||
+                      submission.status === "facility_approved" ? (
                       <span className="inline-flex items-center gap-1.5 rounded-full bg-blue-100 text-blue-800 px-3 py-1 text-xs font-bold border border-blue-200">
                         <Clock className="h-3 w-3" /> AWAITING HR
                       </span>
@@ -713,23 +636,6 @@ export default function TimesheetReadOnlyView({
           </div>
 
           {/* ── Pre-approval Chain Info (role-specific) ── */}
-          {role === "county_rep" &&
-            submission.status === "facility_approved" &&
-            submission.reviewedBy && (
-              <div className="rounded-lg bg-indigo-50 border border-indigo-200 p-3">
-                <p className="text-xs text-indigo-700">
-                  ✓ Pre-approved by Facility In-Charge:{" "}
-                  <span className="font-medium">{submission.reviewedBy}</span>
-                  {submission.reviewedAt && (
-                    <>
-                      {" "}
-                      on {new Date(submission.reviewedAt).toLocaleDateString()}
-                    </>
-                  )}
-                </p>
-              </div>
-            )}
-
           {role === "program_hr" && (
             <div className="space-y-2">
               {submission.reviewedBy && (
@@ -743,28 +649,6 @@ export default function TimesheetReadOnlyView({
                         on{" "}
                         {new Date(submission.reviewedAt).toLocaleDateString()}
                       </>
-                    )}
-                  </p>
-                </div>
-              )}
-              {submission.countyRepName && (
-                <div className="rounded-lg bg-teal-50 border border-teal-200 p-3">
-                  <p className="text-xs text-teal-700">
-                    ✓ Reviewed by County Rep:{" "}
-                    <span className="font-medium">
-                      {submission.countyRepName}
-                    </span>
-                    {submission.countyRepDate && (
-                      <>
-                        {" "}
-                        on{" "}
-                        {new Date(
-                          submission.countyRepDate,
-                        ).toLocaleDateString()}
-                      </>
-                    )}
-                    {submission.countyRepComment && (
-                      <> &mdash; "{submission.countyRepComment}"</>
                     )}
                   </p>
                 </div>
@@ -799,17 +683,13 @@ export default function TimesheetReadOnlyView({
                   className={`flex items-center gap-2 rounded-lg px-4 py-2 text-sm font-medium text-white transition-colors shadow-sm ${
                     role === "facility_incharge"
                       ? "bg-indigo-600 hover:bg-indigo-700"
-                      : role === "county_rep"
-                        ? "bg-teal-600 hover:bg-teal-700"
-                        : "bg-emerald-600 hover:bg-emerald-700"
+                      : "bg-emerald-600 hover:bg-emerald-700"
                   }`}
                 >
                   <Check className="h-4 w-4" />
                   {role === "facility_incharge"
-                    ? "Approve"
-                    : role === "county_rep"
-                      ? "Approve & Send to HR"
-                      : "Final Approve"}
+                    ? "Approve & Send to HR"
+                    : "Final Approve"}
                 </button>
               </>
             ) : (
@@ -854,14 +734,6 @@ export default function TimesheetReadOnlyView({
               <>
                 <Check className="h-4 w-4 text-indigo-600" />
                 <span className="text-sm font-medium text-indigo-700">
-                  You already approved this timesheet
-                </span>
-              </>
-            ) : submission.status === "county_approved" &&
-              role === "county_rep" ? (
-              <>
-                <Check className="h-4 w-4 text-teal-600" />
-                <span className="text-sm font-medium text-teal-700">
                   You already approved this timesheet
                 </span>
               </>

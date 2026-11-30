@@ -210,13 +210,9 @@ async function main() {
     );
     check(
       "role is a valid role",
-      [
-        "staff",
-        "facility_incharge",
-        "county_rep",
-        "program_hr",
-        "finance",
-      ].includes(body.user?.role),
+      ["staff", "facility_incharge", "program_hr", "finance"].includes(
+        body.user?.role,
+      ),
       JSON.stringify(body.user?.role),
     );
   }

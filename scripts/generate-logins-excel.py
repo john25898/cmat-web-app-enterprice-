@@ -1,4 +1,4 @@
-"""Generate an Excel file with logins for Facility In-Charges, County Reps and Program HR."""
+"""Generate an Excel file with logins for Facility In-Charges and Program HR."""
 import json
 from openpyxl import Workbook
 from openpyxl.styles import Font, PatternFill, Alignment, Border, Side
@@ -13,10 +13,6 @@ with open(BASE + r"\data\users.json", encoding="utf-8") as f:
 inch = sorted(
     [u for u in users.values() if u["role"] == "facility_incharge"],
     key=lambda u: (u.get("county", ""), u.get("facility", "")),
-)
-reps = sorted(
-    [u for u in users.values() if u["role"] == "county_rep"],
-    key=lambda u: u.get("county", ""),
 )
 hrs = [u for u in users.values() if u["role"] == "program_hr"]
 
@@ -67,7 +63,7 @@ ws1.cell(row=1, column=1, value="CHAK - FACILITY IN-CHARGE LOGINS").font = Font(
     bold=True, size=14, color="1F4E78"
 )
 ws1.merge_cells("A1:F1")
-ws1.cell(row=2, column=1, value="Login at the web app with the County Rep / Facility In-Charge role").font = Font(
+ws1.cell(row=2, column=1, value="Login at the web app with a Facility In-Charge account").font = Font(
     italic=True, size=10, color="808080"
 )
 ws1.merge_cells("A2:F2")
@@ -101,46 +97,7 @@ for rr in range(hdr + 1, last + 1):
     ws1.cell(row=rr, column=1).number_format = "0"
 ws1.freeze_panes = "A5"
 
-# ---------------- Sheet 2: County Reps ----------------
-ws2 = wb.create_sheet("County Reps")
-set_widths(ws2, [6, 22, 46, 20, 16])
-ws2.cell(row=1, column=1, value="CHAK - COUNTY REPRESENTATIVE LOGINS").font = Font(
-    bold=True, size=14, color="1F4E78"
-)
-ws2.merge_cells("A1:E1")
-ws2.cell(row=2, column=1, value="Each rep oversees one county's facility approvals").font = Font(
-    italic=True, size=10, color="808080"
-)
-ws2.merge_cells("A2:E2")
-
-for c, h in enumerate(["No.", "Name", "Username (Email)", "Password", "County"], start=1):
-    ws2.cell(row=4, column=c, value=h)
-style_header(ws2, 4, range(1, 6))
-
-reps_real = [u for u in reps if not u["email"].startswith("countyrep@")]
-reps_demo = [u for u in reps if u["email"].startswith("countyrep@")]
-
-r = 5
-if reps_demo:
-    row = [1, reps_demo[0]["name"], reps_demo[0]["email"], reps_demo[0]["password"], reps_demo[0].get("county", "")]
-    for c, val in enumerate(row, start=1):
-        cell = ws2.cell(row=r, column=c, value=val)
-        cell.border = BORDER
-        cell.alignment = LEFT if c in (2, 3) else CENTER
-    ws2.cell(row=r, column=1, value="DEMO").font = Font(bold=True, color="C00000")
-    r += 1
-
-for i, u in enumerate(reps_real, start=1):
-    row = [i, u["name"], u["email"], u["password"], u.get("county", "")]
-    for c, val in enumerate(row, start=1):
-        cell = ws2.cell(row=r, column=c, value=val)
-        cell.border = BORDER
-        cell.alignment = LEFT if c in (2, 3) else CENTER
-    r += 1
-
-ws2.freeze_panes = "A5"
-
-# ---------------- Sheet 3: Program HR ----------------
+# ---------------- Sheet 2: Program HR ----------------
 ws3 = wb.create_sheet("Program HR")
 set_widths(ws3, [6, 22, 46, 20])
 ws3.cell(row=1, column=1, value="CHAK - PROGRAM HR LOGIN").font = Font(
@@ -169,5 +126,4 @@ ws1.cell(row=tot_row, column=2).font = Font(bold=True, color="1F4E78")
 wb.save(OUT)
 print(f"Saved: {OUT}")
 print(f"Facility In-Charges: {len(inch)} (incl. 1 demo)")
-print(f"County Reps: {len(reps)} (incl. 1 demo)")
 print(f"Program HR: {len(hrs)}")

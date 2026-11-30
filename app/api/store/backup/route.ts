@@ -19,7 +19,7 @@ import { readSessionToken, SESSION_COOKIE } from "@/lib/session";
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 
-const SUPERVISOR_ROLES = new Set(["county_rep", "program_hr", "finance"]);
+const SUPERVISOR_ROLES = new Set(["program_hr", "finance"]);
 
 export async function GET(req: NextRequest) {
   const user = await readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
