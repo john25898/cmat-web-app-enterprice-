@@ -1,0 +1,144 @@
+name: Housekeeping
+
+# Manual, fixed-choice maintenance tasks on the box. Nothing here accepts a
+# free-text command: the `task` input is a choice list and deploy/housekeeping.sh
+# rejects anything outside it, so this workflow cannot be turned into a remote
+# shell.
+#
+# Uses the same secrets as the deploy workflow:
+#   TAILSCALE_AUTHKEY, SSH_PRIVATE_KEY, optional SSH_KNOWN_HOSTS,
+#   optional SSH_HOST / SSH_USER / SSH_PORT / REPO_DIR / SERVICE_NAME / DATA_DIR
+
+on:
+  workflow_dispatch:
+    inputs:
+      task:
+        description: What to do on the box
+        type: choice
+        required: true
+        default: store-status
+        options:
+          - store-status
+          - remove-test-records
+          - restart-service
+          - backup-store
+
+concurrency:
+  group: deploy-timesheets
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  housekeeping:
+    name: Housekeeping (${{ inputs.task }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check that the secrets are configured
+        id: guard
+        env:
+          TS_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TS_AUTHKEY" ] || [ -z "$SSH_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Skipped::TAILSCALE_AUTHKEY / SSH_PRIVATE_KEY are not set."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Join the tailnet
+        if: steps.guard.outputs.ready == 'true'
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+          hostname: gh-housekeeping-${{ github.run_id }}
+          log-mode: normal
+
+      - name: Run the task
+        if: steps.guard.outputs.ready == 'true'
+        env:
+          TASK: ${{ inputs.task }}
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          REPO_DIR: ${{ secrets.REPO_DIR }}
+          SERVICE_NAME: ${{ secrets.SERVICE_NAME }}
+          DATA_DIR: ${{ secrets.DATA_DIR }}
+        run: |
+          set -euo pipefail
+
+          SSH_HOST="${SSH_HOST:-100.120.117.89}"
+          SSH_USER="${SSH_USER:-test}"
+          SSH_PORT="${SSH_PORT:-22}"
+          REPO_DIR="${REPO_DIR:-/opt/timesheets}"
+          SERVICE_NAME="${SERVICE_NAME:-timesheets}"
+          DATA_DIR="${DATA_DIR:-/opt/timesheets-data}"
+
+          mkdir -p ~/.ssh && chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+          else
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null || true
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+          SSH_OPTS=(-i ~/.ssh/deploy_key -p "$SSH_PORT"
+                    -o IdentitiesOnly=yes -o BatchMode=yes
+                    -o ConnectTimeout=10 -o ServerAliveInterval=15
+                    -o ServerAliveCountMax=40)
+          TARGET="${SSH_USER}@${SSH_HOST}"
+
+          echo "task   : $TASK"
+          echo "target : $TARGET"
+
+          for attempt in 1 2 3 4 5 6; do
+            if timeout 10 bash -c "exec 3<>/dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+              echo "TCP $SSH_HOST:$SSH_PORT answered on attempt $attempt."
+              break
+            fi
+            echo "attempt $attempt: not answering yet"
+            sleep 5
+            if [ "$attempt" = "6" ]; then
+              echo "::error title=Box not reachable::TCP $SSH_HOST:$SSH_PORT never answered."
+              exit 1
+            fi
+          done
+
+          ssh "${SSH_OPTS[@]}" "$TARGET" \
+            "TASK='$TASK' DATA_DIR='$DATA_DIR' REPO_DIR='$REPO_DIR' SERVICE_NAME='$SERVICE_NAME' bash -s" \
+            < deploy/housekeeping.sh | tee /tmp/housekeeping.log
+
+          {
+            echo "### Housekeeping: \`$TASK\`"
+            echo
+            echo '```'
+            cat /tmp/housekeeping.log
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Confirm the public site answers
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          set -uo pipefail
+          for attempt in 1 2 3 4 5; do
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+              https://timesheets.chakvista.co.ke/api/health 2>/dev/null || true)"
+            echo "attempt $attempt: /api/health -> ${code:-000}"
+            [ "${code:-000}" = "200" ] && exit 0
+            sleep 10
+          done
+          echo "::error title=Site unhealthy::/api/health did not return 200 after the task."
+          exit 1
