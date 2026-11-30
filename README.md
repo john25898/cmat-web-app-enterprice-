@@ -96,15 +96,15 @@ pnpm lint      # eslint
 
 ### Environment variables
 
-Create `.env.local` in the project root:
+Create `.env.local` in the project root (or copy `.env.example`):
 
 ```
 # Required in production. Signs the session cookie.
 AUTH_SECRET=<long-random-string>
 
-# Optional. Enables Supabase-backed sync.
-NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
-NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
+# Where the shared JSON store is written. Defaults to <project>/.data.
+# In production this MUST point at a persistent disk.
+CHAK_DATA_DIR=
 ```
 
 Generate a secret with:
@@ -117,24 +117,70 @@ node scripts/ensure-auth-secret.mjs
 a built-in development secret and logs a warning; because that fallback value is in the
 source, anyone could then forge a valid session cookie.
 
-If the Supabase variables are not set, the app still runs — Supabase-backed sync is
-simply unavailable and data stays in browser storage.
+> **Supabase is no longer used.** The project the app pointed at stopped resolving, so
+> every sync silently failed and a timesheet submitted on a staff device never reached
+> the facility in-charge. `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
+> are now ignored and can be deleted.
+
+---
+
+## Data storage and durability
+
+All timesheets, leave requests, the staff mirror and HR change requests live in a
+JSON store served by `/api/store/:collection` (`lib/server-store.ts`). Writes are
+union-merged by `id` and applied atomically (`tmp` file + `rename`), so nothing is ever
+deleted and a stale client cannot clobber another user's submission.
+
+Records are kept at `CHAK_DATA_DIR`, or `<project>/.data` when unset.
+
+**This directory must survive redeploys.** Render (and Heroku, Cloud Run, Vercel) wipe
+their default filesystem on every deploy and restart, which would silently delete every
+submitted timesheet. A persistent disk is required:
+
+```bash
+# Is the current setup safe?
+node scripts/verify-store.mjs --verbose
+```
+
+The app also reports this itself:
+- On startup it prints a loud `EPHEMERAL STORAGE` warning if the directory is unsafe.
+- `GET /api/health` returns `durable: false` and `503` when the store is unusable, so a
+  platform health check fails the deploy instead of coming up healthy and losing data.
+- `GET /api/health?detail=1` (supervisor role) returns the full path, mount, writability
+  and per-collection counts.
+
+### Deploying to Render
+
+`render.yaml` in the repo root is a blueprint that mounts a 1 GB disk at `/var/data`
+and sets `CHAK_DATA_DIR=/var/data`:
+
+```yaml
+disk:
+  name: chak-timesheet-data
+  mountPath: /var/data
+  sizeGB: 1
+envVars:
+  - key: CHAK_DATA_DIR
+    value: /var/data
+  - key: AUTH_SECRET
+    generateValue: true
+```
+
+**Persistent disks are not available on Render's free plan.** If the service already
+exists, apply the disk from **Dashboard → your service → Disks → Add Disk**
+(mount path `/var/data`), then add `CHAK_DATA_DIR=/var/data` under **Environment**.
+
+If you must stay on the free plan, storage is unavoidably ephemeral. Set
+`CHAK_ALLOW_EPHEMERAL_STORE=1` to acknowledge it, and export regularly:
+`GET /api/store/backup` (supervisor role) downloads the entire store as one JSON file.
 
 ---
 
 ## Database setup
 
-Run `supabase-migration.sql` in the Supabase SQL editor. It creates:
-
-1. `leave_requests`
-2. `employees` (mirror of the HR master list)
-3. `timesheets`
-4. `hr_employee_changes`
-
-All tables are protected with RLS policies. If you also use the CMAT app, run that
-repository's own migration file against the same project (or a separate one).
-
-Optional: `supabase-timesheets-migration.sql` contains the timesheet-specific additions.
+Not required. The Supabase migrations (`supabase-migration.sql`,
+`supabase-timesheets-migration.sql`) are kept for reference only — the app no longer
+connects to Supabase.
 
 ---
 

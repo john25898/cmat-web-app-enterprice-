@@ -1,0 +1,41 @@
+# Render blueprint — https://render.com/docs/blueprint-spec
+#
+# ── Why this file exists ──────────────────────────────────────────────────
+# Timesheets and leave requests are kept in a JSON store on disk
+# (see lib/server-store.ts). Render's default filesystem is wiped on every
+# deploy and every restart, which would silently delete every submitted
+# timesheet. The service below mounts a persistent disk and points
+# CHAK_DATA_DIR at the mount, so records survive redeploys.
+#
+# Persistent disks require a paid instance type. On the free plan there is no
+# way to keep the files across deploys — if you must stay on free, set
+# CHAK_ALLOW_EPHEMERAL_STORE=1 to acknowledge it and export data regularly via
+# GET /api/store/backup.
+# ──────────────────────────────────────────────────────────────────────────
+services:
+  - type: web
+    name: cmat-web-app-enterprice
+    runtime: node
+    plan: starter # persistent disks are not available on the free plan
+    branch: main
+    buildCommand: pnpm install --frozen-lockfile && pnpm build
+    startCommand: pnpm start
+    # Fails the deploy if the data directory cannot be written, instead of
+    # coming up healthy and quietly dropping submissions.
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22.18.0
+      # Signing key for the chak_session JWT cookie. Render generates and keeps
+      # this; without it the app falls back to a public default that would let
+      # anyone forge a session.
+      - key: AUTH_SECRET
+        generateValue: true
+      # Where the shared JSON store lives — must be the disk mount, not the
+      # application directory.
+      - key: CHAK_DATA_DIR
+        value: /var/data
+    disk:
+      name: chak-timesheet-data
+      mountPath: /var/data
+      sizeGB: 1

@@ -16,6 +16,10 @@ const PUBLIC_API_PATHS = [
   "/api/auth/login",
   "/api/auth/logout",
   "/api/auth/me",
+  // Platform health check — reachable without a session so Render can poll it.
+  // It exposes only an ok/durable flag; `?detail=1` performs its own session
+  // and role check inside the route.
+  "/api/health",
 ];
 
 export async function proxy(request: NextRequest) {

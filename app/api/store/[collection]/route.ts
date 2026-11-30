@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  describeStore,
   isCollection,
   readCollection,
   upsertCollection,
@@ -82,7 +83,11 @@ export async function GET(req: NextRequest, ctx: Ctx) {
     await readCollection(collection),
     user,
   );
-  return NextResponse.json({ records });
+  return NextResponse.json({
+    records,
+    // Lets the client warn when the host would drop this data on redeploy.
+    durable: describeStore().mode === "durable",
+  });
 }
 
 export async function POST(req: NextRequest, ctx: Ctx) {
@@ -125,5 +130,9 @@ export async function POST(req: NextRequest, ctx: Ctx) {
   }
 
   const accepted = await upsertCollection(collection, records);
-  return NextResponse.json({ ok: true, accepted });
+  return NextResponse.json({
+    ok: true,
+    accepted,
+    durable: describeStore().mode === "durable",
+  });
 }
