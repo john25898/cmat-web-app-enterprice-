@@ -5,6 +5,19 @@ export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs));
 }
 
+// ─── Facility Name Normalisation ───────────────────────────────────────────
+// Facility names come from a spreadsheet import, so the same facility can be
+// stored as "Mbeere Sub County Hospital", "mbeere sub county hospital" or even
+// with a double space ("Karurumo Health  Centre"). Comparing raw strings would
+// silently hide a staff member's timesheet from their in-charge, so every
+// facility comparison goes through this.
+export function normalizeFacility(value: unknown): string {
+  return String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
 // ─── Timesheet Report Export ───────────────────────────────────────────────
 
 function getDayOfWeek(year: number, month: number, day: number): number {

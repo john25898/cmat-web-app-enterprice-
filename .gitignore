@@ -14,6 +14,10 @@ node_modules
 .next/
 .DS_Store
 
+# Shared server-side data store (timesheets / leave requests).
+# Local runtime state — never commit real submissions.
+.data/
+
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
 

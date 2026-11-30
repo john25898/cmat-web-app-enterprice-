@@ -1,93 +1,54 @@
 // ─── Shared Leave Backend Sync ───────────────────────────────────────────────
-// Leave requests are stored in the `leave_requests` table in Supabase so both
-// the CMaT Enterprise app AND the HR Management dashboard read/write the SAME
-// backend. localStorage remains as an offline fallback.
+// Leave requests are stored server-side (see app/api/store/[collection]/route.ts)
+// so approvers at facility, county and HR level read the SAME data as the staff
+// member who filed the request, from any browser or device.
 //
-// Table schema: see supabase-migration.sql (section "Leave requests table").
-// Run that migration in the Supabase SQL Editor once.
+// localStorage remains as an instant local cache / offline fallback.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-const TABLE = "leave_requests";
+const ENDPOINT = "/api/store/leave_requests";
 
-// Upsert the whole leave list to the shared backend (fire-and-forget).
-// `on_conflict=id` + `resolution=merge-duplicates` = INSERT ... ON CONFLICT DO UPDATE
-export async function pushLeavesToBackend(
-  leaves: any[],
-): Promise<void> {
+/** Fire-and-forget upsert. Resolves true when the server accepted the data. */
+export async function pushLeavesToBackend(leaves: any[]): Promise<boolean> {
   try {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY || !Array.isArray(leaves) || leaves.length === 0) {
-      return;
-    }
-    await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=id`, {
+    if (!Array.isArray(leaves) || leaves.length === 0) return true;
+
+    const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        Prefer: "resolution=merge-duplicates,return=minimal",
-      },
-      body: JSON.stringify(
-        leaves.map((l) => {
-          const r = l as Record<string, any>;
-          return {
-            id: String(r.id ?? ""),
-            staff_email: r.staffEmail ?? null,
-            staff_name: r.staffName ?? null,
-            facility: r.facility ?? null,
-            leave_type: r.leaveType ?? null,
-            leave_days: r.leaveDays ?? null,
-            start_date: r.startDate ?? null,
-            reporting_date: r.reportingDate ?? null,
-            status: r.status ?? "pending",
-            data: r, // full request object (the app's LeaveRequest shape)
-            updated_at: new Date().toISOString(),
-          };
-        }),
-      ),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        records: leaves.filter((l) => l && l.id != null),
+      }),
     });
+
+    if (!res.ok) throw new Error(`store responded ${res.status}`);
+    return true;
   } catch (err) {
-    // Offline / table missing — leave sync silently; localStorage still works.
-    console.warn("[leaveBackend] push failed (offline or table missing):", err);
+    console.warn("[leaveBackend] push failed:", err);
+    return false;
   }
 }
 
-// Fetch all leave requests from the shared backend.
+// Fetch every leave request held by the server (all facilities).
 export async function pullLeavesFromBackend(): Promise<any[]> {
   try {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return [];
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/${TABLE}?select=data&order=updated_at.desc`,
-      {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        },
-      },
-    );
+    const res = await fetch(ENDPOINT, { cache: "no-store" });
     if (!res.ok) {
-      if (res.status === 404) {
-        console.warn("[leaveBackend] leave_requests table missing — run supabase-migration.sql");
-      }
+      console.warn(`[leaveBackend] pull failed: store responded ${res.status}`);
       return [];
     }
-    const rows = await res.json();
-    return (Array.isArray(rows) ? rows : [])
-      .map((r: any) => r?.data)
-      .filter(Boolean);
+    const body = await res.json();
+    const records = Array.isArray(body?.records) ? body.records : [];
+    return records.filter(Boolean);
   } catch (err) {
-    console.warn("[leaveBackend] pull failed (offline?):", err);
+    console.warn("[leaveBackend] pull failed:", err);
     return [];
   }
 }
 
 // Merge backend entries into the local array. Backend wins by id; local-only
 // entries are preserved (so nothing is ever lost).
-export function mergeLeaves(
-  local: any[],
-  remote: any[],
-): any[] {
+export function mergeLeaves(local: any[], remote: any[]): any[] {
   const byId = new Map<string, any>();
   for (const r of remote) {
     if (r && r.id != null) byId.set(String(r.id), r);

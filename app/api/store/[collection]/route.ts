@@ -1,0 +1,129 @@
+import { NextRequest, NextResponse } from "next/server";
+import {
+  isCollection,
+  readCollection,
+  upsertCollection,
+} from "@/lib/server-store";
+import { readSessionToken, SESSION_COOKIE } from "@/lib/session";
+import type { AuthUser } from "@/lib/auth";
+
+// Shared data store for timesheets, leave requests and the staff mirror.
+// Auth is enforced by proxy.ts (see PUBLIC_API_PATHS there), so only a caller
+// holding a valid `chak_session` cookie can read or write.
+//
+//   GET  /api/store/<collection>              -> { records: [...] }
+//   POST /api/store/<collection> { records }  -> { ok, accepted }
+//
+// Reads are scoped to the caller: staff only get their own records and a
+// facility in-charge only gets their facility's, while county / HR / finance
+// roles get the full pipeline they approve.
+
+export const runtime = "nodejs";
+export const dynamic = "force-dynamic";
+
+type Ctx = { params: Promise<{ collection: string }> };
+
+function norm(value: unknown): string {
+  return String(value ?? "")
+    .replace(/\s+/g, " ")
+    .trim()
+    .toLowerCase();
+}
+
+async function currentUser(req: NextRequest): Promise<AuthUser | null> {
+  return readSessionToken(req.cookies.get(SESSION_COOKIE)?.value);
+}
+
+/** Restrict a collection to what the caller is entitled to see. */
+function scopeForUser(
+  collection: string,
+  records: any[],
+  user: AuthUser,
+): any[] {
+  // The staff mirror is non-sensitive directory data (also shipped in the
+  // public roster file) and is used by approver views only.
+  if (collection === "employees") {
+    return user.role === "staff" ? [] : records;
+  }
+
+  switch (user.role) {
+    case "staff": {
+      const mine = norm(user.email);
+      return records.filter((r) => norm(r?.staffEmail) === mine);
+    }
+    case "facility_incharge": {
+      const facility = norm(user.facility);
+      if (!facility) return [];
+      return records.filter((r) => norm(r?.facility) === facility);
+    }
+    default:
+      // county_rep, program_hr and finance approve across facilities.
+      return records;
+  }
+}
+
+export async function GET(req: NextRequest, ctx: Ctx) {
+  const { collection } = await ctx.params;
+
+  if (!isCollection(collection)) {
+    return NextResponse.json({ error: "Unknown collection." }, { status: 404 });
+  }
+
+  const user = await currentUser(req);
+  if (!user) {
+    return NextResponse.json(
+      { error: "Authentication required." },
+      { status: 401 },
+    );
+  }
+
+  const records = scopeForUser(
+    collection,
+    await readCollection(collection),
+    user,
+  );
+  return NextResponse.json({ records });
+}
+
+export async function POST(req: NextRequest, ctx: Ctx) {
+  const { collection } = await ctx.params;
+
+  if (!isCollection(collection)) {
+    return NextResponse.json({ error: "Unknown collection." }, { status: 404 });
+  }
+
+  const user = await currentUser(req);
+  if (!user) {
+    return NextResponse.json(
+      { error: "Authentication required." },
+      { status: 401 },
+    );
+  }
+
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  }
+
+  const records = Array.isArray(body?.records)
+    ? body.records
+    : Array.isArray(body)
+      ? body
+      : [];
+
+  if (records.length === 0) {
+    return NextResponse.json({ ok: true, accepted: 0 });
+  }
+
+  if (records.length > 5000) {
+    return NextResponse.json(
+      { error: "Too many records in a single request." },
+      { status: 413 },
+    );
+  }
+
+  const accepted = await upsertCollection(collection, records);
+  return NextResponse.json({ ok: true, accepted });
+}

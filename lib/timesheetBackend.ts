@@ -1,89 +1,51 @@
 // ─── Shared Timesheet Backend Sync ──────────────────────────────────────────
-// Timesheets are stored in the `timesheets` table in Supabase so both the CMaT
-// Enterprise app AND the HR Management dashboard read/write the SAME backend.
-// localStorage remains as an offline fallback.
+// Timesheets are stored server-side (see app/api/store/[collection]/route.ts)
+// so the staff member who submits a timesheet and the facility in-charge who
+// approves it read and write the SAME data, from any browser or device.
 //
-// Table schema: see supabase-migration.sql (section "Timesheets table").
-// Run that migration in the Supabase SQL Editor once.
+// localStorage is still used as an instant local cache, but it is no longer the
+// only copy — that was the bug that hid submitted timesheets from the approver
+// whenever the two people used different browsers or devices.
 // ─────────────────────────────────────────────────────────────────────────────
 
-const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL || "";
-const SUPABASE_ANON_KEY = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY || "";
-const TABLE = "timesheets";
+const ENDPOINT = "/api/store/timesheets";
 
-// Upsert the whole timesheet list to the shared backend (fire-and-forget).
-// `on_conflict=id` + `resolution=merge-duplicates` = INSERT ... ON CONFLICT DO UPDATE
-export async function pushTimesheetsToBackend(subs: any[]): Promise<void> {
+/** Fire-and-forget upsert. Resolves true when the server accepted the data. */
+export async function pushTimesheetsToBackend(subs: any[]): Promise<boolean> {
   try {
-    if (
-      !SUPABASE_URL ||
-      !SUPABASE_ANON_KEY ||
-      !Array.isArray(subs) ||
-      subs.length === 0
-    ) {
-      return;
-    }
-    await fetch(`${SUPABASE_URL}/rest/v1/${TABLE}?on_conflict=id`, {
+    if (!Array.isArray(subs) || subs.length === 0) return true;
+
+    const res = await fetch(ENDPOINT, {
       method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-        apikey: SUPABASE_ANON_KEY,
-        Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        Prefer: "resolution=merge-duplicates,return=minimal",
-      },
-      body: JSON.stringify(
-        subs.map((s) => {
-          const r = s as Record<string, any>;
-          return {
-            id: String(r.id ?? ""),
-            staff_email: r.staffEmail ?? null,
-            staff_name: r.staffName ?? null,
-            facility: r.facility ?? null,
-            year: r.year ?? null,
-            month: r.month ?? null,
-            status: r.status ?? "draft",
-            data: r, // full submission object (the app's TimesheetSubmission shape)
-            updated_at: new Date().toISOString(),
-          };
-        }),
-      ),
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        records: subs.filter((s) => s && s.id != null),
+      }),
     });
+
+    if (!res.ok) throw new Error(`store responded ${res.status}`);
+    return true;
   } catch (err) {
-    // Offline / table missing — timesheet sync silently; localStorage still works.
-    console.warn(
-      "[timesheetBackend] push failed (offline or table missing):",
-      err,
-    );
+    console.warn("[timesheetBackend] push failed:", err);
+    return false;
   }
 }
 
-// Fetch all timesheets from the shared backend.
+// Fetch every timesheet held by the server (all facilities).
 export async function pullTimesheetsFromBackend(): Promise<any[]> {
   try {
-    if (!SUPABASE_URL || !SUPABASE_ANON_KEY) return [];
-    const res = await fetch(
-      `${SUPABASE_URL}/rest/v1/${TABLE}?select=data&order=updated_at.desc`,
-      {
-        headers: {
-          apikey: SUPABASE_ANON_KEY,
-          Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-        },
-      },
-    );
+    const res = await fetch(ENDPOINT, { cache: "no-store" });
     if (!res.ok) {
-      if (res.status === 404) {
-        console.warn(
-          "[timesheetBackend] timesheets table missing — run supabase-migration.sql",
-        );
-      }
+      console.warn(
+        `[timesheetBackend] pull failed: store responded ${res.status}`,
+      );
       return [];
     }
-    const rows = await res.json();
-    return (Array.isArray(rows) ? rows : [])
-      .map((r: any) => r?.data)
-      .filter(Boolean);
+    const body = await res.json();
+    const records = Array.isArray(body?.records) ? body.records : [];
+    return records.filter(Boolean);
   } catch (err) {
-    console.warn("[timesheetBackend] pull failed (offline?):", err);
+    console.warn("[timesheetBackend] pull failed:", err);
     return [];
   }
 }

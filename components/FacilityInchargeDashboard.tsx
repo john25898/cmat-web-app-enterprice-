@@ -16,7 +16,7 @@ import {
   Umbrella,
 } from "lucide-react";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
-import { exportTimesheetReport } from "@/lib/utils";
+import { exportTimesheetReport, normalizeFacility } from "@/lib/utils";
 import type { AuthUser } from "@/lib/auth";
 import {
   pushLeavesToBackend,
@@ -257,9 +257,14 @@ export default function FacilityInchargeDashboard({
     let relevant = all.filter(
       (s) => s.status === "pending" || s.status === "returned",
     );
-    // Scope to this in-charge's facility
-    if (user.facility) {
-      relevant = relevant.filter((s) => s.facility === user.facility);
+    // Scope to this in-charge's facility. Compared through normalizeFacility so
+    // casing or stray whitespace in the imported roster cannot hide a
+    // submission from the person who has to approve it.
+    const myFacility = normalizeFacility(user.facility);
+    if (myFacility) {
+      relevant = relevant.filter(
+        (s) => normalizeFacility(s.facility) === myFacility,
+      );
     }
     relevant.sort(
       (a, b) =>
@@ -273,9 +278,9 @@ export default function FacilityInchargeDashboard({
     let relevantLeaves = allLeaves.filter(
       (l) => l.status === "pending" || l.status === "returned",
     );
-    if (user.facility) {
+    if (myFacility) {
       relevantLeaves = relevantLeaves.filter(
-        (l) => l.facility === user.facility,
+        (l) => normalizeFacility(l.facility) === myFacility,
       );
     }
     relevantLeaves.sort(
@@ -328,6 +333,58 @@ export default function FacilityInchargeDashboard({
     })();
     return () => {
       cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [refresh]);
+
+  // Keep the approval queue live. A staff member submits from their own phone
+  // or laptop, so the in-charge view has to re-read the shared store on a
+  // timer (and whenever the tab regains focus) instead of only once on mount.
+  useEffect(() => {
+    let cancelled = false;
+
+    const sync = async () => {
+      const [remoteSheets, remoteLeaves] = await Promise.all([
+        pullTimesheetsFromBackend(),
+        pullLeavesFromBackend(),
+      ]);
+      if (cancelled) return;
+
+      let changed = false;
+
+      if (remoteSheets.length > 0) {
+        const local = loadAll();
+        const merged = mergeTimesheets(local, remoteSheets);
+        if (timesheetsChanged(local, merged)) {
+          saveAll(merged);
+          changed = true;
+        }
+      }
+
+      if (remoteLeaves.length > 0) {
+        const localLeaves = loadAllLeaves();
+        const mergedLeaves = mergeLeaves(localLeaves, remoteLeaves);
+        if (leavesChanged(localLeaves, mergedLeaves)) {
+          saveAllLeaves(mergedLeaves);
+          changed = true;
+        }
+      }
+
+      if (changed) refresh();
+    };
+
+    void sync();
+    const timer = setInterval(sync, 15000);
+
+    const onFocus = () => void sync();
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onFocus);
+
+    return () => {
+      cancelled = true;
+      clearInterval(timer);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onFocus);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [refresh]);
