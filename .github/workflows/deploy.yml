@@ -1,0 +1,239 @@
+name: Deploy timesheets.chakvista.co.ke
+
+# push -> main (or manual "Run workflow") -> join the tailnet -> SSH the box ->
+# pipe deploy/deploy.sh into bash -> check the public URL.
+#
+# ── Why Tailscale ──────────────────────────────────────────────────────────
+# The box is behind carrier-grade NAT: no inbound port is reachable from the
+# internet, so a GitHub-hosted runner cannot dial it directly. The box is
+# already a node on tailnet tail944d6a.ts.net (100.120.117.89), so the runner
+# joins that same tailnet for the duration of the job and SSHes over WireGuard.
+# Nothing is exposed publicly and no port-forward is involved.
+#
+# ── Required secrets (Settings -> Secrets and variables -> Actions) ────────
+#   TAILSCALE_AUTHKEY  reusable + ephemeral key minted by the Tailscale ACCOUNT
+#                      THAT OWNS THE BOX (tail944d6a.ts.net). A key from any
+#                      other account still logs in, but it lands in a different
+#                      tailnet and every packet to the box is dropped.
+#   SSH_PRIVATE_KEY    the deploy private key whose public half is in
+#                      ~/.ssh/authorized_keys on the box.
+#   SSH_KNOWN_HOSTS    optional but recommended, so the host key is pinned:
+#                      ssh-keyscan -H 100.120.117.89 2>/dev/null | grep -v '^#'
+#
+# SSH_HOST / SSH_USER / REPO_DIR / SERVICE_NAME all default correctly for this
+# box and do NOT need to be set.
+#
+# Nothing runs until TAILSCALE_AUTHKEY exists, so this file is safe to merge
+# before the secrets are in place: the guard step self-skips with a notice.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Never let two deploys overlap. cancel-in-progress stays false on purpose:
+# killing a run halfway through the git reset, the build or the rollout would
+# leave the box in a state nobody asked for.
+concurrency:
+  group: deploy-timesheets
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Deploy over Tailscale
+    runs-on: ubuntu-latest
+    # The build alone takes 2-5 min on that box, and the rollback path rebuilds.
+    timeout-minutes: 45
+
+    steps:
+      # The runner needs the repo so the EXACT pushed copy of deploy/deploy.sh
+      # is what gets piped to the box. That also means the remote script can run
+      # `git reset --hard` without the risk of bash re-reading a file that just
+      # changed underneath it.
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Check that the deploy secrets are configured
+        id: guard
+        env:
+          TS_AUTHKEY: ${{ secrets.TAILSCALE_AUTHKEY }}
+          SSH_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+        run: |
+          if [ -z "$TS_AUTHKEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy skipped::TAILSCALE_AUTHKEY is not set. Add TAILSCALE_AUTHKEY, SSH_PRIVATE_KEY and SSH_KNOWN_HOSTS under Settings > Secrets and variables > Actions."
+          elif [ -z "$SSH_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "::notice title=Deploy skipped::SSH_PRIVATE_KEY is not set."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # The runner becomes an ephemeral tailnet node and is removed when the job
+      # ends. Deliberately NO `tags:`: a tag is only mandatory with an OAuth
+      # client, and requesting one makes Tailscale reject the login unless
+      # tagOwners is declared in the ACL.
+      # Deliberately NO `ping:`: `tailscale ping` is a DISCO probe over a
+      # different path than SSH and fails for reasons that do not affect it.
+      - name: Join the tailnet
+        id: tailscale
+        if: steps.guard.outputs.ready == 'true'
+        uses: tailscale/github-action@v4
+        with:
+          authkey: ${{ secrets.TAILSCALE_AUTHKEY }}
+          hostname: gh-timesheets-${{ github.run_id }}
+          log-mode: normal
+
+      # Peer propagation is eventually consistent, so retry instead of
+      # connecting once and blaming SSH. /dev/tcp is a bash builtin, so nothing
+      # has to be installed, and it exercises the same TCP path as ssh.
+      - name: Reach the box
+        if: steps.guard.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          EXPECTED_TAILNET: ${{ secrets.EXPECTED_TAILNET }}
+        run: |
+          set -uo pipefail
+
+          SSH_HOST="${SSH_HOST:-100.120.117.89}"
+          SSH_PORT="${SSH_PORT:-22}"
+          TARGET="$SSH_HOST:$SSH_PORT"
+
+          # Which tailnet did we actually land in? The failure that bit us once:
+          # the auth key was minted by a different Tailscale account, so the
+          # runner joined an unrelated tailnet with zero peers, `tailscale up`
+          # still succeeded, and every packet to the box was dropped.
+          if command -v tailscale >/dev/null 2>&1; then
+            tailscale status --json > /tmp/ts.json 2>/dev/null || true
+          fi
+
+          if command -v jq >/dev/null 2>&1 && [ -s /tmp/ts.json ]; then
+            GOT_TAILNET="$(jq -r '.MagicDNSSuffix // ""' /tmp/ts.json)"
+            echo "tailnet : ${GOT_TAILNET:-?}"
+            echo "peers   : $(jq -r '.Peer | length' /tmp/ts.json)"
+            EXPECTED_TAILNET="${EXPECTED_TAILNET:-tail944d6a.ts.net}"
+            if [ -n "$GOT_TAILNET" ] && [ "$GOT_TAILNET" != "$EXPECTED_TAILNET" ]; then
+              echo "::error title=Wrong tailnet::TAILSCALE_AUTHKEY belongs to '$GOT_TAILNET', but the box is on '$EXPECTED_TAILNET'. Sign in to the account that owns that tailnet and mint a fresh reusable + ephemeral key."
+              exit 1
+            fi
+          else
+            echo "(tailscale status unavailable - CLI or jq missing)"
+          fi
+
+          for attempt in 1 2 3 4 5 6; do
+            if timeout 10 bash -c "exec 3<>/dev/tcp/$SSH_HOST/$SSH_PORT" 2>/dev/null; then
+              echo "TCP $TARGET answered on attempt $attempt."
+              exit 0
+            fi
+            echo "attempt $attempt: TCP $TARGET not answering yet"
+            sleep 5
+          done
+
+          echo "::error title=Box not reachable over the tailnet::TCP $TARGET never answered (6 attempts). Check the box is powered on and shows as online in the Tailscale admin console."
+          exit 1
+
+      - name: Deploy
+        if: steps.guard.outputs.ready == 'true'
+        env:
+          SSH_HOST: ${{ secrets.SSH_HOST }}
+          SSH_USER: ${{ secrets.SSH_USER }}
+          SSH_PORT: ${{ secrets.SSH_PORT }}
+          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
+          SSH_KNOWN_HOSTS: ${{ secrets.SSH_KNOWN_HOSTS }}
+          REPO_DIR: ${{ secrets.REPO_DIR }}
+          SERVICE_NAME: ${{ secrets.SERVICE_NAME }}
+        run: |
+          set -euo pipefail
+
+          SSH_HOST="${SSH_HOST:-100.120.117.89}"
+          SSH_USER="${SSH_USER:-test}"
+          SSH_PORT="${SSH_PORT:-22}"
+          REPO_DIR="${REPO_DIR:-/opt/timesheets}"
+          SERVICE_NAME="${SERVICE_NAME:-timesheets}"
+
+          if [ -z "${SSH_PRIVATE_KEY:-}" ]; then
+            echo "::error title=Missing secret::SSH_PRIVATE_KEY is not set."
+            exit 1
+          fi
+
+          echo "target: ${SSH_USER}@${SSH_HOST}:${SSH_PORT}"
+          echo "repo:   ${REPO_DIR}"
+
+          mkdir -p ~/.ssh
+          chmod 700 ~/.ssh
+          printf '%s\n' "$SSH_PRIVATE_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+
+          if [ -n "${SSH_KNOWN_HOSTS:-}" ]; then
+            printf '%s\n' "$SSH_KNOWN_HOSTS" > ~/.ssh/known_hosts
+            echo "Using pinned host key from SSH_KNOWN_HOSTS."
+          else
+            ssh-keyscan -p "$SSH_PORT" -H "$SSH_HOST" >> ~/.ssh/known_hosts 2>/dev/null
+            echo "::warning title=Host key not pinned::Falling back to ssh-keyscan. Set SSH_KNOWN_HOSTS to pin it."
+          fi
+          chmod 600 ~/.ssh/known_hosts
+
+          SSH_OPTS=(-i ~/.ssh/deploy_key -p "$SSH_PORT"
+                    -o IdentitiesOnly=yes -o BatchMode=yes
+                    -o ConnectTimeout=10 -o ServerAliveInterval=15
+                    -o ServerAliveCountMax=40)
+          TARGET="${SSH_USER}@${SSH_HOST}"
+
+          echo "::group::Preflight"
+          ssh "${SSH_OPTS[@]}" "$TARGET" \
+            "test -d '$REPO_DIR/.git' || { echo 'MISSING clone at $REPO_DIR'; exit 1; }
+             echo \"current : \$(git -C '$REPO_DIR' rev-parse --short HEAD)\"
+             command -v node >/dev/null || { echo 'node is NOT on the non-interactive PATH'; exit 1; }
+             command -v pnpm >/dev/null || { echo 'pnpm is NOT on the non-interactive PATH'; exit 1; }
+             echo \"node    : \$(node -v)\"
+             echo \"pnpm    : \$(pnpm -v)\"
+             test -f '$REPO_DIR/.env.local' && echo '.env.local: present' || echo '.env.local: MISSING (AUTH_SECRET would fall back to the public default)'"
+          echo "::endgroup::"
+
+          # The script is piped in rather than executed from the clone, so the
+          # copy that runs is exactly the one this workflow checked out, and the
+          # `git reset --hard` inside it can never swap the file out mid-run.
+          echo "::group::Deploy"
+          ssh "${SSH_OPTS[@]}" "$TARGET" \
+            "REPO_DIR='$REPO_DIR' SERVICE_NAME='$SERVICE_NAME' bash -s" < deploy/deploy.sh
+          echo "::endgroup::"
+
+          LIVE_SHA="$(ssh "${SSH_OPTS[@]}" "$TARGET" "git -C '$REPO_DIR' rev-parse --short HEAD")"
+          LIVE_SUBJ="$(ssh "${SSH_OPTS[@]}" "$TARGET" "git -C '$REPO_DIR' log -1 --pretty=%s")"
+
+          {
+            echo "### Deployed to timesheets.chakvista.co.ke"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Commit | \`${LIVE_SHA}\` |"
+            echo "| Message | ${LIVE_SUBJ} |"
+            echo "| Triggered by | ${GITHUB_SHA::7} |"
+            echo "| URL | https://timesheets.chakvista.co.ke |"
+          } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Confirm the public site answers
+        if: steps.guard.outputs.ready == 'true'
+        run: |
+          set -uo pipefail
+          # End-to-end check through Cloudflare. The app serves a prerendered
+          # static "/" so 200 is the expected answer; a 5xx or 530 means nginx,
+          # the service or the tunnel is broken.
+          for attempt in 1 2 3 4 5; do
+            CODE="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+              https://timesheets.chakvista.co.ke/ 2>/dev/null || true)"
+            echo "attempt ${attempt}: HTTP ${CODE:-000}"
+            if [ "${CODE:-000}" = "200" ]; then
+              echo "Public site is serving."
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "::warning title=Public check inconclusive::The deploy reported success but https://timesheets.chakvista.co.ke/ did not answer 200. Check the service, nginx and cloudflared."
+          exit 0
