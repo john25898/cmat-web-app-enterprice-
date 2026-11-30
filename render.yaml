@@ -26,8 +26,10 @@ services:
     # fails the deploy instead of coming up healthy and dropping submissions.
     healthCheckPath: /api/health
     envVars:
+      # Render's current default, and the version the live service builds and
+      # runs on. Pinning it here keeps the blueprint from drifting.
       - key: NODE_VERSION
-        value: 22.18.0
+        value: 24.14.1
       # Signing key for the chak_session JWT cookie. Render generates and keeps
       # this; without it the app falls back to a public default that would let
       # anyone forge a session.
