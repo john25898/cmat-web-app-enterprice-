@@ -1,0 +1,17 @@
+# pnpm settings for this repository.
+#
+# pnpm 11 no longer reads the "pnpm" field in package.json — settings live here.
+# Keeping this file at the project root also stops pnpm from walking up to a
+# parent directory that happens to contain a pnpm-workspace.yaml, which would
+# make `pnpm install` operate on that parent project and skip this one.
+packages:
+  - "."
+
+allowBuilds:
+  core-js: true
+  msw: true
+  sharp: true
+
+# Pinned for GHSA fixes; kept in sync with pnpm-lock.yaml.
+overrides:
+  hono: 4.12.25
