@@ -1,0 +1,140 @@
+name: Smoke test
+
+# Read-only verification of the live site. Runs on every push, daily, and on
+# demand. It never writes to the store, so it is safe to run against production
+# and leaves no records behind.
+#
+# It covers the two things a deploy can silently break:
+#   1. auth  — /api/auth/login answers, and rejects bad credentials
+#   2. guards — every /api/store/* path is 401 for an anonymous caller
+#
+# ── Optional: real login + data read ───────────────────────────────────────
+# Add these repository secrets to also sign in as a real user and read their
+# records (still read-only):
+#   SMOKE_EMAIL     a staff account, e.g. someone at a test facility
+#   SMOKE_PASSWORD  its password
+# Without them that step self-skips with a notice, so the workflow is safe to
+# merge before the secrets exist.
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    # 04:17 UTC daily — off-peak, and not on the hour when everyone else runs.
+    - cron: "17 4 * * *"
+
+concurrency:
+  group: smoke-live
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+env:
+  BASE_URL: https://timesheets.chakvista.co.ke
+
+jobs:
+  smoke:
+    name: Verify the live site
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - name: Health
+        run: |
+          set -uo pipefail
+          body=""
+          for i in $(seq 1 10); do
+            body="$(curl -fsS --max-time 15 "$BASE_URL/api/health" 2>/dev/null || true)"
+            printf '%s' "$body" | grep -q '"ok":true' && break
+            echo "attempt $i: ${body:-<no response>}"
+            sleep 10
+          done
+          echo "$body"
+          printf '%s' "$body" | grep -q '"ok":true' \
+            || { echo "::error title=Health failed::/api/health did not report ok"; exit 1; }
+          printf '%s' "$body" | grep -q '"durable":true' \
+            || { echo "::error title=Not durable::records would be lost on restart"; exit 1; }
+
+      - name: Login rejects bad credentials
+        run: |
+          set -uo pipefail
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+            -X POST "$BASE_URL/api/auth/login" \
+            -H 'content-type: application/json' \
+            --data '{"email":"nobody@example.invalid","password":"definitely-wrong"}')"
+          echo "POST /api/auth/login (bad creds) -> $code"
+          case "$code" in
+            400|401) ;;
+            *) echo "::error title=Login endpoint broken::expected 400/401, got $code"; exit 1 ;;
+          esac
+
+      - name: Login rejects a missing body
+        run: |
+          set -uo pipefail
+          code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+            -X POST "$BASE_URL/api/auth/login" \
+            -H 'content-type: application/json' --data '{}')"
+          echo "POST /api/auth/login (empty body) -> $code"
+          [ "$code" -ge 400 ] && [ "$code" -lt 500 ] \
+            || { echo "::error title=Login endpoint broken::expected 4xx, got $code"; exit 1; }
+
+      - name: Anonymous callers are refused
+        run: |
+          set -uo pipefail
+          fail=0
+          check() {
+            local method="$1" path="$2" code
+            code="$(curl -s -o /dev/null -w '%{http_code}' --max-time 20 \
+              -X "$method" "$BASE_URL$path" \
+              -H 'content-type: application/json' --data '{"records":[]}')"
+            printf '%-6s %-32s -> %s\n' "$method" "$path" "$code"
+            [ "$code" = "401" ] || { echo "::error::expected 401 from $method $path, got $code"; fail=1; }
+          }
+          for c in timesheets leave_requests employees hr_employee_changes; do
+            check GET "/api/store/$c"
+          done
+          check POST "/api/store/timesheets"
+          check GET  "/api/store/backup"
+          check GET  "/api/health?detail=1"
+          exit "$fail"
+
+      - name: Real login and record read
+        id: real
+        env:
+          SMOKE_EMAIL: ${{ secrets.SMOKE_EMAIL }}
+          SMOKE_PASSWORD: ${{ secrets.SMOKE_PASSWORD }}
+        run: |
+          set -uo pipefail
+          if [ -z "${SMOKE_EMAIL:-}" ] || [ -z "${SMOKE_PASSWORD:-}" ]; then
+            echo "::notice title=Skipped::SMOKE_EMAIL / SMOKE_PASSWORD are not set, so the authenticated check did not run."
+            exit 0
+          fi
+
+          jar="$(mktemp)"
+          code="$(curl -s -o /tmp/login.json -w '%{http_code}' --max-time 20 \
+            -c "$jar" -X POST "$BASE_URL/api/auth/login" \
+            -H 'content-type: application/json' \
+            --data "$(jq -nc --arg e "$SMOKE_EMAIL" --arg p "$SMOKE_PASSWORD" '{email:$e,password:$p}')")"
+          echo "login -> $code"
+          [ "$code" = "200" ] || { echo "::error title=Login failed::HTTP $code — $(head -c 200 /tmp/login.json)"; exit 1; }
+
+          me="$(curl -s --max-time 20 -b "$jar" "$BASE_URL/api/auth/me")"
+          echo "me -> $me"
+          printf '%s' "$me" | grep -q '"user"' \
+            || { echo "::error title=Session not established::/api/auth/me did not return a user"; exit 1; }
+
+          ts="$(curl -s -o /tmp/ts.json -w '%{http_code}' --max-time 20 -b "$jar" "$BASE_URL/api/store/timesheets")"
+          echo "store/timesheets -> $ts ($(jq '.records | length // 0' /tmp/ts.json 2>/dev/null) record(s))"
+          [ "$ts" = "200" ] || { echo "::error title=Store read failed::HTTP $ts"; exit 1; }
+
+          # The cookie must not be readable by page scripts.
+          if grep -qi 'chak_session' "$jar"; then
+            if grep -i 'chak_session' "$jar" | grep -qi '#HttpOnly_'; then
+              echo "session cookie is HttpOnly"
+            else
+              echo "::warning title=Cookie not HttpOnly::the session cookie may be readable from JavaScript"
+            fi
+          fi
+          rm -f "$jar"
