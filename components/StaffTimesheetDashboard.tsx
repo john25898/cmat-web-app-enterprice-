@@ -20,6 +20,7 @@ import {
   Trash2,
   Download,
 } from "lucide-react";
+import ChangePasswordButton from "@/components/ChangePasswordButton";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import type { AuthUser } from "@/lib/auth";
 import {
@@ -955,6 +956,7 @@ export default function StaffTimesheetDashboard({
                 </p>
                 <p className="text-[11px] text-gray-500">{userEmail}</p>
               </div>
+              <ChangePasswordButton email={userEmail} variant="icon" />
               <button
                 onClick={onLogout}
                 className="ml-1 rounded-xl p-2 text-gray-400 hover:bg-red-50 hover:text-red-500 transition-all"

@@ -14,6 +14,7 @@ import {
   Eye,
   CheckCircle,
 } from "lucide-react";
+import ChangePasswordButton from "@/components/ChangePasswordButton";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import type { AuthUser } from "@/lib/auth";
 import rosterData from "@/data/roster.json";
@@ -559,6 +560,7 @@ export default function FinanceDashboard({
                 Only Program HR–approved records
               </span>
             </div>
+            <ChangePasswordButton email={userEmail} />
             <button
               onClick={onLogout}
               className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"

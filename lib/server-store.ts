@@ -84,6 +84,18 @@ const DATA_DIR = CONFIGURED_DATA_DIR
   ? path.resolve(/*turbopackIgnore: true*/ CONFIGURED_DATA_DIR)
   : path.join(/*turbopackIgnore: true*/ APP_ROOT, ".data");
 
+/**
+ * Absolute directory the file-backed store writes to.
+ *
+ * Exposed so the credential store can put changed passwords in the SAME
+ * durable place as the records. `data/users.json` is inside the git clone, and
+ * a deploy runs `git reset --hard`, so anything written there would be reverted
+ * on the next push.
+ */
+export function storeDir(): string {
+  return DATA_DIR;
+}
+
 export const COLLECTIONS = [
   "timesheets",
   "leave_requests",

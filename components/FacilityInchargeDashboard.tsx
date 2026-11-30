@@ -15,6 +15,7 @@ import {
   Search,
   Umbrella,
 } from "lucide-react";
+import ChangePasswordButton from "@/components/ChangePasswordButton";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import { exportTimesheetReport, normalizeFacility } from "@/lib/utils";
 import type { AuthUser } from "@/lib/auth";
@@ -548,6 +549,7 @@ export default function FacilityInchargeDashboard({
               )}
             </button>
           </div>
+          <ChangePasswordButton email={userEmail} />
           <button
             onClick={onLogout}
             className="flex items-center gap-2 rounded-lg px-3 py-2 text-sm text-gray-700 hover:bg-gray-100"
