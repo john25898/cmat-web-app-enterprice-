@@ -135,6 +135,28 @@ jobs:
             sleep 5
           done
 
+          # Split the problem. A normal /dev/tcp connect goes through the kernel
+          # routing table and can be dropped by a host firewall, so on its own it
+          # cannot say whether the WIREGUARD PATH is broken or the BOX is
+          # refusing. These two probe the tailnet itself:
+          #   tailscale ping  -> is there a working WireGuard path at all?
+          #   tailscale nc    -> can we open the port over that path, bypassing
+          #                      the runner's own routing decisions?
+          # Working ping + failing nc  => the box is dropping it (its firewall).
+          # Failing ping               => the tailnet path/ACL is the problem.
+          echo "::group::tailnet data path"
+          echo "--- route ---"
+          ip route get "$SSH_HOST" 2>&1 || true
+          echo "--- tailscale ping ---"
+          timeout 30 tailscale ping -c 3 "$SSH_HOST" 2>&1 || echo "(tailscale ping failed)"
+          echo "--- tailscale nc $SSH_HOST $SSH_PORT ---"
+          if timeout 15 tailscale nc "$SSH_HOST" "$SSH_PORT" < /dev/null 2>&1; then
+            echo "tailscale nc CONNECTED (path and port are both fine; only the normal route is blocked)"
+          else
+            echo "tailscale nc FAILED (nothing is listening or the box is filtering the tailnet path)"
+          fi
+          echo "::endgroup::"
+
           # The TCP check failed, so the important question is now "is the
           # address we hold still the box's address?". Print the whole peer
           # table so the answer is in the log instead of a guess: a node key
