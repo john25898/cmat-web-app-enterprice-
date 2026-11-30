@@ -135,7 +135,22 @@ jobs:
             sleep 5
           done
 
-          echo "::error title=Box not reachable over the tailnet::TCP $TARGET never answered (6 attempts). Check the box is powered on and shows as online in the Tailscale admin console."
+          # The TCP check failed, so the important question is now "is the
+          # address we hold still the box's address?". Print the whole peer
+          # table so the answer is in the log instead of a guess: a node key
+          # that expired and was re-registered comes back on a DIFFERENT
+          # 100.x address, and then this job can never reach it no matter how
+          # many times it retries.
+          echo "::group::tailnet peer table"
+          if command -v tailscale >/dev/null 2>&1; then
+            tailscale status || true
+          fi
+          if command -v jq >/dev/null 2>&1 && [ -s /tmp/ts.json ]; then
+            jq -r '.Peer[] | "\(.HostName)\t\(.TailscaleIPs[0] // "?")\tonline=\(.Online)"' /tmp/ts.json 2>/dev/null || true
+          fi
+          echo "::endgroup::"
+
+          echo "::error title=Box not reachable over the tailnet::TCP $TARGET never answered (6 attempts). Check the peer table just above: if the box is listed on a different 100.x address, or online=false, fix that in the Tailscale admin console or set the SSH_HOST secret to the current address."
           exit 1
 
       - name: Deploy
