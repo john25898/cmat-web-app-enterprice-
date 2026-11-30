@@ -1,69 +1,15 @@
 "use client";
 
 import { useState } from "react";
-import {
-  Mail,
-  ArrowRight,
-  Clock,
-  ClipboardCheck,
-  Shield,
-  KeyRound,
-  Wallet,
-  ShieldCheck,
-} from "lucide-react";
-import { authenticate, type AuthUser, type UserRole } from "@/lib/auth";
+import { Mail, ArrowRight, KeyRound } from "lucide-react";
+import { authenticate, type AuthUser } from "@/lib/auth";
 import { pushStaffToBackend } from "@/lib/staffBackend";
 
 interface LoginPageProps {
   onLogin: (user: AuthUser) => void;
 }
 
-const roles: {
-  value: UserRole;
-  label: string;
-  description: string;
-  icon: React.ReactNode;
-  color: string;
-}[] = [
-  {
-    value: "staff",
-    label: "Staff",
-    description: "Log timesheets & track work hours",
-    icon: <Clock className="h-5 w-5" />,
-    color: "from-indigo-500 to-indigo-700",
-  },
-  {
-    value: "facility_incharge",
-    label: "Facility In-Charge",
-    description: "Approve staff timesheets",
-    icon: <ClipboardCheck className="h-5 w-5" />,
-    color: "from-violet-500 to-purple-700",
-  },
-  {
-    value: "county_rep",
-    label: "County Rep",
-    description: "County-level timesheet approval",
-    icon: <ShieldCheck className="h-5 w-5" />,
-    color: "from-teal-500 to-cyan-700",
-  },
-  {
-    value: "program_hr",
-    label: "Program HR",
-    description: "Final approval of timesheets",
-    icon: <Shield className="h-5 w-5" />,
-    color: "from-emerald-500 to-emerald-700",
-  },
-  {
-    value: "finance",
-    label: "Finance",
-    description: "View approved timesheets & leave forms",
-    icon: <Wallet className="h-5 w-5" />,
-    color: "from-sky-500 to-blue-700",
-  },
-];
-
 export default function LoginPage({ onLogin }: LoginPageProps) {
-  const [selectedRole, setSelectedRole] = useState<UserRole | null>(null);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
@@ -71,11 +17,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
-
-    if (!selectedRole) {
-      setError("Please select a role");
-      return;
-    }
 
     if (!email || !password) {
       setError("Please fill in all fields");
@@ -87,8 +28,8 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       return;
     }
 
-    // Every role is credential-backed. The selected card is a hint only —
-    // the real role, facility and county are resolved from the account.
+    // The role is never user-selected; it is resolved from the account
+    // record so the dashboard shown always matches the real permissions.
     const user = authenticate(email, password);
     if (!user) {
       setError(
@@ -127,74 +68,6 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
                 {error}
               </div>
             )}
-
-            {/* Role Selection */}
-            <div>
-              <label className="block text-sm font-medium text-gray-700 mb-3">
-                Select Your Role
-              </label>
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                {roles.map((role) => (
-                  <button
-                    key={role.value}
-                    type="button"
-                    onClick={() => setSelectedRole(role.value)}
-                    className={`relative flex flex-col items-center gap-2 rounded-xl border-2 p-4 text-center transition-all ${
-                      selectedRole === role.value
-                        ? "border-teal-500 bg-teal-50 shadow-sm shadow-teal-100"
-                        : "border-gray-100 bg-gray-50/50 hover:border-gray-200 hover:bg-gray-50"
-                    }`}
-                  >
-                    <div
-                      className={`flex h-10 w-10 items-center justify-center rounded-xl bg-gradient-to-br text-white shadow-sm ${
-                        role.color
-                      } ${
-                        selectedRole === role.value ? "scale-110" : ""
-                      } transition-transform`}
-                    >
-                      {role.icon}
-                    </div>
-                    <div>
-                      <p
-                        className={`text-sm font-semibold ${
-                          selectedRole === role.value
-                            ? "text-teal-800"
-                            : "text-gray-700"
-                        }`}
-                      >
-                        {role.label}
-                      </p>
-                      <p
-                        className={`text-[11px] leading-tight ${
-                          selectedRole === role.value
-                            ? "text-teal-600"
-                            : "text-gray-400"
-                        }`}
-                      >
-                        {role.description}
-                      </p>
-                    </div>
-                    {selectedRole === role.value && (
-                      <div className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-teal-500 text-white shadow">
-                        <svg
-                          className="h-3 w-3"
-                          fill="none"
-                          viewBox="0 0 24 24"
-                          stroke="currentColor"
-                          strokeWidth={3}
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            d="M5 13l4 4L19 7"
-                          />
-                        </svg>
-                      </div>
-                    )}
-                  </button>
-                ))}
-              </div>
-            </div>
 
             {/* Email */}
             <div>
@@ -255,17 +128,15 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
           </form>
 
           {/* Credential hint */}
-          {selectedRole && (
-            <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
-              <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
-              <p className="text-xs leading-relaxed text-amber-800">
-                Use the username and password from your employee record (e.g.
-                <span className="font-semibold"> your.name@chak.org</span>).
-                Your role, facility and county are detected automatically from
-                your account.
-              </p>
-            </div>
-          )}
+          <div className="mt-4 flex items-start gap-2 rounded-xl border border-amber-100 bg-amber-50 px-4 py-3">
+            <KeyRound className="mt-0.5 h-4 w-4 shrink-0 text-amber-500" />
+            <p className="text-xs leading-relaxed text-amber-800">
+              Sign in with the username and password from your employee record
+              (e.g. <span className="font-semibold">your.name@chak.org</span>).
+              Your role, facility and county are detected automatically from
+              your account.
+            </p>
+          </div>
         </div>
 
         {/* Info footer */}
