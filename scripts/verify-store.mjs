@@ -51,6 +51,22 @@ const ALLOW_EPHEMERAL = process.argv.includes("--allow-ephemeral");
 const configured = (process.env.CHAK_DATA_DIR ?? "").trim();
 const dir = configured ? path.resolve(configured) : path.join(ROOT, ".data");
 
+// Mirrors REMOTE_ENABLED in lib/server-store.ts.
+const remoteUrl = (
+  process.env.SUPABASE_URL ??
+  process.env.NEXT_PUBLIC_SUPABASE_URL ??
+  ""
+)
+  .trim()
+  .replace(/\/+$/, "");
+const remoteKey = (
+  process.env.SUPABASE_SERVICE_ROLE_KEY ??
+  process.env.SUPABASE_ANON_KEY ??
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+  ""
+).trim();
+const remote = Boolean(remoteUrl && remoteKey);
+
 const isInside = (child, parent) => {
   const rel = path.relative(parent, child);
   return rel === "" || (!rel.startsWith("..") && !path.isAbsolute(rel));
@@ -67,7 +83,10 @@ const acknowledged = process.env.CHAK_ALLOW_EPHEMERAL_STORE === "1";
 let durable = false;
 let reason = "";
 
-if (mount) {
+if (remote) {
+  durable = true;
+  reason = "records are stored in Supabase Postgres (unaffected by redeploys)";
+} else if (mount) {
   durable = true;
   reason = `on the disk mounted at ${mount}`;
 } else if (configured && !insideApp) {
@@ -84,25 +103,56 @@ if (mount) {
   reason = `running on ${host} but the data directory is inside the application bundle`;
 }
 
-// ── Probe: write, read back, delete ───────────────────────────────────────
-const probeFile = path.join(dir, `.verify-probe-${process.pid}`);
-const payload = `probe ${Date.now()}`;
+// ── Probe ─────────────────────────────────────────────────────────────────
 let writable = false;
 let probeError = null;
+let remoteCounts = null;
 
-try {
-  await fs.mkdir(dir, { recursive: true });
-  await fs.writeFile(probeFile, payload, "utf8");
-  writable = (await fs.readFile(probeFile, "utf8")) === payload;
-  await fs.unlink(probeFile);
-} catch (error) {
-  probeError = error instanceof Error ? error.message : String(error);
+if (remote) {
+  try {
+    remoteCounts = {};
+    for (const collection of COLLECTIONS) {
+      const response = await fetch(
+        `${remoteUrl}/rest/v1/${collection}?select=id`,
+        {
+          headers: {
+            apikey: remoteKey,
+            authorization: `Bearer ${remoteKey}`,
+          },
+          signal: AbortSignal.timeout(20_000),
+        },
+      );
+      if (!response.ok) {
+        throw new Error(
+          `${collection} -> ${response.status} ${(await response.text()).slice(0, 200)}`,
+        );
+      }
+      remoteCounts[collection] = (await response.json()).length;
+    }
+    writable = true;
+  } catch (error) {
+    probeError = error instanceof Error ? error.message : String(error);
+  }
+} else {
+  const probeFile = path.join(dir, `.verify-probe-${process.pid}`);
+  const payload = `probe ${Date.now()}`;
+  try {
+    await fs.mkdir(dir, { recursive: true });
+    await fs.writeFile(probeFile, payload, "utf8");
+    writable = (await fs.readFile(probeFile, "utf8")) === payload;
+    await fs.unlink(probeFile);
+  } catch (error) {
+    probeError = error instanceof Error ? error.message : String(error);
+  }
 }
 
 // ── Report ────────────────────────────────────────────────────────────────
 console.log("CHAK timesheet store");
-console.log(`  directory : ${dir}`);
-console.log(`  source    : ${configured ? "CHAK_DATA_DIR" : "default (<project>/.data)"}`);
+console.log(`  backend   : ${remote ? "supabase" : "files"}`);
+console.log(`  directory : ${remote ? "(remote database)" : dir}`);
+console.log(
+  `  source    : ${remote ? "SUPABASE_URL + key" : configured ? "CHAK_DATA_DIR" : "default (<project>/.data)"}`,
+);
 console.log(`  platform  : ${host ?? "local / unknown"}`);
 console.log(`  mount     : ${mount ?? "none detected"}`);
 console.log(`  writable  : ${writable ? "yes" : "NO"}`);
@@ -111,21 +161,32 @@ if (probeError) console.log(`  error     : ${probeError}`);
 
 if (VERBOSE) {
   console.log("\n  collections:");
-  for (const collection of COLLECTIONS) {
-    const file = path.join(dir, `${collection}.json`);
-    try {
-      const parsed = JSON.parse(await fs.readFile(file, "utf8"));
+  if (remote) {
+    for (const collection of COLLECTIONS) {
+      const count = remoteCounts?.[collection];
       console.log(
-        `    ${collection.padEnd(20)} ${Array.isArray(parsed) ? parsed.length : 0} record(s)`,
+        `    ${collection.padEnd(20)} ${count == null ? "—" : `${count} record(s)`}`,
       );
-    } catch {
-      console.log(`    ${collection.padEnd(20)} —`);
+    }
+  } else {
+    for (const collection of COLLECTIONS) {
+      const file = path.join(dir, `${collection}.json`);
+      try {
+        const parsed = JSON.parse(await fs.readFile(file, "utf8"));
+        console.log(
+          `    ${collection.padEnd(20)} ${Array.isArray(parsed) ? parsed.length : 0} record(s)`,
+        );
+      } catch {
+        console.log(`    ${collection.padEnd(20)} —`);
+      }
     }
   }
 }
 
 if (!writable) {
-  console.error("\n✗ the data directory is not writable — submissions will fail.");
+  console.error(
+    "\n✗ the data directory is not writable — submissions will fail.",
+  );
   process.exit(1);
 }
 
@@ -148,9 +209,11 @@ if (!durable) {
       "",
       "✗ storage is EPHEMERAL — a redeploy deletes every submitted timesheet.",
       "",
-      "  Fix: attach a persistent disk and set CHAK_DATA_DIR to its mount.",
-      "  This repo ships render.yaml, which mounts 1 GB at /var/data:",
-      "      CHAK_DATA_DIR=/var/data",
+      "  Fix (any plan): point the app at Supabase by setting SUPABASE_URL and",
+      "      SUPABASE_ANON_KEY.",
+      "  Fix (paid plan): attach a persistent disk and set CHAK_DATA_DIR to its",
+      "      mount. render.yaml mounts 1 GB at /var/data:",
+      "          CHAK_DATA_DIR=/var/data",
       "",
       "  If you accept the risk, set CHAK_ALLOW_EPHEMERAL_STORE=1.",
     ].join("\n"),

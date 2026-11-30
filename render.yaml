@@ -1,27 +1,29 @@
 # Render blueprint — https://render.com/docs/blueprint-spec
 #
-# ── Why this file exists ──────────────────────────────────────────────────
-# Timesheets and leave requests are kept in a JSON store on disk
-# (see lib/server-store.ts). Render's default filesystem is wiped on every
-# deploy and every restart, which would silently delete every submitted
-# timesheet. The service below mounts a persistent disk and points
-# CHAK_DATA_DIR at the mount, so records survive redeploys.
+# ── Where the data lives ─────────────────────────────────────────────────
+# lib/server-store.ts picks a backend automatically:
 #
-# Persistent disks require a paid instance type. On the free plan there is no
-# way to keep the files across deploys — if you must stay on free, set
-# CHAK_ALLOW_EPHEMERAL_STORE=1 to acknowledge it and export data regularly via
-# GET /api/store/backup.
-# ──────────────────────────────────────────────────────────────────────────
+#   Supabase Postgres  when SUPABASE_URL + SUPABASE_ANON_KEY are set  → durable
+#   local JSON files   otherwise (CHAK_DATA_DIR or <cwd>/.data)       → ephemeral
+#
+# Render's free plan CANNOT attach a persistent disk ("Disks are not supported
+# for free compute plans"), and the free filesystem is wiped on every deploy,
+# restart and idle spin-down. So the blueprint below targets the free plan and
+# relies on Supabase for durability — no disk required.
+#
+# To move to a paid plan with a disk instead, set plan: starter, add
+# CHAK_DATA_DIR=/var/data, and uncomment the `disk:` block at the bottom.
+# ─────────────────────────────────────────────────────────────────────────
 services:
   - type: web
     name: cmat-web-app-enterprice
     runtime: node
-    plan: starter # persistent disks are not available on the free plan
+    plan: free
     branch: main
     buildCommand: pnpm install --frozen-lockfile && pnpm build
     startCommand: pnpm start
-    # Fails the deploy if the data directory cannot be written, instead of
-    # coming up healthy and quietly dropping submissions.
+    # Reports 503 when the store cannot be reached, so a broken configuration
+    # fails the deploy instead of coming up healthy and dropping submissions.
     healthCheckPath: /api/health
     envVars:
       - key: NODE_VERSION
@@ -31,11 +33,18 @@ services:
       # anyone forge a session.
       - key: AUTH_SECRET
         generateValue: true
-      # Where the shared JSON store lives — must be the disk mount, not the
-      # application directory.
-      - key: CHAK_DATA_DIR
-        value: /var/data
-    disk:
-      name: chak-timesheet-data
-      mountPath: /var/data
-      sizeGB: 1
+      # Durable record storage. Set these in the dashboard (they are project
+      # specific, so they are not committed here).
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+
+# ── Paid plan only ───────────────────────────────────────────────────────
+# Persistent disks require a paid instance type. If you upgrade:
+#   plan: starter
+#   envVars: add  - key: CHAK_DATA_DIR  value: /var/data
+#   disk:
+#     name: chak-timesheet-data
+#     mountPath: /var/data
+#     sizeGB: 1

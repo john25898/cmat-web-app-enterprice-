@@ -102,8 +102,12 @@ Create `.env.local` in the project root (or copy `.env.example`):
 # Required in production. Signs the session cookie.
 AUTH_SECRET=<long-random-string>
 
-# Where the shared JSON store is written. Defaults to <project>/.data.
-# In production this MUST point at a persistent disk.
+# Durable record storage (recommended). Set both to keep records in Supabase.
+SUPABASE_URL=<project-url>
+SUPABASE_ANON_KEY=<anon-key>
+
+# Only used when Supabase is not configured. Defaults to <project>/.data,
+# and in production would have to be a persistent disk.
 CHAK_DATA_DIR=
 ```
 
@@ -117,25 +121,30 @@ node scripts/ensure-auth-secret.mjs
 a built-in development secret and logs a warning; because that fallback value is in the
 source, anyone could then forge a valid session cookie.
 
-> **Supabase is no longer used.** The project the app pointed at stopped resolving, so
-> every sync silently failed and a timesheet submitted on a staff device never reached
-> the facility in-charge. `NEXT_PUBLIC_SUPABASE_URL` / `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-> are now ignored and can be deleted.
+> **Supabase is used for record storage now, but not for auth.** Sign-in is handled by
+> `/api/auth/*` and `data/users.json`; Supabase is only the durable database behind
+> `/api/store`. See [Data storage and durability](#data-storage-and-durability).
 
 ---
 
 ## Data storage and durability
 
 All timesheets, leave requests, the staff mirror and HR change requests live in a
-JSON store served by `/api/store/:collection` (`lib/server-store.ts`). Writes are
-union-merged by `id` and applied atomically (`tmp` file + `rename`), so nothing is ever
-deleted and a stale client cannot clobber another user's submission.
+single store served by `/api/store/:collection` (`lib/server-store.ts`). Writes are
+union-merged by `id`, so nothing is ever deleted and a stale client cannot clobber
+another user's submission.
 
-Records are kept at `CHAK_DATA_DIR`, or `<project>/.data` when unset.
+The store picks a backend automatically:
 
-**This directory must survive redeploys.** Render (and Heroku, Cloud Run, Vercel) wipe
-their default filesystem on every deploy and restart, which would silently delete every
-submitted timesheet. A persistent disk is required:
+| Condition                                           | Backend                                          | Survives redeploys? |
+| --------------------------------------------------- | ------------------------------------------------ | ------------------- |
+| `SUPABASE_URL` + `SUPABASE_ANON_KEY` set            | Supabase Postgres (`{ id, data jsonb }` per row) | **yes**             |
+| otherwise, `CHAK_DATA_DIR` points at a mounted disk | local JSON files                                 | yes                 |
+| otherwise                                           | local JSON files in `<project>/.data`            | **no**              |
+
+Render (and Heroku, Cloud Run, Vercel) wipe their default filesystem on every deploy
+and restart, which would silently delete every submitted timesheet. Render's **free
+plan cannot attach a persistent disk**, so Supabase is the intended backend there.
 
 ```bash
 # Is the current setup safe?
@@ -143,44 +152,53 @@ node scripts/verify-store.mjs --verbose
 ```
 
 The app also reports this itself:
-- On startup it prints a loud `EPHEMERAL STORAGE` warning if the directory is unsafe.
+
+- On startup it prints a loud `EPHEMERAL STORAGE` warning if the store is unsafe.
 - `GET /api/health` returns `durable: false` and `503` when the store is unusable, so a
   platform health check fails the deploy instead of coming up healthy and losing data.
-- `GET /api/health?detail=1` (supervisor role) returns the full path, mount, writability
-  and per-collection counts.
+- `GET /api/health?detail=1` (supervisor role) returns the backend, directory, mount,
+  writability and per-collection counts.
 
 ### Deploying to Render
 
-`render.yaml` in the repo root is a blueprint that mounts a 1 GB disk at `/var/data`
-and sets `CHAK_DATA_DIR=/var/data`:
+`render.yaml` in the repo root targets the free plan and relies on Supabase, since
+**disks are not available on free compute plans**:
 
 ```yaml
-disk:
-  name: chak-timesheet-data
-  mountPath: /var/data
-  sizeGB: 1
+plan: free
 envVars:
-  - key: CHAK_DATA_DIR
-    value: /var/data
   - key: AUTH_SECRET
     generateValue: true
+  - key: SUPABASE_URL
+    sync: false # set in the dashboard
+  - key: SUPABASE_ANON_KEY
+    sync: false # set in the dashboard
+healthCheckPath: /api/health
 ```
 
-**Persistent disks are not available on Render's free plan.** If the service already
-exists, apply the disk from **Dashboard → your service → Disks → Add Disk**
-(mount path `/var/data`), then add `CHAK_DATA_DIR=/var/data` under **Environment**.
+For an existing service that was not created from the blueprint, set the same three
+variables under **Environment** and add a health check path of `/api/health` under
+**Settings**. No disk is needed.
 
-If you must stay on the free plan, storage is unavoidably ephemeral. Set
-`CHAK_ALLOW_EPHEMERAL_STORE=1` to acknowledge it, and export regularly:
-`GET /api/store/backup` (supervisor role) downloads the entire store as one JSON file.
+If you upgrade to a paid instance type and prefer files over Supabase, add a disk
+(mount path `/var/data`), set `CHAK_DATA_DIR=/var/data`, and leave the Supabase
+variables unset.
+
+As a last resort, `CHAK_ALLOW_EPHEMERAL_STORE=1` silences the warning and export data
+regularly with `GET /api/store/backup` (supervisor role), which downloads the entire
+store as one JSON file.
 
 ---
 
 ## Database setup
 
-Not required. The Supabase migrations (`supabase-migration.sql`,
-`supabase-timesheets-migration.sql`) are kept for reference only — the app no longer
-connects to Supabase.
+Run the SQL in `supabase-store-migration.sql` once against a new Supabase project.
+It creates the four tables the store uses (`timesheets`, `leave_requests`, `employees`,
+`hr_employee_changes`), each with an `id` primary key and a `data jsonb` column, plus
+the two extra non-null columns `hr_employee_changes` needs (`change_type`, `ref_id`).
+
+No migration is needed for shape changes — a record is stored whole in `data`, so
+adding fields to a timesheet never requires a schema update.
 
 ---
 

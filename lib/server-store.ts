@@ -12,15 +12,23 @@ import path from "node:path";
 // This module gives every signed-in user the SAME data, served by our own API
 // routes (guarded by proxy.ts) and persisted as JSON files on the server.
 //
-// ── Durability ──
-// The files live at CHAK_DATA_DIR, or <cwd>/.data when unset. On a host with an
-// ephemeral filesystem (Render, Heroku, Cloud Run, ...) that default is wiped
-// on every deploy and restart, which silently deletes every submitted
-// timesheet. `describeStore()` classifies the current setup as "durable" or
-// "ephemeral", `ensureStoreReady()` prints a loud warning for the latter, and
-// `GET /api/health` reports it so a bad deploy fails loudly instead of quietly
-// losing data. Production needs a persistent disk with CHAK_DATA_DIR pointing
-// at its mount — see render.yaml.
+// ── Backends ──
+// Two backends, chosen automatically:
+//
+//   Supabase (durable)  when SUPABASE_URL + a Supabase key are set. Rows live
+//                       in the existing tables and the record itself is stored
+//                       in the `data` jsonb column, so the shape never drifts.
+//   Files (dev only)    CHAK_DATA_DIR, or <cwd>/.data. On a host with an
+//                       ephemeral filesystem (Render, Heroku, Cloud Run, ...)
+//                       that is wiped on every deploy and restart, which
+//                       silently deletes every submitted timesheet.
+//
+// Render's free plan cannot attach a persistent disk, so for that plan the
+// Supabase backend is the only way to keep timesheets across restarts.
+// `describeStore()` classifies the current setup as "durable" or "ephemeral",
+// `ensureStoreReady()` prints a loud warning for the latter, and
+// `GET /api/health` reports it so a bad setup fails loudly instead of quietly
+// losing data.
 // ─────────────────────────────────────────────────────────────────────────────
 
 /** Hosts whose default filesystem does NOT survive a redeploy. */
@@ -44,6 +52,30 @@ const PERSISTENT_MOUNTS = [
 
 const APP_ROOT = process.cwd();
 const CONFIGURED_DATA_DIR = process.env.CHAK_DATA_DIR?.trim() ?? "";
+
+// ─── Remote backend (Supabase REST) ─────────────────────────────────────────
+// A server-side key is preferred; the public anon key is accepted so the same
+// credentials already present in the dashboard keep working.
+const REMOTE_URL = (
+  process.env.SUPABASE_URL ??
+  process.env.NEXT_PUBLIC_SUPABASE_URL ??
+  ""
+)
+  .trim()
+  .replace(/\/+$/, "");
+
+const REMOTE_KEY = (
+  process.env.SUPABASE_SERVICE_ROLE_KEY ??
+  process.env.SUPABASE_ANON_KEY ??
+  process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY ??
+  ""
+).trim();
+
+/** True when a remote database is configured and should own the records. */
+export const REMOTE_ENABLED = Boolean(REMOTE_URL && REMOTE_KEY);
+
+const REMOTE_LABEL = "Supabase Postgres";
+const REMOTE_TIMEOUT_MS = 15_000;
 
 // The `turbopackIgnore` hints stop the bundler from tracing filesystem paths
 // that are resolved at runtime (CHAK_DATA_DIR points at a mounted disk, which
@@ -73,8 +105,12 @@ function fileFor(collection: Collection): string {
 
 export type StoreMode = "durable" | "ephemeral";
 
+export type StoreBackend = "supabase" | "files";
+
 export type StoreDescription = {
-  /** Absolute path the records are written to. */
+  /** Where the records actually live. */
+  backend: StoreBackend;
+  /** Absolute path the records are written to (files backend only). */
   dir: string;
   /** Whether CHAK_DATA_DIR was supplied by the environment. */
   configured: boolean;
@@ -117,7 +153,23 @@ export function describeStore(): StoreDescription {
   const mount = mountFor(DATA_DIR);
   const acknowledged = process.env.CHAK_ALLOW_EPHEMERAL_STORE === "1";
 
+  // A remote database outlives the container, so it is durable by definition
+  // regardless of what the local filesystem does.
+  if (REMOTE_ENABLED) {
+    return {
+      backend: "supabase",
+      dir: DATA_DIR,
+      configured: Boolean(CONFIGURED_DATA_DIR),
+      mode: "durable",
+      host,
+      mount,
+      reason: `records are stored in ${REMOTE_LABEL}, which is unaffected by redeploys`,
+      acknowledged,
+    };
+  }
+
   const base = {
+    backend: "files" as const,
     dir: DATA_DIR,
     configured: Boolean(CONFIGURED_DATA_DIR),
     host,
@@ -178,8 +230,10 @@ function warnIfEphemeral(desc: StoreDescription): void {
       "Every deploy and every instance restart deletes this directory, taking",
       "all submitted timesheets and leave requests with it.",
       "",
-      "Fix: attach a persistent disk and set CHAK_DATA_DIR to its mount path.",
-      "This repo ships render.yaml, which mounts a 1 GB disk at /var/data.",
+      "Fix (any plan): set SUPABASE_URL and SUPABASE_ANON_KEY so records live in",
+      `  ${REMOTE_LABEL} instead of a local directory.`,
+      "Fix (paid plan): attach a persistent disk and set CHAK_DATA_DIR to its",
+      "  mount path. render.yaml mounts 1 GB at /var/data.",
       "Check the live status at GET /api/health?detail=1.",
       rule,
       "",
@@ -187,14 +241,62 @@ function warnIfEphemeral(desc: StoreDescription): void {
   );
 }
 
+// ─── Remote backend helpers ─────────────────────────────────────────────────
+
+function remoteHeaders(
+  extra: Record<string, string> = {},
+): Record<string, string> {
+  return {
+    apikey: REMOTE_KEY,
+    authorization: `Bearer ${REMOTE_KEY}`,
+    "content-type": "application/json",
+    ...extra,
+  };
+}
+
+async function remoteRequest(
+  pathAndQuery: string,
+  init: RequestInit = {},
+): Promise<Response> {
+  const response = await fetch(`${REMOTE_URL}/rest/v1/${pathAndQuery}`, {
+    ...init,
+    headers: remoteHeaders((init.headers as Record<string, string>) ?? {}),
+    signal: AbortSignal.timeout(REMOTE_TIMEOUT_MS),
+    cache: "no-store",
+  });
+  if (!response.ok) {
+    const body = await response.text().catch(() => "");
+    throw new Error(
+      `${REMOTE_LABEL} ${init.method ?? "GET"} /${pathAndQuery} failed ` +
+        `(${response.status}): ${body.slice(0, 300)}`,
+    );
+  }
+  return response;
+}
+
+/** Columns some tables require but the record does not always carry. */
+function requiredColumns(
+  collection: Collection,
+  record: any,
+): Record<string, unknown> {
+  if (collection !== "hr_employee_changes") return {};
+  return {
+    change_type: String(
+      record?.changeType ?? record?.change_type ?? record?.type ?? "update",
+    ),
+    ref_id: String(record?.refId ?? record?.ref_id ?? record?.id ?? "unknown"),
+  };
+}
+
 let ready: Promise<void> | null = null;
 
-/** Create the data directory (once per process) and warn if it is ephemeral. */
+/** Prepare the store (once per process) and warn if it is ephemeral. */
 export function ensureStoreReady(): Promise<void> {
   if (!ready) {
     ready = (async () => {
       const desc = describeStore();
       warnIfEphemeral(desc);
+      if (desc.backend === "supabase") return;
       try {
         await fs.mkdir(desc.dir, { recursive: true });
       } catch (error) {
@@ -228,10 +330,33 @@ export async function probeStore(ttlMs = 10_000): Promise<StoreProbe> {
   }
 
   const startedAt = Date.now();
+
+  let value: StoreProbe;
+
+  if (REMOTE_ENABLED) {
+    try {
+      // A cheap round trip proves the database is reachable and readable.
+      await remoteRequest("timesheets?select=id&limit=1");
+      value = {
+        ok: true,
+        readable: true,
+        latencyMs: Date.now() - startedAt,
+      };
+    } catch (error) {
+      value = {
+        ok: false,
+        readable: false,
+        latencyMs: Date.now() - startedAt,
+        error: error instanceof Error ? error.message : String(error),
+      };
+    }
+    probeCache = { at: Date.now(), value };
+    return value;
+  }
+
   const payload = `probe ${Date.now()}`;
   const file = path.join(DATA_DIR, `.probe-${process.pid}`);
 
-  let value: StoreProbe;
   try {
     await fs.mkdir(DATA_DIR, { recursive: true });
     await fs.writeFile(file, payload, "utf8");
@@ -291,11 +416,31 @@ function enqueue<T>(job: () => Promise<T>): Promise<T> {
   return run;
 }
 
-/** Read every record in a collection (empty array when the file is absent). */
+/** Read every record in a collection (empty array when nothing is stored). */
 export async function readCollection<T = any>(
   collection: Collection,
 ): Promise<T[]> {
   await ensureStoreReady();
+
+  if (REMOTE_ENABLED) {
+    try {
+      const response = await remoteRequest(
+        `${collection}?select=id,data&order=id.asc`,
+      );
+      const rows = (await response.json()) as Array<{ id: string; data: any }>;
+      if (!Array.isArray(rows)) return [];
+      return rows
+        .map((row) => row?.data)
+        .filter((record): record is T => Boolean(record)) as T[];
+    } catch (error) {
+      console.error(
+        `[server-store] cannot read ${collection} from ${REMOTE_LABEL}:`,
+        error,
+      );
+      return [];
+    }
+  }
+
   try {
     const raw = await fs.readFile(fileFor(collection), "utf8");
     const parsed = JSON.parse(raw);
@@ -330,6 +475,26 @@ export async function upsertCollection(
       const key = String(r.id);
       if (!byId.has(key)) added += 1;
       byId.set(key, r);
+    }
+
+    if (REMOTE_ENABLED) {
+      const rows = records
+        .filter((r) => r && r.id != null)
+        .map((r) => ({
+          id: String(r.id),
+          data: r,
+          ...requiredColumns(collection, r),
+        }));
+      if (rows.length === 0) return 0;
+
+      // Upsert on the primary key: an approval updates the row in place, and a
+      // retried submission cannot create a duplicate.
+      await remoteRequest(collection, {
+        method: "POST",
+        headers: { prefer: "resolution=merge-duplicates,return=minimal" },
+        body: JSON.stringify(rows),
+      });
+      return added;
     }
 
     await fs.mkdir(DATA_DIR, { recursive: true });
