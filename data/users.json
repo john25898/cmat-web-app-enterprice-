@@ -1,2827 +1,2906 @@
 {
   "ann.gatwiri.mbaka@chak.org": {
     "email": "ann.gatwiri.mbaka@chak.org",
-    "password": "Chak!HTAC5MKS",
     "role": "staff",
     "name": "Ann Gatwiri Mbaka",
     "facility": "Mbeere Sub County Hospital",
     "county": "Embu",
     "jobTitle": "HRIO",
     "phone": "0715187764",
-    "idNumber": "25901759"
+    "idNumber": "25901759",
+    "passwordHash": "$2b$10$j2k9JpuWsxMTtsyOUnWHrenxKwzA7aRiG0OwLuCQdrrIPoYJyjDzS"
   },
   "aaron.mwenda.anampiu@chak.org": {
     "email": "aaron.mwenda.anampiu@chak.org",
-    "password": "Chak!QCzeGmYa",
     "role": "staff",
     "name": "Aaron Mwenda Anampiu",
     "facility": "Akachiu Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0705069847",
-    "idNumber": "31149775"
+    "idNumber": "31149775",
+    "passwordHash": "$2b$10$1sEMsDQSlytOdIRQnTrd7.ON9hbqFEva39GYVbPSjhYh.OophsyMy"
   },
   "beatrice.muthoni.njogu@chak.org": {
     "email": "beatrice.muthoni.njogu@chak.org",
-    "password": "Chak!Rpg25vq4",
     "role": "staff",
     "name": "Beatrice Muthoni Njogu",
     "facility": "Dallas Dispensaryensary",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0724574336",
-    "idNumber": "24121586"
+    "idNumber": "24121586",
+    "passwordHash": "$2b$10$tizWvpNefGHGbVcjBwMr5.m.xR2qaSweC8Qw.kMBb4PN30Vz1lzgS"
   },
   "benta.nyawira.ngari@chak.org": {
     "email": "benta.nyawira.ngari@chak.org",
-    "password": "Chak!K5gR3Npg",
     "role": "staff",
     "name": "Benta Nyawira Ngari",
     "facility": "Gategi Health Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0759450844",
-    "idNumber": "33819214"
+    "idNumber": "33819214",
+    "passwordHash": "$2b$10$Ke4CizmGxJS6.qGxyguUT.UeQE9z.x7P4IQ9OGk.NELJS2Bn/pmiq"
   },
   "beth.nduta.njeri@chak.org": {
     "email": "beth.nduta.njeri@chak.org",
-    "password": "Chak!qMEtqnCn",
     "role": "staff",
     "name": "Beth Nduta Njeri",
     "facility": "Ugweri Health Centre",
     "county": "Embu",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0768994620",
-    "idNumber": "27523460"
+    "idNumber": "27523460",
+    "passwordHash": "$2b$10$A/kzYH40FyPEnPUv3PW5.Oie0IKzlewf.VQSflOkuwo9Balqu15yq"
   },
   "caroline.mukami.muriithi@chak.org": {
     "email": "caroline.mukami.muriithi@chak.org",
-    "password": "Chak!Z2WWCAfu",
     "role": "staff",
     "name": "Caroline Mukami Muriithi",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0712514642",
-    "idNumber": "29384441"
+    "idNumber": "29384441",
+    "passwordHash": "$2b$10$xJhLXWWJtP34QffudlZof.K.07F408ASqu.EFRs4N0F25DOWqBF9O"
   },
   "caroline.wanjiru.njeru@chak.org": {
     "email": "caroline.wanjiru.njeru@chak.org",
-    "password": "Chak!T3FxFCsk",
     "role": "staff",
     "name": "Caroline Wanjiru Njeru",
     "facility": "Runyenjes Sub County Hospital",
     "county": "Embu",
     "jobTitle": "HRIO",
     "phone": "0708502540",
-    "idNumber": "29532453"
+    "idNumber": "29532453",
+    "passwordHash": "$2b$10$9UTaNVFDTPZ3Ta/oV8dKXOOoSxILfxa.9o.SnqoB4.0/zSB5RVMtG"
   },
   "alex.kaibiria.kanake@chak.org": {
     "email": "alex.kaibiria.kanake@chak.org",
-    "password": "Chak!3bVdGdkZ",
     "role": "staff",
     "name": "Alex Kaibiria Kanake",
     "facility": "Nthambiro Dispensaryensary",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0790765967",
-    "idNumber": "32199453"
+    "idNumber": "32199453",
+    "passwordHash": "$2b$10$0uA4CvPv/aITmUX/zk36TeaMZCYhUNMALIHhGu/xVizgZT.fDeHJG"
   },
   "athanasius.mugambi.mwiti@chak.org": {
     "email": "athanasius.mugambi.mwiti@chak.org",
-    "password": "Chak!RgF8cJCC",
     "role": "staff",
     "name": "Athanasius Mugambi Mwiti",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0722394293",
-    "idNumber": "25406229"
+    "idNumber": "25406229",
+    "passwordHash": "$2b$10$rfskQ9XJrj0zbVauX6EvlO07jgTtX57yaIPxDBFg22mL5e57vbA2S"
   },
   "brian.mbaabu.muriuki@chak.org": {
     "email": "brian.mbaabu.muriuki@chak.org",
-    "password": "Chak!Pq8em5zT",
     "role": "staff",
     "name": "Brian Mbaabu Muriuki",
     "facility": "Akachiu Health Centre",
     "county": "Meru",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0729922170",
-    "idNumber": "33897606"
+    "idNumber": "33897606",
+    "passwordHash": "$2b$10$tROvPSx44jcYDI9B76EomOEgbpe2nBLHC.S3xZSEt86dtApBs/vdi"
   },
   "doris.mulongo.saidi@chak.org": {
     "email": "doris.mulongo.saidi@chak.org",
-    "password": "Chak!rXFuTzce",
     "role": "staff",
     "name": "Doris Mulongo Saidi",
     "facility": "Mbeere Sub County Hospital",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0705571935",
-    "idNumber": "36579981"
+    "idNumber": "36579981",
+    "passwordHash": "$2b$10$OFRdMzkOV2fXjJFK7V8mYeNSVqpON5GDgO9g2wd/ZYSVTsLGa4Mre"
   },
   "emily.muthoni.kirango@chak.org": {
     "email": "emily.muthoni.kirango@chak.org",
-    "password": "Chak!jxSTGN2g",
     "role": "staff",
     "name": "Emily Muthoni Kirango",
     "facility": "Runyenjes Sub County Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0757343467",
-    "idNumber": "14737144"
+    "idNumber": "14737144",
+    "passwordHash": "$2b$10$bIfJ.4.SqdnzG2hUEfs7h.qVkRBOUrTojN9WobxmIdm.pmGf.oY2K"
   },
   "daniel.muthomi.kiome@chak.org": {
     "email": "daniel.muthomi.kiome@chak.org",
-    "password": "Chak!zuMp63Zp",
     "role": "staff",
     "name": "Daniel Muthomi Kiome",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0726679913",
-    "idNumber": "31877804"
+    "idNumber": "31877804",
+    "passwordHash": "$2b$10$LXhnhqUQyCR0jCLsi8Cjy.Ec.mLVvOpG8XgGWnxdZc03suGZxtoci"
   },
   "florence.nyaga@chak.org": {
     "email": "florence.nyaga@chak.org",
-    "password": "Chak!bqWjtFxp",
     "role": "staff",
     "name": "Florence Nyaga",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0726930172",
-    "idNumber": "22024604"
+    "idNumber": "22024604",
+    "passwordHash": "$2b$10$xpdVcKbWb7gqDSYIzlaw4ueS4WYda86xoWwGeokazLeSjGppWbGAe"
   },
   "dennis.murangiri.gitari@chak.org": {
     "email": "dennis.murangiri.gitari@chak.org",
-    "password": "Chak!Xq5JP3Tx",
     "role": "staff",
     "name": "Dennis Murangiri Gitari",
     "facility": "Mitunguu Health Centre",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0728707447",
-    "idNumber": "25237889"
+    "idNumber": "25237889",
+    "passwordHash": "$2b$10$BETABHoPqgHFwegAIkZRkO7HwqTgwZukCXmBaoQkJmUxzzk5xjNRG"
   },
   "gladys.kananu.phares@chak.org": {
     "email": "gladys.kananu.phares@chak.org",
-    "password": "Chak!Ap4Mvt2G",
     "role": "staff",
     "name": "Gladys Kananu Phares",
     "facility": "Kiambere Dam Health Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0715308633",
-    "idNumber": "28607525"
+    "idNumber": "28607525",
+    "passwordHash": "$2b$10$hCI/wp4ZxUBCLJ1ljwceBueZOwW8NsCtPAM6S/jh3AVyXfdmUbcU2"
   },
   "dickens.koome.maruri@chak.org": {
     "email": "dickens.koome.maruri@chak.org",
-    "password": "Chak!2FTWqmm8",
     "role": "staff",
     "name": "Dickens Koome Maruri",
     "facility": "Githongo Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0707425917",
-    "idNumber": "33031183"
+    "idNumber": "33031183",
+    "passwordHash": "$2b$10$CX2TWJt6SYHWi/fxoI0.x.wDmzGR21tC/Zg3zDnrEYayooRu0KlHe"
   },
   "hildah.njoki.njiru@chak.org": {
     "email": "hildah.njoki.njiru@chak.org",
-    "password": "Chak!5f36MWsJ",
     "role": "staff",
     "name": "Hildah Njoki Njiru",
     "facility": "Mbeere Sub County Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0705434987",
-    "idNumber": "34992803"
+    "idNumber": "34992803",
+    "passwordHash": "$2b$10$f/m40w4saAicPnuMNXyAq.Es3AuxktWMcsg0jxyi/9OoOMWedtKA6"
   },
   "irene.arimi.njeru@chak.org": {
     "email": "irene.arimi.njeru@chak.org",
-    "password": "Chak!xUwvgwGW",
     "role": "staff",
     "name": "Irene arimi Njeru",
     "facility": "Ishiara Level 4 Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0715438496",
-    "idNumber": "22077169"
+    "idNumber": "22077169",
+    "passwordHash": "$2b$10$7X2.f2/V3ohtngb0jk0Ke.z1nSZT5a/IXulMJhEUD7LBYHbEezO2e"
   },
   "jacinta.muthanje.njeru@chak.org": {
     "email": "jacinta.muthanje.njeru@chak.org",
-    "password": "Chak!tV6ywtJ2",
     "role": "staff",
     "name": "Jacinta Muthanje Njeru",
     "facility": "Kiamuringa Dispensaryensary",
     "county": "Embu",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0717295922",
-    "idNumber": "32707047"
+    "idNumber": "32707047",
+    "passwordHash": "$2b$10$IRIjfyVbWTrTEQk1./OP.OSeX2l2RHofytdM3L11Yaihf7j8wsYOC"
   },
   "jacinta.muthoni.justus@chak.org": {
     "email": "jacinta.muthoni.justus@chak.org",
-    "password": "Chak!HQnzKRf4",
     "role": "staff",
     "name": "Jacinta Muthoni Justus",
     "facility": "Nembure Health Center",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0727319245",
-    "idNumber": "8066652"
+    "idNumber": "8066652",
+    "passwordHash": "$2b$10$yMww9Ki8saT9Vn/CKsx0UO8iAK/83/xRvoS4Fn3IO/QrinU7wo9Q6"
   },
   "emmanuel.mwenda.m.mauta@chak.org": {
     "email": "emmanuel.mwenda.m.mauta@chak.org",
-    "password": "Chak!cRQkJcAE",
     "role": "staff",
     "name": "Emmanuel Mwenda M'Mauta",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0712407080",
-    "idNumber": "29354652"
+    "idNumber": "29354652",
+    "passwordHash": "$2b$10$OMdXmNyUwSo81w7uW/TyruhF0ADDG.eqRjSDW4mB1NrbdPfIZZ.9."
   },
   "francis.mugambi.wilson@chak.org": {
     "email": "francis.mugambi.wilson@chak.org",
-    "password": "Chak!CSmKdh3P",
     "role": "staff",
     "name": "Francis Mugambi Wilson",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0721837030",
-    "idNumber": "24925264"
+    "idNumber": "24925264",
+    "passwordHash": "$2b$10$gul6mZeVL/JurAHbuzL8heu8usDIsWrH9nWACpBzUJjs/NBeacq9e"
   },
   "joyce.wangoi.kang.ethe@chak.org": {
     "email": "joyce.wangoi.kang.ethe@chak.org",
-    "password": "Chak!Cx9ubrV5",
     "role": "staff",
     "name": "Joyce Wangoi Kang'Ethe",
     "facility": "Kibugu Health Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0728722601",
-    "idNumber": "24620972"
+    "idNumber": "24620972",
+    "passwordHash": "$2b$10$wA2JMhmRAbOj8qtu69S/buQgFaYcNNBAhGzip5Fx7/73HH8/6oBYi"
   },
   "judita.murugi.kinyua@chak.org": {
     "email": "judita.murugi.kinyua@chak.org",
-    "password": "Chak!78bsGPuK",
     "role": "staff",
     "name": "Judita Murugi Kinyua",
     "facility": "Karurumo Health  Centre",
     "county": "Embu",
     "jobTitle": "Nurse",
     "phone": "0717764498",
-    "idNumber": "30517295"
+    "idNumber": "30517295",
+    "passwordHash": "$2b$10$RQvwE9Sm.58CUlTn1Z7/b.qy5poXtzd8SbDWBbxt/R90cjghXF93C"
   },
   "kellen.wanjiru.ndambiri@chak.org": {
     "email": "kellen.wanjiru.ndambiri@chak.org",
-    "password": "Chak!W2BZZxJv",
     "role": "staff",
     "name": "Kellen Wanjiru Ndambiri",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0721117682",
-    "idNumber": "24012585"
+    "idNumber": "24012585",
+    "passwordHash": "$2b$10$xFBrBTRia0MQuwOQEzC2L.x4XqNzvfA99qgRhNZQcfwkhV7sY1GBy"
   },
   "kennedy.kaunda.kisilu@chak.org": {
     "email": "kennedy.kaunda.kisilu@chak.org",
-    "password": "Chak!cBpFPHmj",
     "role": "staff",
     "name": "Kennedy Kaunda Kisilu",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0751222751",
-    "idNumber": "30921808"
+    "idNumber": "30921808",
+    "passwordHash": "$2b$10$zA.9ivp3RaP93g4etll3S.k3/43YzG8PQyTsTHntUSCBnjwV1tSke"
   },
   "morris.mutuma.kirunja@chak.org": {
     "email": "morris.mutuma.kirunja@chak.org",
-    "password": "Chak!VFmSWWJx",
     "role": "staff",
     "name": "Morris Mutuma Kirunja",
     "facility": "Kina Dispensary",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0708454877",
-    "idNumber": "32369317"
+    "idNumber": "32369317",
+    "passwordHash": "$2b$10$KSlxluWBDkiIfQDF8zHK.ODGLtGNFj/vjoHzEtJGpZX4iXcdmPYkS"
   },
   "mercy.ntinyari.gatobu@chak.org": {
     "email": "mercy.ntinyari.gatobu@chak.org",
-    "password": "Chak!aX95eYbB",
     "role": "staff",
     "name": "Mercy Ntinyari Gatobu",
     "facility": "Kanja Health Center",
     "county": "Embu",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0714433564",
-    "idNumber": "34770259"
+    "idNumber": "34770259",
+    "passwordHash": "$2b$10$xQU0lhRWieeVCSB4gwdynulrV.S3dmXcbhupSl6W9/nqhTCm/SRc2"
   },
   "pascalia.mbeke.mwilu@chak.org": {
     "email": "pascalia.mbeke.mwilu@chak.org",
-    "password": "Chak!a3RMjGd7",
     "role": "staff",
     "name": "Pascalia Mbeke Mwilu",
     "facility": "Kiritiri Health Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0717570330",
-    "idNumber": "30064039"
+    "idNumber": "30064039",
+    "passwordHash": "$2b$10$sGW9VLjDvGzYSFtL9OLn9uQPrwTqVoAZABgpoctF5gnCfbgRVfq7e"
   },
   "patrick.mutua.karuti@chak.org": {
     "email": "patrick.mutua.karuti@chak.org",
-    "password": "Chak!GgbDZHt3",
     "role": "staff",
     "name": "Patrick Mutua Karuti",
     "facility": "Theera Health Centre",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0721220174",
-    "idNumber": "32907328"
+    "idNumber": "32907328",
+    "passwordHash": "$2b$10$k2QQGaeL76VU5pKr4eVBB.HzAVzpRfeFvcX9yvD5YW2wTQIa1W5Wu"
   },
   "purity.wawira.ndambiri@chak.org": {
     "email": "purity.wawira.ndambiri@chak.org",
-    "password": "Chak!bjTmYUXP",
     "role": "staff",
     "name": "Purity Wawira Ndambiri",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "HRIO",
     "phone": "0721597807",
-    "idNumber": "27649593"
+    "idNumber": "27649593",
+    "passwordHash": "$2b$10$67AOKxmrIBDMDT1lcT.ecO7A31W5ysHsSA6HlTF3e31ORWEMtNVhG"
   },
   "ruth.wairimu.ndichu@chak.org": {
     "email": "ruth.wairimu.ndichu@chak.org",
-    "password": "Chak!GdG4w5dU",
     "role": "staff",
     "name": "Ruth Wairimu Ndichu",
     "facility": "Kianjokoma Health Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0725244022",
-    "idNumber": "10975820"
+    "idNumber": "10975820",
+    "passwordHash": "$2b$10$TMRslpXVFL.X01f6TLptXuMTrHQSl0ZI2kkiEJUF1JyEHWK8lVpwy"
   },
   "salome.njoki.nguyu@chak.org": {
     "email": "salome.njoki.nguyu@chak.org",
-    "password": "Chak!se3S3NS9",
     "role": "staff",
     "name": "Salome Njoki Nguyu",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "Medical Laboratory Technologist",
     "phone": "0707800435",
-    "idNumber": "29277305"
+    "idNumber": "29277305",
+    "passwordHash": "$2b$10$9i7op0Lt0FBMYqz0JzO/kuqLy1z07cbNgs40pT.dcl7uDYFz03MMK"
   },
   "nelson.kamande.ng.ang.a@chak.org": {
     "email": "nelson.kamande.ng.ang.a@chak.org",
-    "password": "Chak!mARHpjsq",
     "role": "staff",
     "name": "Nelson Kamande Ng'Ang'A",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0704908340",
-    "idNumber": "27139168"
+    "idNumber": "27139168",
+    "passwordHash": "$2b$10$nfrKdBP6wA8GY8bahP5iFOMsSeYKeYOuMBz3TgoUb.x4E/3aqtdXu"
   },
   "sylvia.akhonya.etemesi@chak.org": {
     "email": "sylvia.akhonya.etemesi@chak.org",
-    "password": "Chak!QWFNrep8",
     "role": "staff",
     "name": "Sylvia Akhonya Etemesi",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0716215571",
-    "idNumber": "29751574"
+    "idNumber": "29751574",
+    "passwordHash": "$2b$10$.R/nku9z9DXBfVMnXNbZPel.KHQNnmXdkJxt31Xaslo.0pfS5AwtC"
   },
   "peter.riungu.gikundi@chak.org": {
     "email": "peter.riungu.gikundi@chak.org",
-    "password": "Chak!FgskvggZ",
     "role": "staff",
     "name": "Peter Riungu Gikundi",
     "facility": "Miathene Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0729952177",
-    "idNumber": "27529467"
+    "idNumber": "27529467",
+    "passwordHash": "$2b$10$JfY0DVG9q6Ui6vPGDka3POVttRew/k/DCJOSrGN6M3yA9z4a1lL/e"
   },
   "paul.mutwiri.kirimi@chak.org": {
     "email": "paul.mutwiri.kirimi@chak.org",
-    "password": "Chak!pZTPSjPV",
     "role": "staff",
     "name": "Paul Mutwiri Kirimi",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Medical Laboratory Technologist",
     "phone": "0726300291",
-    "idNumber": "27621376"
+    "idNumber": "27621376",
+    "passwordHash": "$2b$10$C55PXvA7GXGKFJv4RMcpe.BpI6xKGywkrJvUTukaXN2s8vdAUCLtq"
   },
   "paul.thuranira.isaac@chak.org": {
     "email": "paul.thuranira.isaac@chak.org",
-    "password": "Chak!hbFdRCmv",
     "role": "staff",
     "name": "Paul Thuranira Isaac",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0713915375",
-    "idNumber": "32982159"
+    "idNumber": "32982159",
+    "passwordHash": "$2b$10$WpAnJUgdbnKdgHf.tjIJueVTpGo.Z2bLNKyw8mVF3PUfn8ryMmLRy"
   },
   "stanley.muthaura.mugambi@chak.org": {
     "email": "stanley.muthaura.mugambi@chak.org",
-    "password": "Chak!QvJhNpWU",
     "role": "staff",
     "name": "Stanley Muthaura Mugambi",
     "facility": "Timau Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0713271962",
-    "idNumber": "27748033"
+    "idNumber": "27748033",
+    "passwordHash": "$2b$10$VoXUiXxhpGFvQjI3GNrUA.Vi4OKL2F.Tl9ZDt92Q677XtH9EO74Am"
   },
   "beth.wanjiru.kahuha@chak.org": {
     "email": "beth.wanjiru.kahuha@chak.org",
-    "password": "Chak!dedzf49J",
     "role": "staff",
     "name": "Beth Wanjiru Kahuha",
     "facility": "Nkubu Gk Dispensary",
     "county": "Meru",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0716125571",
-    "idNumber": "27950054"
+    "idNumber": "27950054",
+    "passwordHash": "$2b$10$YQeX.m6EoibiWuonUvd5He6HN8EFCRLes8WZMvqRQOhxcxwSe0Jhy"
   },
   "banis.kathomi.mutembei@chak.org": {
     "email": "banis.kathomi.mutembei@chak.org",
-    "password": "Chak!SAHNXKUY",
     "role": "staff",
     "name": "Banis Kathomi Mutembei",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0718329287",
-    "idNumber": "29020822"
+    "idNumber": "29020822",
+    "passwordHash": "$2b$10$Zu5NmyJcveiizd2SGhideuHDq.MLhl6qsr/8ntMpy5STUelAUpA9O"
   },
   "beth.kendi@chak.org": {
     "email": "beth.kendi@chak.org",
-    "password": "Chak!CxF5MDy4",
     "role": "staff",
     "name": "Beth Kendi",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0723856161",
-    "idNumber": "26459151"
+    "idNumber": "26459151",
+    "passwordHash": "$2b$10$hUgCSNV1zI2nMtxV9/UMHOIo8s3ujdw6tGJ7NQPHqAsKBrO5ILybu"
   },
   "brenda.ntinyari.koome@chak.org": {
     "email": "brenda.ntinyari.koome@chak.org",
-    "password": "Chak!qCaEksku",
     "role": "staff",
     "name": "Brenda Ntinyari Koome",
     "facility": "Muthara Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0702268401",
-    "idNumber": "27899472"
+    "idNumber": "27899472",
+    "passwordHash": "$2b$10$OxXHe7J1BzjqMADJ6QGjseapApdBbu0PwH4LQToXixh0PqxHpLylm"
   },
   "peter.muriuki.anampiu@chak.org": {
     "email": "peter.muriuki.anampiu@chak.org",
-    "password": "Chak!Np3c5mBf",
     "role": "staff",
     "name": "Peter Muriuki Anampiu",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Medical Laboratory Technologist",
     "phone": "0723860085",
-    "idNumber": "22135207"
+    "idNumber": "22135207",
+    "passwordHash": "$2b$10$ht3I1pfOJ.sekd5TGNHvSe60US6y8y1ldQSW7XPzTljAwS6iUpcBG"
   },
   "christine.wanjiku.gichangi@chak.org": {
     "email": "christine.wanjiku.gichangi@chak.org",
-    "password": "Chak!x4c9Hv4s",
     "role": "staff",
     "name": "Christine Wanjiku Gichangi",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0704500420",
-    "idNumber": "30471674"
+    "idNumber": "30471674",
+    "passwordHash": "$2b$10$RnYxYTzdKOkyzzpoV6ekWeWH7VS9faTAbyoZ6TPDBylsORcimK.9C"
   },
   "caroline.kananu.thambura@chak.org": {
     "email": "caroline.kananu.thambura@chak.org",
-    "password": "Chak!Ea6g2eBP",
     "role": "staff",
     "name": "Caroline Kananu Thambura",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0712079508",
-    "idNumber": "24808849"
+    "idNumber": "24808849",
+    "passwordHash": "$2b$10$l8Mpl7xQ8/Ux8c9A53Abcek5ugNhky35i7ua8UIqeehKXwRBbU//u"
   },
   "caroline.kathure.koome@chak.org": {
     "email": "caroline.kathure.koome@chak.org",
-    "password": "Chak!nWRJpacx",
     "role": "staff",
     "name": "Caroline Kathure Koome",
     "facility": "Muthara Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0727788015",
-    "idNumber": "32659628"
+    "idNumber": "32659628",
+    "passwordHash": "$2b$10$ocNn5pO6Xx6.Y.LBJdtx2.SgUzWZKsOW7YAvIF1KGapdg3JRhEoyC"
   },
   "caroline.wanja.kibetu@chak.org": {
     "email": "caroline.wanja.kibetu@chak.org",
-    "password": "Chak!ZAhtCAuH",
     "role": "staff",
     "name": "Caroline Wanja Kibetu",
     "facility": "Timau Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0726475249",
-    "idNumber": "24166631"
+    "idNumber": "24166631",
+    "passwordHash": "$2b$10$zg4KRJKxV90r49NURBID8eQYNc7CpoFNyl84UM.Uwz9B3.NA6XCky"
   },
   "tonui.k.hillary@chak.org": {
     "email": "tonui.k.hillary@chak.org",
-    "password": "Chak!6StVZwZK",
     "role": "staff",
     "name": "Tonui K Hillary",
     "facility": "Gatimbi Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0757133100",
-    "idNumber": "28033660"
+    "idNumber": "28033660",
+    "passwordHash": "$2b$10$s3ItheOacis0f8mpR0LaQexCSIbk.Pr0gyZkTrGA5v5G2ON3lgFuK"
   },
   "willy.gichunge.maeria@chak.org": {
     "email": "willy.gichunge.maeria@chak.org",
-    "password": "Chak!FzZgm7yj",
     "role": "staff",
     "name": "Willy Gichunge Maeria",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Pharmaceutical Technologist",
     "phone": "0718067022",
-    "idNumber": "30124661"
+    "idNumber": "30124661",
+    "passwordHash": "$2b$10$R9KCZ9Z2POvgTW5VZ/1TzeUZ3Uwwc7CYDqfY.tRf3eTNoeMzmbBWG"
   },
   "denis.karani.nkonge@chak.org": {
     "email": "denis.karani.nkonge@chak.org",
-    "password": "Chak!uF5DGRzU",
     "role": "staff",
     "name": "Denis Karani Nkonge",
     "facility": "Gatunga Mission",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0701788724",
-    "idNumber": "32240227"
+    "idNumber": "32240227",
+    "passwordHash": "$2b$10$BY3WRdWt.q/3kPJLJfjyUOSZAGtS5g0ia3tBGunxamh84UB/8YBGS"
   },
   "humphrey.odinga.nyabera@chak.org": {
     "email": "humphrey.odinga.nyabera@chak.org",
-    "password": "Chak!fGPuv3Dh",
     "role": "staff",
     "name": "Humphrey Odinga Nyabera",
     "facility": "Kibungua Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0728857679",
-    "idNumber": "27155930"
+    "idNumber": "27155930",
+    "passwordHash": "$2b$10$Q3DVtf6sMDx19JZUSZRsIe955Ovb2XNm3aAYJwaJU/eiV3af4WL36"
   },
   "faith.kanja.kamairuu@chak.org": {
     "email": "faith.kanja.kamairuu@chak.org",
-    "password": "Chak!kghC8mDX",
     "role": "staff",
     "name": "Faith Kanja Kamairuu",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0705280440",
-    "idNumber": "31718570"
+    "idNumber": "31718570",
+    "passwordHash": "$2b$10$EhNjeGZCNvI6ea/WBccE8.7PqwysyDn1sLAiT32cczq/e8XRQyqJO"
   },
   "joseph.munuve.makau@chak.org": {
     "email": "joseph.munuve.makau@chak.org",
-    "password": "Chak!eVsxpUkn",
     "role": "staff",
     "name": "Joseph Munuve Makau",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Pharmaceutical Technologist - Supply Chain",
     "phone": "0703602494",
-    "idNumber": "28357756"
+    "idNumber": "28357756",
+    "passwordHash": "$2b$10$2mQZSWXbCGsa0g9KhBkrRO4AreK7qQZQHijUZWldj2SjAsBdfRjBe"
   },
   "doreen.kagendo@chak.org": {
     "email": "doreen.kagendo@chak.org",
-    "password": "Chak!AznyspSa",
     "role": "staff",
     "name": "Doreen Kagendo",
     "facility": "St. Theresa Kirua",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0712828126",
-    "idNumber": "31455735"
+    "idNumber": "31455735",
+    "passwordHash": "$2b$10$kvviw8nTStZC0aeh/dOe2.GyexMo4ipJUgePB17uWf/.6wM8ohYke"
   },
   "doreen.kawira.michubu@chak.org": {
     "email": "doreen.kawira.michubu@chak.org",
-    "password": "Chak!fzBegPrS",
     "role": "staff",
     "name": "Doreen Kawira Michubu",
     "facility": "Kina Dispensary",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0716413394",
-    "idNumber": "27760342"
+    "idNumber": "27760342",
+    "passwordHash": "$2b$10$0cnyoW4eSa05gKJ8d800VuZp2MHqNo5nTsH5P6fX6MYm3uUrgXlJu"
   },
   "doreen.njura.guteta@chak.org": {
     "email": "doreen.njura.guteta@chak.org",
-    "password": "Chak!BvJAwamE",
     "role": "staff",
     "name": "Doreen Njura Guteta",
     "facility": "Gakoromone Dispensary",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0720846145",
-    "idNumber": "23725975"
+    "idNumber": "23725975",
+    "passwordHash": "$2b$10$AfzAfBeBMhGB2t3lLPS/quctGMlJ0oScbZibSwOoOeGU7AwPBypfm"
   },
   "dorothy.ntinyari@chak.org": {
     "email": "dorothy.ntinyari@chak.org",
-    "password": "Chak!gcGa6U7e",
     "role": "staff",
     "name": "Dorothy Ntinyari",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0743545383",
-    "idNumber": "30272559"
+    "idNumber": "30272559",
+    "passwordHash": "$2b$10$O4K7c5ECWRb5F6lTiTWpAuISgkWUR30NYlwD1ziVv9M8f070FNug."
   },
   "dyna.muthoni@chak.org": {
     "email": "dyna.muthoni@chak.org",
-    "password": "Chak!NAFtnR9k",
     "role": "staff",
     "name": "Dyna Muthoni",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0721833218",
-    "idNumber": "24864999"
+    "idNumber": "24864999",
+    "passwordHash": "$2b$10$w.SeiGzG2Ib.DvqpU7ev8uD3EdpkFd88iZ87Kel5VEQp/Q4InvIH6"
   },
   "martin.karani.murithi@chak.org": {
     "email": "martin.karani.murithi@chak.org",
-    "password": "Chak!GpVZTB5u",
     "role": "staff",
     "name": "Martin Karani Murithi",
     "facility": "Muthambi Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer",
     "phone": "0703375674",
-    "idNumber": "30395263"
+    "idNumber": "30395263",
+    "passwordHash": "$2b$10$MrcgCSwWMDymmsM0UbCxSugFShooUPjSx4LEapZLm9FPgAeUq8gn."
   },
   "eva.karimi.kimaita@chak.org": {
     "email": "eva.karimi.kimaita@chak.org",
-    "password": "Chak!qPEeaZ6G",
     "role": "staff",
     "name": "Eva Karimi Kimaita",
     "facility": "Kinoru Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0727221877",
-    "idNumber": "27291256"
+    "idNumber": "27291256",
+    "passwordHash": "$2b$10$3nz65lypprZoEMSy/7cf5ej1VGdmY5Qm4oToidzmC.BGrsRfBWQKm"
   },
   "josphine.kananu@chak.org": {
     "email": "josphine.kananu@chak.org",
-    "password": "Chak!cgfHVavW",
     "role": "staff",
     "name": "Josphine Kananu",
     "facility": "Kangeta Sub-County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0719876410",
-    "idNumber": "28416206"
+    "idNumber": "28416206",
+    "passwordHash": "$2b$10$5GIOYPSPPMaBHwNOlLua6.Ih/xd5j2TqizE4HFQ.3GGPBVek.Pa7e"
   },
   "faith.ncugune.kiambi@chak.org": {
     "email": "faith.ncugune.kiambi@chak.org",
-    "password": "Chak!TUXXzxbs",
     "role": "staff",
     "name": "Faith Ncugune Kiambi",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Medical Laboratory Technologist",
     "phone": "0729387826",
-    "idNumber": "24183446"
+    "idNumber": "24183446",
+    "passwordHash": "$2b$10$Jnm9tGjX2/42iRLRMd7z2.NiyxPZJYnPYzxDiXPTAUtJblnbD5vQ2"
   },
   "martin.mwiti.gitonga@chak.org": {
     "email": "martin.mwiti.gitonga@chak.org",
-    "password": "Chak!zAk6BgKd",
     "role": "staff",
     "name": "Martin Mwiti Gitonga",
     "facility": "Muthambi Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HRIO",
     "phone": "0726705130",
-    "idNumber": "25088589"
+    "idNumber": "25088589",
+    "passwordHash": "$2b$10$s6O4lBNPEaRnkAVW8DYy6.775oPfy/IoYKtL7rsNHyUDQsv4RS/uy"
   },
   "fridah.kendi@chak.org": {
     "email": "fridah.kendi@chak.org",
-    "password": "Chak!dWEVUpDQ",
     "role": "staff",
     "name": "Fridah Kendi",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0706489117",
-    "idNumber": "34551139"
+    "idNumber": "34551139",
+    "passwordHash": "$2b$10$2sPulteVCPfmQABJDeRkQeqmpti5UYI8W5wUy2UAp3rMzmUDGjoD6"
   },
   "fridah.makena@chak.org": {
     "email": "fridah.makena@chak.org",
-    "password": "Chak!fJuxWH83",
     "role": "staff",
     "name": "Fridah Makena",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0715171135",
-    "idNumber": "28745688"
+    "idNumber": "28745688",
+    "passwordHash": "$2b$10$I3vao9nRYPYd5Nu2XVPIUeiuJaIemrjLzquMx/JsOx0MZBzi9gvs2"
   },
   "fridah.naitore@chak.org": {
     "email": "fridah.naitore@chak.org",
-    "password": "Chak!6qrpnXbH",
     "role": "staff",
     "name": "Fridah Naitore",
     "facility": "Kinoru Health Centre",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0708291295",
-    "idNumber": "31392983"
+    "idNumber": "31392983",
+    "passwordHash": "$2b$10$3AVXfer0S/RwrDwegpBQ5.N.0XBWhUB5hLbZkslHsgOxaMuleD3/C"
   },
   "fridah.wangari.githendu@chak.org": {
     "email": "fridah.wangari.githendu@chak.org",
-    "password": "Chak!c4AQpzZB",
     "role": "staff",
     "name": "Fridah Wangari Githendu",
     "facility": "Consolata Hospital, Gitoro",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0723074705",
-    "idNumber": "26791288"
+    "idNumber": "26791288",
+    "passwordHash": "$2b$10$e2HNhBbFgByKCT0mVZrBX.HYk3SS4yOG68SF2VbyRMMfplExF67J2"
   },
   "fridah.wanja@chak.org": {
     "email": "fridah.wanja@chak.org",
-    "password": "Chak!7bJqm7DN",
     "role": "staff",
     "name": "Fridah Wanja",
     "facility": "Githongo Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0742312931",
-    "idNumber": "22312775"
+    "idNumber": "22312775",
+    "passwordHash": "$2b$10$YGWTE0qNqHx8xO2zPbuIyOwaGOjghGCTX.8X96SrzHSSOBMOf8JrC"
   },
   "gladys.makena.murea@chak.org": {
     "email": "gladys.makena.murea@chak.org",
-    "password": "Chak!JMDcvHjz",
     "role": "staff",
     "name": "Gladys Makena Murea",
     "facility": "Nkubu Gk Dispensary",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0707802288",
-    "idNumber": "35760733"
+    "idNumber": "35760733",
+    "passwordHash": "$2b$10$rFmQNa2Hg6qSJNeh7dQwz.SPZ4BiL6I416vsYw32PLqHgBJy2RCqm"
   },
   "gloria.mukami.njue@chak.org": {
     "email": "gloria.mukami.njue@chak.org",
-    "password": "Chak!4qKKstVa",
     "role": "staff",
     "name": "Gloria Mukami Njue",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Pharmaceutical Technologist - Supply Chain",
     "phone": "0726429723",
-    "idNumber": "32004865"
+    "idNumber": "32004865",
+    "passwordHash": "$2b$10$5qvPGCIGth1wNczDIrkvG.hotmdGDfKeMgTO31WxkeMcvfo5A1Wgu"
   },
   "sammy.njuguna.njogu@chak.org": {
     "email": "sammy.njuguna.njogu@chak.org",
-    "password": "Chak!VyzXtWs5",
     "role": "staff",
     "name": "Sammy Njuguna Njogu",
     "facility": "Kaanwa Dispensaryensary",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0723270435",
-    "idNumber": "14701671"
+    "idNumber": "14701671",
+    "passwordHash": "$2b$10$f8W2UPg4URolLTRZc3fEsOlcn8Koe5W.CG1dKGLJOxkxLupEqfR.6"
   },
   "halima.abdi.hassan@chak.org": {
     "email": "halima.abdi.hassan@chak.org",
-    "password": "Chak!EDAN8yxs",
     "role": "staff",
     "name": "Halima Abdi Hassan",
     "facility": "Giaki Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0720088047",
-    "idNumber": "28007358"
+    "idNumber": "28007358",
+    "passwordHash": "$2b$10$MKQbCNDggc.zeaZihk5E2OuSEFpx23WfiiJXehOA9VMwiiuFEP0kC"
   },
   "immaculate.njeri.mwangi@chak.org": {
     "email": "immaculate.njeri.mwangi@chak.org",
-    "password": "Chak!qBTar2Mm",
     "role": "staff",
     "name": "Immaculate Njeri Mwangi",
     "facility": "Mbeu Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0721803270",
-    "idNumber": "29121758"
+    "idNumber": "29121758",
+    "passwordHash": "$2b$10$AXSjp3F6VrcA6woCISY6/Ox24nBC6p7NgqkQaczKBYariMwT9pmoK"
   },
   "ruth.philip.inokobia@chak.org": {
     "email": "ruth.philip.inokobia@chak.org",
-    "password": "Chak!QUfcDTsG",
     "role": "staff",
     "name": "Ruth Philip Inokobia",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0720041787",
-    "idNumber": "23866645"
+    "idNumber": "23866645",
+    "passwordHash": "$2b$10$TLAVcbNlPTIHvfwjElhgfOMKcAaQXWk1Q4y1QnJpWRWtAMGGOoooq"
   },
   "jackline.gatwiri.kimencu@chak.org": {
     "email": "jackline.gatwiri.kimencu@chak.org",
-    "password": "Chak!NtPMaFnj",
     "role": "staff",
     "name": "Jackline Gatwiri Kimencu",
     "facility": "Kangeta Sub-County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0700154171",
-    "idNumber": "28252081"
+    "idNumber": "28252081",
+    "passwordHash": "$2b$10$bAJnrUnC0RrmcsKxm1BN3O/pS3n3xLiKfeoKHX.7wkDJTs3I9IWgq"
   },
   "wilfred.murithi@chak.org": {
     "email": "wilfred.murithi@chak.org",
-    "password": "Chak!wgYQvHRK",
     "role": "staff",
     "name": "Wilfred Murithi",
     "facility": "Kibunga Sub District Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HRIO",
     "phone": "0742485533",
-    "idNumber": "32667875"
+    "idNumber": "32667875",
+    "passwordHash": "$2b$10$amW/QeLxMz35p22tx6l.TOX1kwE8/.T.xn5fnEDZlBYHaH78t4gRG"
   },
   "jane.mukwanjeru@chak.org": {
     "email": "jane.mukwanjeru@chak.org",
-    "password": "Chak!jMUqdrDD",
     "role": "staff",
     "name": "Jane Mukwanjeru",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0724224175",
-    "idNumber": "13620905"
+    "idNumber": "13620905",
+    "passwordHash": "$2b$10$2GIvO9dEfCyNjing0AxYuee0PTRhYYzEC0cNCD9nNEeu2YgKP5wxm"
   },
   "josephine.kathure.kithinji@chak.org": {
     "email": "josephine.kathure.kithinji@chak.org",
-    "password": "Chak!wmH46W7R",
     "role": "staff",
     "name": "Josephine Kathure Kithinji",
     "facility": "Mitunguu Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0726203214",
-    "idNumber": "25799130"
+    "idNumber": "25799130",
+    "passwordHash": "$2b$10$0SOZTRpFmZtW6LypxPaVle7N3XZqKxGJv61zH3pz8C4V1CmAPGdU6"
   },
   "joy.kagwiria.kaunga@chak.org": {
     "email": "joy.kagwiria.kaunga@chak.org",
-    "password": "Chak!2xnqdySp",
     "role": "staff",
     "name": "Joy Kagwiria Kaunga",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0724152719",
-    "idNumber": "25410351"
+    "idNumber": "25410351",
+    "passwordHash": "$2b$10$2TeyXBZ5yaaUkjV3O6DISOpg0DQHwg9tnOWKu69eZZDCt6B.3HWna"
   },
   "juster.kendi@chak.org": {
     "email": "juster.kendi@chak.org",
-    "password": "Chak!HHjsNVw6",
     "role": "staff",
     "name": "Juster Kendi",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Social Worker",
     "phone": "0713282819",
-    "idNumber": "31778517"
+    "idNumber": "31778517",
+    "passwordHash": "$2b$10$n6jdGK1RKiFT5DFC3uoygOefIBTe8Z5Rd52ZA6wFlJanZvJTrIibe"
   },
   "cornelius.mbatha.musyimi@chak.org": {
     "email": "cornelius.mbatha.musyimi@chak.org",
-    "password": "Chak!stPYwYaC",
     "role": "staff",
     "name": "Cornelius Mbatha Musyimi",
     "facility": "Gategi Health Centre",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0703916327",
-    "idNumber": "32415051"
+    "idNumber": "32415051",
+    "passwordHash": "$2b$10$hqdOZanF3WaV1RvafxbRZetV/TfwNz5oXqKSF5pasEVFY6CtTMhOS"
   },
   "kestine.kagweni.phares@chak.org": {
     "email": "kestine.kagweni.phares@chak.org",
-    "password": "Chak!GSZ5nXBa",
     "role": "staff",
     "name": "Kestine Kagweni Phares",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0723339446",
-    "idNumber": "13873563"
+    "idNumber": "13873563",
+    "passwordHash": "$2b$10$9I7mKzDe3hm6ogDCermDKOGqmmGi1QPJAOY669oS34Dvenc1HJu72"
   },
   "leah.muthoni.muchori@chak.org": {
     "email": "leah.muthoni.muchori@chak.org",
-    "password": "Chak!mJXH2jhy",
     "role": "staff",
     "name": "Leah Muthoni Muchori",
     "facility": "St. Theresa Kirua",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0711479371",
-    "idNumber": "36026531"
+    "idNumber": "36026531",
+    "passwordHash": "$2b$10$s7YEkGXE5NAnREMz0FIjiOgbLhksx4ZZGlJdkKymtVSIgPy4hEFMG"
   },
   "lenah.mwaromo.julius@chak.org": {
     "email": "lenah.mwaromo.julius@chak.org",
-    "password": "Chak!ppENyeXJ",
     "role": "staff",
     "name": "Lenah Mwaromo Julius",
     "facility": "Kangeta Sub-County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0714130703",
-    "idNumber": "30899821"
+    "idNumber": "30899821",
+    "passwordHash": "$2b$10$YxU6NYlzsDWgCgtvUVtG3e/Lv4mQzKPiwZqQ3YYKD3Ro3fisfpIhe"
   },
   "lenity.mukami.kirimi@chak.org": {
     "email": "lenity.mukami.kirimi@chak.org",
-    "password": "Chak!zp5zp7uN",
     "role": "staff",
     "name": "Lenity Mukami Kirimi",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0701296365",
-    "idNumber": "30082887"
+    "idNumber": "30082887",
+    "passwordHash": "$2b$10$KskY2h586lDDSffAcOophuUpRZs7tk9XG3n6rgNQ7Wvh0SfuaftOy"
   },
   "lois.mulekyo.kyalo@chak.org": {
     "email": "lois.mulekyo.kyalo@chak.org",
-    "password": "Chak!SuQq4ffD",
     "role": "staff",
     "name": "Lois Mulekyo Kyalo",
     "facility": "Kiirua Health Centre",
     "county": "Meru",
     "jobTitle": "Counseling Psychologist",
     "phone": "0702022059",
-    "idNumber": "32511351"
+    "idNumber": "32511351",
+    "passwordHash": "$2b$10$kDRX/IsBTXrtsD2G5Jd/6upcQgR/whMQ6ZTHAz.DNidpkRAo2szhy"
   },
   "lynette.gakii.mutua@chak.org": {
     "email": "lynette.gakii.mutua@chak.org",
-    "password": "Chak!UcDGeKAh",
     "role": "staff",
     "name": "Lynette Gakii Mutua",
     "facility": "Muthara Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0717674647",
-    "idNumber": "24379760"
+    "idNumber": "24379760",
+    "passwordHash": "$2b$10$MFpoGTSeYy2GfwQTbEeAHekDtoxzz0WNqLSsssrENrdhSJphn/1My"
   },
   "magdaline.mueke.mutua@chak.org": {
     "email": "magdaline.mueke.mutua@chak.org",
-    "password": "Chak!mnu8Au4V",
     "role": "staff",
     "name": "Magdaline Mueke Mutua",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0743255285",
-    "idNumber": "34657798"
+    "idNumber": "34657798",
+    "passwordHash": "$2b$10$46.spkU72715e7QhLacVNOPxfCpekZ10ZFJizUFI.cPX4Mdo3HyUe"
   },
   "david.ndwiga.ngai@chak.org": {
     "email": "david.ndwiga.ngai@chak.org",
-    "password": "Chak!buhHqJqk",
     "role": "staff",
     "name": "David Ndwiga Ngai",
     "facility": "Kiambere Dam Health Centre",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0703473065",
-    "idNumber": "29883230"
+    "idNumber": "29883230",
+    "passwordHash": "$2b$10$Tl4Of9EiZQKlQF9t.L3C9ObVNsqxFlk1SduzWS1KM69VFYccDE1dO"
   },
   "dennis.murithi.njeru@chak.org": {
     "email": "dennis.murithi.njeru@chak.org",
-    "password": "Chak!mYGZqaJ5",
     "role": "staff",
     "name": "Dennis Murithi Njeru",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "Pharmaceutical Technologist - Supply Chain",
     "phone": "0717774290",
-    "idNumber": "29158091"
+    "idNumber": "29158091",
+    "passwordHash": "$2b$10$sgNAHqwOAqNm0xotkl0zNOGjjMfdHjg2TtPEyiFnRelNw.Ia5vsXS"
   },
   "festus.mugendi.francis@chak.org": {
     "email": "festus.mugendi.francis@chak.org",
-    "password": "Chak!hMvscGbF",
     "role": "staff",
     "name": "Festus Mugendi Francis",
     "facility": "Karurumo Health  Centre",
     "county": "Embu",
     "jobTitle": "HTS Counselor",
     "phone": "0724463709",
-    "idNumber": "13617924"
+    "idNumber": "13617924",
+    "passwordHash": "$2b$10$RBwveVb3JrUPuLYk/XoaNex4iJ0u4UyH4M4VWiiuv2J6YOrGK0DCu"
   },
   "mercy.nkatha.murungi@chak.org": {
     "email": "mercy.nkatha.murungi@chak.org",
-    "password": "Chak!3ZVQf2Zk",
     "role": "staff",
     "name": "Mercy  Nkatha Murungi",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0724414826",
-    "idNumber": "22563270"
+    "idNumber": "22563270",
+    "passwordHash": "$2b$10$3IjrPap5wYSmHMJrVV2ioebrsYN0BA/kVtuOntqEB52XzZDBAkgOe"
   },
   "moreen.kendi@chak.org": {
     "email": "moreen.kendi@chak.org",
-    "password": "Chak!BQaUmvVp",
     "role": "staff",
     "name": "Moreen Kendi",
     "facility": "Miathene Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0713146874",
-    "idNumber": "36877300"
+    "idNumber": "36877300",
+    "passwordHash": "$2b$10$XMXeGUB5Mvv3i0KoP/30VOfPmwLeEOwpVtn/83g2DFYggES2Vlkxm"
   },
   "peninah.gacheri.kobia@chak.org": {
     "email": "peninah.gacheri.kobia@chak.org",
-    "password": "Chak!Njk64Hn3",
     "role": "staff",
     "name": "Peninah Gacheri Kobia",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Clinical Officer",
     "phone": "0715666774",
-    "idNumber": "31542196"
+    "idNumber": "31542196",
+    "passwordHash": "$2b$10$5MhvFfMy5301BoR6kOE9gOBsOhpj7WB5Lw.EX8j0q.NfLWq0CtP0i"
   },
   "pamela.nkatha.nkubu@chak.org": {
     "email": "pamela.nkatha.nkubu@chak.org",
-    "password": "Chak!3WcmRC8G",
     "role": "staff",
     "name": "Pamela Nkatha Nkubu",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0790010940",
-    "idNumber": "32881188"
+    "idNumber": "32881188",
+    "passwordHash": "$2b$10$wKFGT0AEBrXrXZ7GQHvQfuXNxAYZQenjjOesi4edc3MGcpzHgziFi"
   },
   "harrison.muchiri.raingo@chak.org": {
     "email": "harrison.muchiri.raingo@chak.org",
-    "password": "Chak!tZXTYQf8",
     "role": "staff",
     "name": "Harrison Muchiri Raingo",
     "facility": "Kiritiri Health Centre",
     "county": "Embu",
     "jobTitle": "HRIO",
     "phone": "0724575493",
-    "idNumber": "27675584"
+    "idNumber": "27675584",
+    "passwordHash": "$2b$10$dRNK.rFG9AW0ypntFh076evdzLGwNlMR9bnHMLwLjsSFOVbf8eXFe"
   },
   "james.karibu.mucheru@chak.org": {
     "email": "james.karibu.mucheru@chak.org",
-    "password": "Chak!bCFxB4Z3",
     "role": "staff",
     "name": "James Karibu Mucheru",
     "facility": "Kianjokoma Health Centre",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0705064677",
-    "idNumber": "33233347"
+    "idNumber": "33233347",
+    "passwordHash": "$2b$10$CCqJ8oRwKY2oR.0wC/oK/O1qpv/RWjzpSL5aIm6m7zkarOzTgno5m"
   },
   "john.peter.muriuki@chak.org": {
     "email": "john.peter.muriuki@chak.org",
-    "password": "Chak!RU4byNg8",
     "role": "staff",
     "name": "John Peter Muriuki",
     "facility": "Kibugu Health Centre",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0745367849",
-    "idNumber": "34215109"
+    "idNumber": "34215109",
+    "passwordHash": "$2b$10$soEot7QvmaGjr/RlB.jP.O2GDIHu.rvCSKS95Xc/5Ert3rwPPMcz6"
   },
   "kelvin.muciri.njagi@chak.org": {
     "email": "kelvin.muciri.njagi@chak.org",
-    "password": "Chak!wvGGJ7tw",
     "role": "staff",
     "name": "Kelvin Muciri Njagi",
     "facility": "Ishiara Level 4 Hospital",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0743819068",
-    "idNumber": "35654352"
+    "idNumber": "35654352",
+    "passwordHash": "$2b$10$vCKQYQk2VfKR0y.U0E4t1utWWX5sfixqIGdY64sStE3EHmHWpW78C"
   },
   "peninah.gatwiri.kubania@chak.org": {
     "email": "peninah.gatwiri.kubania@chak.org",
-    "password": "Chak!mAS5qFq8",
     "role": "staff",
     "name": "Peninah Gatwiri Kubania",
     "facility": "Mbeu Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0706147596",
-    "idNumber": "28774718"
+    "idNumber": "28774718",
+    "passwordHash": "$2b$10$q0FvnX5oru2WSTIHGBe5IuL.pslPnU3DHv.Q/5ZgB9LlXxOkUyqV6"
   },
   "kenneth.mugambi.titus@chak.org": {
     "email": "kenneth.mugambi.titus@chak.org",
-    "password": "Chak!7TbsmqMU",
     "role": "staff",
     "name": "Kenneth Mugambi Titus",
     "facility": "Runyenjes Sub County Hospital",
     "county": "Embu",
     "jobTitle": "Clinical Officer",
     "phone": "0700530702",
-    "idNumber": "29926608"
+    "idNumber": "29926608",
+    "passwordHash": "$2b$10$3KyECDvMK4O88eeEIWnSEuUUGZ6RneGBlIjlrrWpwQFe0w0QLRjVS"
   },
   "polly.kagwiria.murithi@chak.org": {
     "email": "polly.kagwiria.murithi@chak.org",
-    "password": "Chak!GVue9WZ8",
     "role": "staff",
     "name": "Polly Kagwiria Murithi",
     "facility": "Mikinduri Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0796329141",
-    "idNumber": "33448533"
+    "idNumber": "33448533",
+    "passwordHash": "$2b$10$6TSFe0FG3E.T7i8/uA6/hO/iRHWSUmmkvTx1caZ9BrzyaVjmN7zaq"
   },
   "rosechristiner.watetu.karemi@chak.org": {
     "email": "rosechristiner.watetu.karemi@chak.org",
-    "password": "Chak!nZ2WRbEV",
     "role": "staff",
     "name": "Rosechristiner Watetu Karemi",
     "facility": "Mikumbune Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0724245036",
-    "idNumber": "25742564"
+    "idNumber": "25742564",
+    "passwordHash": "$2b$10$YUqNNQr7fjAQezHypsfz5uGVM3V3P4d.SrzQQAUZPTNNsfiA0u3pm"
   },
   "roselyne.kendi.kabiringu@chak.org": {
     "email": "roselyne.kendi.kabiringu@chak.org",
-    "password": "Chak!q8Ts4zZJ",
     "role": "staff",
     "name": "Roselyne Kendi Kabiringu",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0799859041",
-    "idNumber": "32133433"
+    "idNumber": "32133433",
+    "passwordHash": "$2b$10$zoAmoTkr.fogtDPYlSzPjOSC9qGEmoDjs753MiMRujSxyazw7tD8W"
   },
   "salome.gacheri.ikiara@chak.org": {
     "email": "salome.gacheri.ikiara@chak.org",
-    "password": "Chak!jcrsAEDG",
     "role": "staff",
     "name": "Salome Gacheri Ikiara",
     "facility": "Nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Pharmaceutical Technologist",
     "phone": "0711527726",
-    "idNumber": "26179102"
+    "idNumber": "26179102",
+    "passwordHash": "$2b$10$gUGnI0EvT1pP9vpUmA.3VOY8A9tFfZfYAk8ZvUzDNz6eOhNUZWafu"
   },
   "salome.kinya.abdi@chak.org": {
     "email": "salome.kinya.abdi@chak.org",
-    "password": "Chak!qzkgCGqa",
     "role": "staff",
     "name": "Salome Kinya Abdi",
     "facility": "Timau Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0724700929",
-    "idNumber": "11257002"
+    "idNumber": "11257002",
+    "passwordHash": "$2b$10$uJUMJa2WXO47Q3Nj4UZd/OLHrD9pFbFjXu7e0M.g3XZRr5/qxm4qC"
   },
   "sarah.mithika.kagwiria@chak.org": {
     "email": "sarah.mithika.kagwiria@chak.org",
-    "password": "Chak!c4by95kg",
     "role": "staff",
     "name": "Sarah Mithika Kagwiria",
     "facility": "Theera Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0720242280",
-    "idNumber": "28960307"
+    "idNumber": "28960307",
+    "passwordHash": "$2b$10$BEaP3VvNrnGjJj1aAOtw8.ZheKSxSdcRu.nKyHp5ryCXTgyPMGRYC"
   },
   "sharon.kendi.mbae@chak.org": {
     "email": "sharon.kendi.mbae@chak.org",
-    "password": "Chak!KzAAgHrQ",
     "role": "staff",
     "name": "Sharon Kendi Mbae",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0705312861",
-    "idNumber": "34213312"
+    "idNumber": "34213312",
+    "passwordHash": "$2b$10$OxwYmG9SwvnPjxqPN0x4N.OadU/AI7AyTvJ2VZYXKMEG.Dy0BAofu"
   },
   "sophia.nkatha@chak.org": {
     "email": "sophia.nkatha@chak.org",
-    "password": "Chak!A7HrVadk",
     "role": "staff",
     "name": "Sophia Nkatha",
     "facility": "Miathene Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0713955248",
-    "idNumber": "29410468"
+    "idNumber": "29410468",
+    "passwordHash": "$2b$10$70GqIbV.O4XVIzWYkROHNOSzn.dZTJCJAa4Ip0Fw8N0e5I02OeW22"
   },
   "newton.chege.maina@chak.org": {
     "email": "newton.chege.maina@chak.org",
-    "password": "Chak!3VbGGkj4",
     "role": "staff",
     "name": "Newton Chege Maina",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "ICT Officer",
     "phone": "0726212782",
-    "idNumber": "37589090"
+    "idNumber": "37589090",
+    "passwordHash": "$2b$10$nLaIKoACGG2nMiuZgbJ1Y.R4Iqe//yD1JWjabsUZxUR.wPqSkRx2m"
   },
   "stella.gacheri@chak.org": {
     "email": "stella.gacheri@chak.org",
-    "password": "Chak!vjF3UZMP",
     "role": "staff",
     "name": "Stella Gacheri",
     "facility": "Kiirua Health Centre",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0703624466",
-    "idNumber": "30799530"
+    "idNumber": "30799530",
+    "passwordHash": "$2b$10$eHB5aAkQnAyW9Yswx1SFjuk90vxpmeBxW/6vOnAh6pvAt5wKdRzxO"
   },
   "susan.kendi.joseph@chak.org": {
     "email": "susan.kendi.joseph@chak.org",
-    "password": "Chak!YXH4ebxC",
     "role": "staff",
     "name": "Susan Kendi Joseph",
     "facility": "Mikinduri Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0701598948",
-    "idNumber": "34238789"
+    "idNumber": "34238789",
+    "passwordHash": "$2b$10$zPVaY8CrDNS1AzDydGbFWuwnkQCjSFODsHuUaL7UVLEfVatSq3.Va"
   },
   "winfred.kanyua.mwirabua@chak.org": {
     "email": "winfred.kanyua.mwirabua@chak.org",
-    "password": "Chak!4s3BKADm",
     "role": "staff",
     "name": "Winfred Kanyua Mwirabua",
     "facility": "nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HTS Counselor",
     "phone": "0714817641",
-    "idNumber": "27518369"
+    "idNumber": "27518369",
+    "passwordHash": "$2b$10$UJa9ZH0PdwtNo1e6YsDkJesE47f7/xJyJGa8rR/sXMgIVC5k3pJI2"
   },
   "alice.wanjiku.wamuyu@chak.org": {
     "email": "alice.wanjiku.wamuyu@chak.org",
-    "password": "Chak!gPTjW3t5",
     "role": "staff",
     "name": "Alice Wanjiku Wamuyu",
     "facility": "Kasuku Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HRIO",
     "phone": "0714463615",
-    "idNumber": "28433768"
+    "idNumber": "28433768",
+    "passwordHash": "$2b$10$Fx3POQAfBEPM1rlgOsGxJuRTn2gqtN6Na2sJUeFhqrgi4eGNzg/8K"
   },
   "ann.merry.kinya.kaburu@chak.org": {
     "email": "ann.merry.kinya.kaburu@chak.org",
-    "password": "Chak!Mf2NPHVx",
     "role": "staff",
     "name": "Ann Merry Kinya Kaburu",
     "facility": "Wanjohi Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0725816918",
-    "idNumber": "29187372"
+    "idNumber": "29187372",
+    "passwordHash": "$2b$10$ZJz1U8ozLruvTT1FcJe4M.PyLMLkjno9c4HqDW4MlYoYTPTqxGhaW"
   },
   "beatrice.wangui.ndungu@chak.org": {
     "email": "beatrice.wangui.ndungu@chak.org",
-    "password": "Chak!ShzxJdje",
     "role": "staff",
     "name": "Beatrice Wangui Ndungu",
     "facility": "Murungaru Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0723619508",
-    "idNumber": "25132706"
+    "idNumber": "25132706",
+    "passwordHash": "$2b$10$nY62IMa2bpziOf7klNNqi.RytJ4gLJpF6vSPRDi97l95y0dmPqKXC"
   },
   "candy.gaki.maina@chak.org": {
     "email": "candy.gaki.maina@chak.org",
-    "password": "Chak!GsxERXEm",
     "role": "staff",
     "name": "Candy Gaki Maina",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HRIO",
     "phone": "0719638003",
-    "idNumber": "33410894"
+    "idNumber": "33410894",
+    "passwordHash": "$2b$10$rD4qRB8RhwCLvn90PEPFV.8TUQ1ElFcwOmoOe.c0WcQ/GMeSW28Qu"
   },
   "diana.moraa.obiri@chak.org": {
     "email": "diana.moraa.obiri@chak.org",
-    "password": "Chak!R7EG5DwC",
     "role": "staff",
     "name": "Diana Moraa Obiri",
     "facility": "Bamboo Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Nurse",
     "phone": "0720499518",
-    "idNumber": "33005743"
+    "idNumber": "33005743",
+    "passwordHash": "$2b$10$fNESkW61BgTKUVfG/j4pluvvXwjlRVUyGFT/vpMPcxvgiw8kI63rq"
   },
   "elizabeth.meli.nduku@chak.org": {
     "email": "elizabeth.meli.nduku@chak.org",
-    "password": "Chak!arUagMzN",
     "role": "staff",
     "name": "Elizabeth Meli Nduku",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Pharmaceutical Technologist",
     "phone": "0728840770",
-    "idNumber": "28320065"
+    "idNumber": "28320065",
+    "passwordHash": "$2b$10$KEvMMoThoMAj18gkFKIf6e/LiWZJ/3NdoSpCQ/.gPLhoGTva5ixmC"
   },
   "emily.wangui.njenga@chak.org": {
     "email": "emily.wangui.njenga@chak.org",
-    "password": "Chak!NzF4QM3U",
     "role": "staff",
     "name": "Emily Wangui Njenga",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0727021514",
-    "idNumber": "33333579"
+    "idNumber": "33333579",
+    "passwordHash": "$2b$10$CwaLFtpBQdaW175Il33k4uBGIDB2jKrJjOHDeP59aKq948INKf2Ge"
   },
   "jacob.amba.opiyo@chak.org": {
     "email": "jacob.amba.opiyo@chak.org",
-    "password": "Chak!T79CcBHK",
     "role": "staff",
     "name": "Jacob Amba Opiyo",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "ICT Officer",
     "phone": "0701227966",
-    "idNumber": "31415484"
+    "idNumber": "31415484",
+    "passwordHash": "$2b$10$kHr4MZ5FhsPDNvluknsp0eok5.wMSBqxPFwffqC81B8H10CzT5rqC"
   },
   "gladys.jepchumba.biwott@chak.org": {
     "email": "gladys.jepchumba.biwott@chak.org",
-    "password": "Chak!7jtYxSJA",
     "role": "staff",
     "name": "Gladys Jepchumba Biwott",
     "facility": "Mirangine Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0720660542",
-    "idNumber": "25203694"
+    "idNumber": "25203694",
+    "passwordHash": "$2b$10$wJbVTwM5INME/fee6iCUA.txhs/2RGylbHn1Z5AAndbLPfuZD.yIW"
   },
   "gladys.jepkoech.kamuren@chak.org": {
     "email": "gladys.jepkoech.kamuren@chak.org",
-    "password": "Chak!nRxEjKyA",
     "role": "staff",
     "name": "Gladys Jepkoech Kamuren",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0712773044",
-    "idNumber": "28548632"
+    "idNumber": "28548632",
+    "passwordHash": "$2b$10$u0itM4TDLw3Uhhsj7lf8hO5aTDweRBmYx/u6DWrcAeFGsKIQzWP3C"
   },
   "gladys.nyakeru.mwangi@chak.org": {
     "email": "gladys.nyakeru.mwangi@chak.org",
-    "password": "Chak!MAZTWkfm",
     "role": "staff",
     "name": "Gladys Nyakeru Mwangi",
     "facility": "Murungaru Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0703587328",
-    "idNumber": "37792378"
+    "idNumber": "37792378",
+    "passwordHash": "$2b$10$0kGwU8BpH4SiHfpNh.FhyugX9e6eFTut4OqtXznayDRjDBJyIDSu."
   },
   "irene.mwende.kyule@chak.org": {
     "email": "irene.mwende.kyule@chak.org",
-    "password": "Chak!pHqU5B9r",
     "role": "staff",
     "name": "Irene Mwende Kyule",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0700923796",
-    "idNumber": "28971833"
+    "idNumber": "28971833",
+    "passwordHash": "$2b$10$ek2CQ5GQmLCPXIlysmED4uy3SoZRU1gXErwhSgWbTwgixBiiKrCmC"
   },
   "ali.lengima@chak.org": {
     "email": "ali.lengima@chak.org",
-    "password": "Chak!Z9M8egQs",
     "role": "staff",
     "name": "Ali Lengima",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HRIO Mentor",
     "phone": "0729392658",
-    "idNumber": "32046281"
+    "idNumber": "32046281",
+    "passwordHash": "$2b$10$F4Y2xLb3b4nGACHrxDAgeebPiTQ.aYipARWHcRy85HKVN7Ewh3k2u"
   },
   "jane.wangui.kamande@chak.org": {
     "email": "jane.wangui.kamande@chak.org",
-    "password": "Chak!5a4U5wh7",
     "role": "staff",
     "name": "Jane Wangui Kamande",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0706175818",
-    "idNumber": "32816744"
+    "idNumber": "32816744",
+    "passwordHash": "$2b$10$G.x6o1Z7kzOAySvuQIM4hegZ/f7dXGJNRR/AQDdP.s.n0Ggu4myYO"
   },
   "jane.wanjiku.waitherero@chak.org": {
     "email": "jane.wanjiku.waitherero@chak.org",
-    "password": "Chak!sbyw9auE",
     "role": "staff",
     "name": "Jane Wanjiku Waitherero",
     "facility": "Baari Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0718243033",
-    "idNumber": "28714094"
+    "idNumber": "28714094",
+    "passwordHash": "$2b$10$RbHCFsRSkYxKulJpFbadKeXyTsrmzyi3WVu8/kqUe9kV9GpDmd7ua"
   },
   "edward.momanyi.makori@chak.org": {
     "email": "edward.momanyi.makori@chak.org",
-    "password": "Chak!59hukapr",
     "role": "staff",
     "name": "Edward  Momanyi Makori",
     "facility": "Ndaragwa Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0745533198",
-    "idNumber": "27480282"
+    "idNumber": "27480282",
+    "passwordHash": "$2b$10$PUp1Bj7ZJKCmbVuVIgOQEeQ9xdtJDpCFLL6GJk3UaQzCT.k8J5NhW"
   },
   "lilian.wambui.kuria@chak.org": {
     "email": "lilian.wambui.kuria@chak.org",
-    "password": "Chak!tb78xduA",
     "role": "staff",
     "name": "Lilian Wambui Kuria",
     "facility": "Kasuku Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0700509811",
-    "idNumber": "28658688"
+    "idNumber": "28658688",
+    "passwordHash": "$2b$10$6JgXB51p4KMRGzBkLdKZjuwfJdaoCZpFOjoUEIMrtL4Ew6Hr.vBfq"
   },
   "lucy.muthoni.njoroge@chak.org": {
     "email": "lucy.muthoni.njoroge@chak.org",
-    "password": "Chak!wGAB9jWX",
     "role": "staff",
     "name": "Lucy Muthoni Njoroge",
     "facility": "Silibwet Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0724340558",
-    "idNumber": "22008468"
+    "idNumber": "22008468",
+    "passwordHash": "$2b$10$uoGo/ja9g9muNkzPFHEMMO/U8pJIEcdjL0N6cQuAGbXKsWUits.VO"
   },
   "lucy.wanja.kimethu@chak.org": {
     "email": "lucy.wanja.kimethu@chak.org",
-    "password": "Chak!sfKafF6t",
     "role": "staff",
     "name": "Lucy Wanja Kimethu",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0717748737",
-    "idNumber": "27711930"
+    "idNumber": "27711930",
+    "passwordHash": "$2b$10$R5eWi.VC1AZTsoGMC5WKt.S6hSS4DP1D8Vw8H6lyHvawq7M9zFi6q"
   },
   "margaret.wanjiru.mwangi@chak.org": {
     "email": "margaret.wanjiru.mwangi@chak.org",
-    "password": "Chak!UKgtyPFE",
     "role": "staff",
     "name": "Margaret Wanjiru Mwangi",
     "facility": "Manunga Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Nurse",
     "phone": "0794554969",
-    "idNumber": "39348782"
+    "idNumber": "39348782",
+    "passwordHash": "$2b$10$Y2zeRsqcPaZVxYvdUSSWwe9iLj0waS0HiCY3N9YH5riqx2JhL8sFa"
   },
   "martha.kasavi.maina@chak.org": {
     "email": "martha.kasavi.maina@chak.org",
-    "password": "Chak!n7aFHjQa",
     "role": "staff",
     "name": "Martha Kasavi Maina",
     "facility": "Bamboo Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0791874102",
-    "idNumber": "34062147"
+    "idNumber": "34062147",
+    "passwordHash": "$2b$10$7AqcqLv6kwh2kxXyvD2LaOEKWFFEP09U9FQ1YuL2lTAyGdOVlQoHq"
   },
   "evans.kipkorir.rotich@chak.org": {
     "email": "evans.kipkorir.rotich@chak.org",
-    "password": "Chak!PgCCanUX",
     "role": "staff",
     "name": "Evans Kipkorir Rotich",
     "facility": "Ndaragwa Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0700588221",
-    "idNumber": "29884256"
+    "idNumber": "29884256",
+    "passwordHash": "$2b$10$HBG2yWr2B8XTmkkZb.BcduYHnyoXaHYGFljN6jmanyq.ufyN8SPFm"
   },
   "mary.ngima.mukami@chak.org": {
     "email": "mary.ngima.mukami@chak.org",
-    "password": "Chak!xxMsKqu7",
     "role": "staff",
     "name": "Mary Ngima Mukami",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0702566349",
-    "idNumber": "28737252"
+    "idNumber": "28737252",
+    "passwordHash": "$2b$10$GT3VVnUMrOmnVAQlVPI1ie50rAmzw4jThFt4A2H.xpaG2yUNEqRye"
   },
   "mary.njoki.mburu@chak.org": {
     "email": "mary.njoki.mburu@chak.org",
-    "password": "Chak!abeJkNQ8",
     "role": "staff",
     "name": "Mary Njoki Mburu",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0769060562",
-    "idNumber": "34472524"
+    "idNumber": "34472524",
+    "passwordHash": "$2b$10$aTei26vZTFZCCok7NPOUlOJfwV5GD7bTIg2HJHSDgaey0r1xlzYTO"
   },
   "mercy.achieng.ogola@chak.org": {
     "email": "mercy.achieng.ogola@chak.org",
-    "password": "Chak!WGHUwzu8",
     "role": "staff",
     "name": "Mercy Achieng Ogola",
     "facility": "Manunga Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0713106512",
-    "idNumber": "26171445"
+    "idNumber": "26171445",
+    "passwordHash": "$2b$10$7WlDbxH1Q5qO1dRfxRrOBeCdg3V4FfeDyett7wLEebqjJEEgQf/kW"
   },
   "mercy.kaburio.mugambi@chak.org": {
     "email": "mercy.kaburio.mugambi@chak.org",
-    "password": "Chak!FKFEstEg",
     "role": "staff",
     "name": "Mercy Kaburio Mugambi",
     "facility": "Olbolosat Dispensaryensary",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0725909938",
-    "idNumber": "25094277"
+    "idNumber": "25094277",
+    "passwordHash": "$2b$10$71q4fqzSpflhzZjv6BmGr.QaxtHxhyRES9u0mfEPITwrsqWiY8lRq"
   },
   "milcah.wambui.kibe@chak.org": {
     "email": "milcah.wambui.kibe@chak.org",
-    "password": "Chak!63hg9KEW",
     "role": "staff",
     "name": "Milcah Wambui Kibe",
     "facility": "Kasuku Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0703206086",
-    "idNumber": "27758689"
+    "idNumber": "27758689",
+    "passwordHash": "$2b$10$LQd/k6NZgtK0pcB/jU5wv.U4tRK/nIBmd2vbjyNytrIGqHhw0saFC"
   },
   "miriam.waitherero.maina@chak.org": {
     "email": "miriam.waitherero.maina@chak.org",
-    "password": "Chak!t2hkEB7R",
     "role": "staff",
     "name": "Miriam Waitherero Maina",
     "facility": "Shamata Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0714966143",
-    "idNumber": "29176685"
+    "idNumber": "29176685",
+    "passwordHash": "$2b$10$zo8W0Wlslw1jB03vMs0a2.VpeZYWJll6wBqETBbWBK.K.wwrZaXKC"
   },
   "nelly.njeri.wairi@chak.org": {
     "email": "nelly.njeri.wairi@chak.org",
-    "password": "Chak!MgE7axDr",
     "role": "staff",
     "name": "Nelly Njeri Wairi",
     "facility": "Baari Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0726172382",
-    "idNumber": "28469952"
+    "idNumber": "28469952",
+    "passwordHash": "$2b$10$D3.Ro9bnEh6DL9yP24Sen.UDtpcJSMqnroDSkRnwULEVkdcDRioMi"
   },
   "james.muigai.thiong.o@chak.org": {
     "email": "james.muigai.thiong.o@chak.org",
-    "password": "Chak!sp6sb7We",
     "role": "staff",
     "name": "James Muigai Thiong'o",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Pharmaceutical Technologist - Supply Chain",
     "phone": "0718698431",
-    "idNumber": "32276757"
+    "idNumber": "32276757",
+    "passwordHash": "$2b$10$u3Vg5xHHjdwgfppyr6JCcuAr1GFmsl/3T47McJjyHOwDo0ECP5Z8C"
   },
   "purity.mukami.mugendi@chak.org": {
     "email": "purity.mukami.mugendi@chak.org",
-    "password": "Chak!srakjN58",
     "role": "staff",
     "name": "Purity Mukami Mugendi",
     "facility": "Ndaragwa Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HRIO",
     "phone": "0702439106",
-    "idNumber": "29169502"
+    "idNumber": "29169502",
+    "passwordHash": "$2b$10$fcZJTBuDiWVripJl..zX7.jxg9efIwXVE0UdUYOCQfdUYnavlqlyS"
   },
   "susan.wangari.githu@chak.org": {
     "email": "susan.wangari.githu@chak.org",
-    "password": "Chak!c4YZkrbr",
     "role": "staff",
     "name": "Susan Wangari Githu",
     "facility": "Ngorika Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0714857932",
-    "idNumber": "31231798"
+    "idNumber": "31231798",
+    "passwordHash": "$2b$10$tkBQEMAX0lpL1v1EO9iVPOmGVaboCLMeiRp2C5BqLE5lvyYx/9gpe"
   },
   "sween.mogesia.shilavula@chak.org": {
     "email": "sween.mogesia.shilavula@chak.org",
-    "password": "Chak!bFhGUcsK",
     "role": "staff",
     "name": "Sween Mogesia  Shilavula",
     "facility": "Ngorika Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0702206253",
-    "idNumber": "30046228"
+    "idNumber": "30046228",
+    "passwordHash": "$2b$10$EuWmP6MtmLZH8g4TU90Lb.H6MpGcQRJHD1agjIhYRNTUR.btZURiy"
   },
   "teresia.wambui.kago@chak.org": {
     "email": "teresia.wambui.kago@chak.org",
-    "password": "Chak!HvxBnZcC",
     "role": "staff",
     "name": "Teresia Wambui Kago",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0725950417",
-    "idNumber": "25872160"
+    "idNumber": "25872160",
+    "passwordHash": "$2b$10$b6UUhwjt88PonXsVRIBvwezkukiJH/24du69OpF.3zWPXTFap//Ji"
   },
   "vella.cherotich.okeyo@chak.org": {
     "email": "vella.cherotich.okeyo@chak.org",
-    "password": "Chak!m3M2heQ6",
     "role": "staff",
     "name": "Vella Cherotich Okeyo",
     "facility": "Gatimu Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0714098108",
-    "idNumber": "31588513"
+    "idNumber": "31588513",
+    "passwordHash": "$2b$10$RRT0Orwgtxz7m1.mq2LHYur7YaShPCZ8tYqOsHpG9ouJ/GdeVuqXu"
   },
   "martin.kamau.mbau@chak.org": {
     "email": "martin.kamau.mbau@chak.org",
-    "password": "Chak!n8Qydz5U",
     "role": "staff",
     "name": "Martin Kamau Mbau",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Pharmaceutical Technologist",
     "phone": "0795342240",
-    "idNumber": "30910095"
+    "idNumber": "30910095",
+    "passwordHash": "$2b$10$1Wr4V6DrwB9tSjP.6kE3ieF7hx3UypeqKr4hbSy0Qgmj09X1VEQbq"
   },
   "martin.kamau.njoroge@chak.org": {
     "email": "martin.kamau.njoroge@chak.org",
-    "password": "Chak!WTUJERGq",
     "role": "staff",
     "name": "Martin Kamau Njoroge",
     "facility": "Njabini Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0704396690",
-    "idNumber": "32561960"
+    "idNumber": "32561960",
+    "passwordHash": "$2b$10$FIA4XiO1nrMhKM6g1LNXf.CrdwT9I.Wwt5We5MdIgNDU7ZDP6hTvC"
   },
   "winnie.muthoni.wamui@chak.org": {
     "email": "winnie.muthoni.wamui@chak.org",
-    "password": "Chak!6yhvZ74u",
     "role": "staff",
     "name": "Winnie Muthoni Wamui",
     "facility": "Manunga Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HRIO",
     "phone": "0714130013",
-    "idNumber": "31709382"
+    "idNumber": "31709382",
+    "passwordHash": "$2b$10$2bOxod/08b12CEEIcEbnbOv18K78iHlacCtJEgchMa0hkUIp8SiBq"
   },
   "zipporah.nyokabi.kihiu@chak.org": {
     "email": "zipporah.nyokabi.kihiu@chak.org",
-    "password": "Chak!ztepFay5",
     "role": "staff",
     "name": "Zipporah Nyokabi Kihiu",
     "facility": "Chamuka Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0726035225",
-    "idNumber": "31834660"
+    "idNumber": "31834660",
+    "passwordHash": "$2b$10$E6bb9OVO/7TxO.G5xMaPoOiOkw3LFFtDrXEM5YQ8pjpIu9pLLnrIG"
   },
   "josephine.achieno.obwora@chak.org": {
     "email": "josephine.achieno.obwora@chak.org",
-    "password": "Chak!bFVkDVrt",
     "role": "staff",
     "name": "Josephine Achieno Obwora",
     "facility": "Ngorika Health Centre",
     "county": "Nyandarua",
     "jobTitle": "HTS Counselor",
     "phone": "0725045505",
-    "idNumber": "22714059"
+    "idNumber": "22714059",
+    "passwordHash": "$2b$10$415fEweWIdaaLX3K1Y2Nb.1Y837zPyvMMEaEOd7v56kE.ECyfY8s6"
   },
   "alice.njeri.mwangi@chak.org": {
     "email": "alice.njeri.mwangi@chak.org",
-    "password": "Chak!V5f543wn",
     "role": "staff",
     "name": "Alice Njeri Mwangi",
     "facility": "Magutuni Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer",
     "phone": "0720961887",
-    "idNumber": "22371616"
+    "idNumber": "22371616",
+    "passwordHash": "$2b$10$FCAR5Wi2/NPhiE81Hz/RH.NwuFM5c6ekFWuQTXvpl1q/2NK86PzcG"
   },
   "annjoy.gakii.kanake@chak.org": {
     "email": "annjoy.gakii.kanake@chak.org",
-    "password": "Chak!2zV2XnEn",
     "role": "staff",
     "name": "Annjoy Gakii Kanake",
     "facility": "Magutuni Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0712604038",
-    "idNumber": "29098742"
+    "idNumber": "29098742",
+    "passwordHash": "$2b$10$Si5maajEnpVWyEyMFVzFE.KMtuIYfY4EOT.PXwnZ1wgJX2YJ8lUPq"
   },
   "betty.kajuju@chak.org": {
     "email": "betty.kajuju@chak.org",
-    "password": "Chak!gj8yw2t6",
     "role": "staff",
     "name": "Betty Kajuju",
     "facility": "Kibugua Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0718221130",
-    "idNumber": "30303410"
+    "idNumber": "30303410",
+    "passwordHash": "$2b$10$M1mJBlPMUhT3n4eb3crRxurBkI2sI6ZEY6zmufjVCOmPcmWJOv396"
   },
   "consolata.mwende.mugambi@chak.org": {
     "email": "consolata.mwende.mugambi@chak.org",
-    "password": "Chak!Xb28xCsd",
     "role": "staff",
     "name": "Consolata Mwende Mugambi",
     "facility": "Marimanti Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer",
     "phone": "0741 408 788",
-    "idNumber": "32598273"
+    "idNumber": "32598273",
+    "passwordHash": "$2b$10$Q2wmGtCKk5VG6lhp9mqt9.0.bVp3Q5blaAIhlvxO5S3lSUheDxmNy"
   },
   "moses.ngari.irungu@chak.org": {
     "email": "moses.ngari.irungu@chak.org",
-    "password": "Chak!74HrkPT3",
     "role": "staff",
     "name": "Moses Ngari Irungu",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "ICT Officer",
     "phone": "0724312367",
-    "idNumber": "22101172"
+    "idNumber": "22101172",
+    "passwordHash": "$2b$10$.uLk6PA3SWcAtTsOkaWNK.8NyDe2b6C6m7TMPl5avQ6TNCw9W5Hlu"
   },
   "evalyne.wairimu.waruru@chak.org": {
     "email": "evalyne.wairimu.waruru@chak.org",
-    "password": "Chak!mfJj59z4",
     "role": "staff",
     "name": "Evalyne Wairimu Waruru",
     "facility": "Mpukoni Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0707594584",
-    "idNumber": "33213735"
+    "idNumber": "33213735",
+    "passwordHash": "$2b$10$IeKZ2SgzNZFKchWa/JPCFOnQdBn9vibVjYVQc3TvzE38myPzt/3Gq"
   },
   "faith.wangechi.muchira@chak.org": {
     "email": "faith.wangechi.muchira@chak.org",
-    "password": "Chak!rwnpjK4H",
     "role": "staff",
     "name": "Faith Wangechi Muchira",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Medical Laboratory Technologist",
     "phone": "0710893986",
-    "idNumber": "29099933"
+    "idNumber": "29099933",
+    "passwordHash": "$2b$10$tWZVm5w/wexPEzYoteXfRep8twjVOBIG6sL96Pg3Bw3sYvjBfEQgu"
   },
   "peter.maingi.maina@chak.org": {
     "email": "peter.maingi.maina@chak.org",
-    "password": "Chak!szCZtNGz",
     "role": "staff",
     "name": "Peter Maingi Maina",
     "facility": "Njabini Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer",
     "phone": "0716916981",
-    "idNumber": "23208654"
+    "idNumber": "23208654",
+    "passwordHash": "$2b$10$5ah5NzyuP0pPz6mNtMilBeTJsy7PAfTOxRETF9TelxrMnjNJftlTi"
   },
   "samuel.nderitu.wagathima@chak.org": {
     "email": "samuel.nderitu.wagathima@chak.org",
-    "password": "Chak!T4TycTDB",
     "role": "staff",
     "name": "Samuel Nderitu Wagathima",
     "facility": "Lashau Fondo Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0715794492",
-    "idNumber": "32864465"
+    "idNumber": "32864465",
+    "passwordHash": "$2b$10$pG/ot.jOZ8GTufsyGFYGV.DWS1Kq1oqcr2UhghLafCnBymjGyBVY2"
   },
   "victor.njuguna.kibui@chak.org": {
     "email": "victor.njuguna.kibui@chak.org",
-    "password": "Chak!V9UQdp7Q",
     "role": "staff",
     "name": "Victor Njuguna Kibui",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "HRIO",
     "phone": "0721954150",
-    "idNumber": "29101303"
+    "idNumber": "29101303",
+    "passwordHash": "$2b$10$qfntUoOjvDM5aPLMehAjZ.JSU6qqrUo3H4uOgxv5/8d6gYFFfN0Mm"
   },
   "janet.gatwiri.mutegi@chak.org": {
     "email": "janet.gatwiri.mutegi@chak.org",
-    "password": "Chak!29B37aef",
     "role": "staff",
     "name": "Janet Gatwiri Mutegi",
     "facility": "Gatunga Mission Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0706090409",
-    "idNumber": "34130521"
+    "idNumber": "34130521",
+    "passwordHash": "$2b$10$4phLRZV7wQt79lQAUfsYHuawo1.hOYJ5fsuI4a97R8S44NMt.q3MK"
   },
   "jean.kendi.ireri@chak.org": {
     "email": "jean.kendi.ireri@chak.org",
-    "password": "Chak!ZR5cvPDZ",
     "role": "staff",
     "name": "Jean Kendi Ireri",
     "facility": "Gatunga Model Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0790517968",
-    "idNumber": "33817106"
+    "idNumber": "33817106",
+    "passwordHash": "$2b$10$cwQYURIp/5pO3Bk8WvqqIeMAg/V.GEhNwTix01/V0J8ugApRGBjii"
   },
   "judy.rwamba.njagi@chak.org": {
     "email": "judy.rwamba.njagi@chak.org",
-    "password": "Chak!QThsf6ng",
     "role": "staff",
     "name": "Judy Rwamba Njagi",
     "facility": "Muthambi Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0798276490",
-    "idNumber": "35338409"
+    "idNumber": "35338409",
+    "passwordHash": "$2b$10$vTLysTmYaRUj/OVp/1j3Wuqad2k/gr2YusZPFRjELx4lYXhrlU3bC"
   },
   "lenah.makena.kiburi@chak.org": {
     "email": "lenah.makena.kiburi@chak.org",
-    "password": "Chak!TqNur5pn",
     "role": "staff",
     "name": "Lenah Makena Kiburi",
     "facility": "Kambandi Dispensary",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0725042341",
-    "idNumber": "29751163"
+    "idNumber": "29751163",
+    "passwordHash": "$2b$10$LNuJESzj2HgP7fcu9aFlsO4qRL1ixV9t/ykzk/I/yOuXCm5jO0UHa"
   },
   "wilson.weru.mugo@chak.org": {
     "email": "wilson.weru.mugo@chak.org",
-    "password": "Chak!xUYby5nE",
     "role": "staff",
     "name": "Wilson Weru Mugo",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0724266863",
-    "idNumber": "28478409"
+    "idNumber": "28478409",
+    "passwordHash": "$2b$10$dyqBlTxpR5Rd3HNu.OIFweM9nrHDwdCGZuqo7ky1gnl.5Y1ZkgpFi"
   },
   "maureen.karithi.mutiiria@chak.org": {
     "email": "maureen.karithi.mutiiria@chak.org",
-    "password": "Chak!uA9GtAvn",
     "role": "staff",
     "name": "Maureen Karithi Mutiiria",
     "facility": "Kajuki Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer",
     "phone": "0743899388",
-    "idNumber": "34191470"
+    "idNumber": "34191470",
+    "passwordHash": "$2b$10$L854j3pMNUvqeZ40nlBAb.BBDv4hqga7t9UQFXDVYjp3CuLlI5F8C"
   },
   "mercy.wanjira.kiria@chak.org": {
     "email": "mercy.wanjira.kiria@chak.org",
-    "password": "Chak!ky4DH52g",
     "role": "staff",
     "name": "Mercy Wanjira Kiria",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0723774774",
-    "idNumber": "13873960"
+    "idNumber": "13873960",
+    "passwordHash": "$2b$10$Yvck0bKFU8FigjpMH8xM0uCRDOtL9gql2./j39As8eCqhkvcBjXa6"
   },
   "nancy.gatiria.nyaga@chak.org": {
     "email": "nancy.gatiria.nyaga@chak.org",
-    "password": "Chak!W3VFs5h6",
     "role": "staff",
     "name": "Nancy Gatiria Nyaga",
     "facility": "Kajuki Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0728879020",
-    "idNumber": "32835526"
+    "idNumber": "32835526",
+    "passwordHash": "$2b$10$FIZH7bGVI1S.gqQ7FNXYO.W7OlYkTA0lVrb6Tqur6eFmiHMiYZb7e"
   },
   "nicholeta.karegi.kagwima@chak.org": {
     "email": "nicholeta.karegi.kagwima@chak.org",
-    "password": "Chak!Dm5PsbZ3",
     "role": "staff",
     "name": "Nicholeta Karegi Kagwima",
     "facility": "Kibunga Sub District Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HTS Counselor",
     "phone": "0740095166",
-    "idNumber": "36220843"
+    "idNumber": "36220843",
+    "passwordHash": "$2b$10$DnkOMOM.ebxLfIcfiXOG6.o.SRFiWGbGhnfICjGK2hTizqwFXDwWW"
   },
   "purity.kinya.marangu@chak.org": {
     "email": "purity.kinya.marangu@chak.org",
-    "password": "Chak!nXxKJqxt",
     "role": "staff",
     "name": "Purity Kinya Marangu",
     "facility": "Mumbuni Dispensary",
     "county": "Tharaka Nithi",
     "jobTitle": "Clinical Officer - Mentor",
     "phone": "0711385774",
-    "idNumber": "27300674"
+    "idNumber": "27300674",
+    "passwordHash": "$2b$10$oKh1YzT4qwyJ/ij/Rfyenuc6j5QEbYcx.5YZ0wjg0Yzh0lo5xSgv2"
   },
   "stella.muthoni.murithi@chak.org": {
     "email": "stella.muthoni.murithi@chak.org",
-    "password": "Chak!wvjN6BKP",
     "role": "staff",
     "name": "Stella Muthoni Murithi",
     "facility": "Kajuki Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "HRIO",
     "phone": "0727830532",
-    "idNumber": "33888325"
+    "idNumber": "33888325",
+    "passwordHash": "$2b$10$8yJlJ5d1srZlY.Pq1r7CberMsvJLGMB4LmQVvXDe6xYhAX39/v.Hi"
   },
   "winfred.kambua.muema@chak.org": {
     "email": "winfred.kambua.muema@chak.org",
-    "password": "Chak!HnZjYvbY",
     "role": "staff",
     "name": "Winfred Kambua Muema",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HRIO",
     "phone": "0729424516",
-    "idNumber": "29291063"
+    "idNumber": "29291063",
+    "passwordHash": "$2b$10$7BXosyIcbrkP1cJEOkfOme2sooscguKehqMzInIaCC/BgHg.pwIoy"
   },
   "yvonne.kendi.mutembei@chak.org": {
     "email": "yvonne.kendi.mutembei@chak.org",
-    "password": "Chak!w2kfJXtX",
     "role": "staff",
     "name": "Yvonne Kendi Mutembei",
     "facility": "Marimanti Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "HRIO",
     "phone": "0722235618",
-    "idNumber": "36298023"
+    "idNumber": "36298023",
+    "passwordHash": "$2b$10$cvhsRC5WMpFtJKswD5zqCuoOIFEmI4iElhNWscud0.Pujws2a8Wfe"
   },
   "millicent.marigu.mwangi@chak.org": {
     "email": "millicent.marigu.mwangi@chak.org",
-    "password": "Chak!crrmVkb6",
     "role": "staff",
     "name": "Millicent Marigu Mwangi",
     "facility": "Mikinduri Sub County Hospital",
     "county": "Meru",
     "jobTitle": "HRIO",
     "phone": "0702969933",
-    "idNumber": "37079350"
+    "idNumber": "37079350",
+    "passwordHash": "$2b$10$LsqVaLOzs.KkfHA7K.nuKOfT2SjpesNtvoenD9jUBmCv7egxqTGt2"
   },
   "erica.kanana@chak.org": {
     "email": "erica.kanana@chak.org",
-    "password": "Chak!23F99urp",
     "role": "staff",
     "name": "Erica Kanana",
     "facility": "St. John Of God",
     "county": "Meru",
     "jobTitle": "Nurse",
     "phone": "0741780009",
-    "idNumber": "32796732"
+    "idNumber": "32796732",
+    "passwordHash": "$2b$10$1mfSdjU55djBovIFzDYjkee3UTdCXS9nXvFpQRM7sNFhxgavYRxyu"
   },
   "hosea.kimathi.makembo@chak.org": {
     "email": "hosea.kimathi.makembo@chak.org",
-    "password": "Chak!5a6MEuFs",
     "role": "staff",
     "name": "Hosea Kimathi Makembo",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Nurse",
     "phone": "0723264631",
-    "idNumber": "39805179"
+    "idNumber": "39805179",
+    "passwordHash": "$2b$10$lX9OQ7tWGHbpGQHQlvbj1uvMZ07FRG1HXqR4l6Q.NVTr8sEU4Fx46"
   },
   "incharge.akachiu.health.centre@chak.org": {
     "email": "incharge.akachiu.health.centre@chak.org",
-    "password": "Chak!s9cqYa3u",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Akachiu Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$C5Z0F.jdanC5CPr4jFVnauSst4a4FWzq32yB88CZqdXJw9Jw..0ri"
   },
   "incharge.baari.health.centre@chak.org": {
     "email": "incharge.baari.health.centre@chak.org",
-    "password": "Chak!wy7vHwjd",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Baari Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$xfv0N.t4Te5zv3jF.AFwi.F4txLvKBJZ99/9RM00wW9FcXXW0yZ/m"
   },
   "incharge.bamboo.health.centre@chak.org": {
     "email": "incharge.bamboo.health.centre@chak.org",
-    "password": "Chak!942RTkVV",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Bamboo Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$wzflmIseSMwzmuxo9VJqxuvEVlvucHo02XGaZpvWNmU6fI81E1sWe"
   },
   "incharge.chamuka.health.centre@chak.org": {
     "email": "incharge.chamuka.health.centre@chak.org",
-    "password": "Chak!AQyWH2dR",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Chamuka Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$7fA5MV.tXgajGel.dFNRmefOPjp2Oa2tUO6PuHEowQyKmpAvmSaJq"
   },
   "incharge.chuka.county.referral.hospital@chak.org": {
     "email": "incharge.chuka.county.referral.hospital@chak.org",
-    "password": "Chak!pCbtURGn",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Chuka County Referral Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$9KFupxHwr6G1apQQM2GhJeflR5MdXUzE2tvpa/nmB4MRsPzCWUA4G"
   },
   "incharge.consolata.hospital.gitoro@chak.org": {
     "email": "incharge.consolata.hospital.gitoro@chak.org",
-    "password": "Chak!VrYRNMKS",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Consolata Hospital, Gitoro",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$aJ60KyNmnI2T0aRO7/4kZul4LqZA4FBSkKWa.IMkwc3FfaK8Wvb3q"
   },
   "incharge.dallas.dispensaryensary@chak.org": {
     "email": "incharge.dallas.dispensaryensary@chak.org",
-    "password": "Chak!Sc5UQddB",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Dallas Dispensaryensary",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$LuhI8OCE8c0VokyT0N9VMOgqSiW.641wtQuSTs5RxqFz33hDZn4MK"
   },
   "incharge.embu.level.5.hospital@chak.org": {
     "email": "incharge.embu.level.5.hospital@chak.org",
-    "password": "Chak!PMgV7Y6N",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Embu Level 5 Hospital",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$nqh2rpLOheY4BqXMLfdC1uHRgOO/cOvXBvGaCkYf2ew/UpIm8SIY2"
   },
   "incharge.engineer.county.referral.hospital@chak.org": {
     "email": "incharge.engineer.county.referral.hospital@chak.org",
-    "password": "Chak!SzmMqnAh",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Engineer County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$QzoNVU4H9bbut9lHG3IFEeTfdau8wrT3.OPzhJ5yzy/6wb3uNs/nq"
   },
   "incharge.gakoromone.dispensary@chak.org": {
     "email": "incharge.gakoromone.dispensary@chak.org",
-    "password": "Chak!ct4rpbNj",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gakoromone Dispensary",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$IgLUlYyQqN0Q3gq5sXcFQeKTUs6JbN6jC8FkwnlTo9IuK.lh2TyV."
   },
   "incharge.gategi.health.centre@chak.org": {
     "email": "incharge.gategi.health.centre@chak.org",
-    "password": "Chak!RT3GFPMX",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gategi Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$bkRp0ooY/JBNOwUuXcWV9eTyUdLK42lVzcNPSpBK7cdLjW66E4cQC"
   },
   "incharge.gatimbi.health.centre@chak.org": {
     "email": "incharge.gatimbi.health.centre@chak.org",
-    "password": "Chak!fxvgnVRz",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gatimbi Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$mqtzSts5oOdjzESE4eGsRunZM6gwmJSc7WWKSFexH4pnPtuPg2wEe"
   },
   "incharge.gatimu.health.centre@chak.org": {
     "email": "incharge.gatimu.health.centre@chak.org",
-    "password": "Chak!HvkCAv4C",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gatimu Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$kTsVQZSUW4vfIEs9bCGcPepfEP.S9cMxcCB59o.CzU8quwd3XzGLK"
   },
   "incharge.gatunga.mission@chak.org": {
     "email": "incharge.gatunga.mission@chak.org",
-    "password": "Chak!fZdngNZw",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gatunga Mission",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$Z1EcqMALsD/P99LfrfV/xerzxleUDWojYpIbMJZ3sLf4QMq8K8DF2"
   },
   "incharge.gatunga.mission.hospital@chak.org": {
     "email": "incharge.gatunga.mission.hospital@chak.org",
-    "password": "Chak!jHgPw5qt",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gatunga Mission Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$f4UeWQSa5ny4aw9t6OTAUOkT/jafTzZfc7944772OssBhlg38qFIS"
   },
   "incharge.gatunga.model.health.centre@chak.org": {
     "email": "incharge.gatunga.model.health.centre@chak.org",
-    "password": "Chak!xZFHrF4T",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Gatunga Model Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$2tUSqFo7RTzWaIJkAO4eo.PTRgbyHmOkW6C1OleU39qoYiL9Uy8hG"
   },
   "incharge.giaki.sub.county.hospital@chak.org": {
     "email": "incharge.giaki.sub.county.hospital@chak.org",
-    "password": "Chak!dtaWv75U",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Giaki Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$gPEoRJFgsz28xxqLKWntl.Tm8Co/oP31cLprj/XbcNmrViaZWoQvO"
   },
   "incharge.githongo.sub.county.hospital@chak.org": {
     "email": "incharge.githongo.sub.county.hospital@chak.org",
-    "password": "Chak!hXCMvEtW",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Githongo Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$fYO1/7yuo5NsJpZxzJQjz.DEUz3fHg.dQ66qw4awLikdpZzpF.T7O"
   },
   "incharge.ishiara.level.4.hospital@chak.org": {
     "email": "incharge.ishiara.level.4.hospital@chak.org",
-    "password": "Chak!UK283RdD",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Ishiara Level 4 Hospital",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$CT0vlWcpfkoFiunxdieJ3edydvIUwn3y8RIwaZSxptLPheSIGAHFC"
   },
   "incharge.jm.county.referral.hospital@chak.org": {
     "email": "incharge.jm.county.referral.hospital@chak.org",
-    "password": "Chak!CaF9gzfB",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Jm County Referral Hospital",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$f0ZKJ4M468zOfEh/j8PtlOaxmrCdB9og1bK4zkZ0QXNJ7lgmkwjlK"
   },
   "incharge.kaanwa.dispensaryensary@chak.org": {
     "email": "incharge.kaanwa.dispensaryensary@chak.org",
-    "password": "Chak!xPsAACR8",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kaanwa Dispensaryensary",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$QRMmrdNUqpu18OGbkxzpcuJqxSvVoqXzIfUxa1DIGj4.K2InGA.fe"
   },
   "incharge.kajuki.health.centre@chak.org": {
     "email": "incharge.kajuki.health.centre@chak.org",
-    "password": "Chak!eQnrtmFn",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kajuki Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$mIN9HtSaaENIr.1fLF/GVu5kwhU8s6HoEhSH8FBOeD6EeZN0FmMra"
   },
   "incharge.kambandi.dispensary@chak.org": {
     "email": "incharge.kambandi.dispensary@chak.org",
-    "password": "Chak!85eyT7x8",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kambandi Dispensary",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$damQgFNQ./mT3n/BkKjywOcCvkNMaCdq1/c2YgdztFImgTk5jikeS"
   },
   "incharge.kangeta.sub.county.hospital@chak.org": {
     "email": "incharge.kangeta.sub.county.hospital@chak.org",
-    "password": "Chak!U9kkQwjB",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kangeta Sub-County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$X4OZbqf03CxUeDs5dspqGe4hMy3G.nTQiU/izQ7.OEt4lTy9qFrye"
   },
   "incharge.kanja.health.center@chak.org": {
     "email": "incharge.kanja.health.center@chak.org",
-    "password": "Chak!qHaTzNzX",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kanja Health Center",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$/G0j/8wyhGgnn9y7q8JGZuemuPYT/Zibcwgj/A71rU5Spjn93ElaS"
   },
   "incharge.kanyakine.sub.county.hospital@chak.org": {
     "email": "incharge.kanyakine.sub.county.hospital@chak.org",
-    "password": "Chak!k9zG8XP9",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kanyakine Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$YAO8oAaKBuoT.WPTMjNXe.Jl2ah99EfxMYhxZTtwT4lMraA/GOrMO"
   },
   "incharge.karurumo.health.centre@chak.org": {
     "email": "incharge.karurumo.health.centre@chak.org",
-    "password": "Chak!sCkb33sT",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Karurumo Health  Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$ddynqQfAa9R7knt/IjsY9.i1WxgquEedg7jAK/3XkXGV/OGRE5hFq"
   },
   "incharge.kasuku.health.centre@chak.org": {
     "email": "incharge.kasuku.health.centre@chak.org",
-    "password": "Chak!5Gu6ndpy",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kasuku Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$GOTgNIMeMVc8kNr9knjdzOXuuSL8BU558JUxN8H1xLJ9jaYcsnzmO"
   },
   "incharge.kiambere.dam.health.centre@chak.org": {
     "email": "incharge.kiambere.dam.health.centre@chak.org",
-    "password": "Chak!HQxjhSCV",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kiambere Dam Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$2hU1/BYdpp73cmqhB2KnEe3zMiEqip/6OE42HN6M9j2RCbx2Kodze"
   },
   "incharge.kiamuringa.dispensaryensary@chak.org": {
     "email": "incharge.kiamuringa.dispensaryensary@chak.org",
-    "password": "Chak!KTKCdtjY",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kiamuringa Dispensaryensary",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$aTUWxc9B5tLvs8QJg1kHF.GA6.qipEnIl/6dmgKms.wbf4htQjyPG"
   },
   "incharge.kianjokoma.health.centre@chak.org": {
     "email": "incharge.kianjokoma.health.centre@chak.org",
-    "password": "Chak!AQfCnwaf",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kianjokoma Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$ICdwDy5eC9OyHSe5kSIHde2O59KDepFngUdjmoZ//ZnQeKy1rYFru"
   },
   "incharge.kibugu.health.centre@chak.org": {
     "email": "incharge.kibugu.health.centre@chak.org",
-    "password": "Chak!nqzH3ZHr",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kibugu Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$D5RSiWonD/qdqOA2DdWynuJJR3uqtDLjI9F8IjFrMuH2laEaBHg92"
   },
   "incharge.kibugua.health.centre@chak.org": {
     "email": "incharge.kibugua.health.centre@chak.org",
-    "password": "Chak!BfnkUSxr",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kibugua Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$8LApcDWi6Of4VAr0QIEbRerX0x0dJ6yrzRMjNLTm3cKTkvlCENU7."
   },
   "incharge.kibunga.sub.district.hospital@chak.org": {
     "email": "incharge.kibunga.sub.district.hospital@chak.org",
-    "password": "Chak!mQr73UrW",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kibunga Sub District Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$APxr.ys0fK/q/jM4bEwMj.dHZumvt2PviTAIwJ7MoYfW3oiCREY.q"
   },
   "incharge.kibungua.health.centre@chak.org": {
     "email": "incharge.kibungua.health.centre@chak.org",
-    "password": "Chak!eJqC97PJ",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kibungua Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$.I9IlEb6LW7/xyiIEbsXZO4sItMyE5rzyQm5cG84j97cO61inN9mK"
   },
   "incharge.kiirua.health.centre@chak.org": {
     "email": "incharge.kiirua.health.centre@chak.org",
-    "password": "Chak!yebyav4Z",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kiirua Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$JKBkbjt02fabT0NZSUhIbO3jd9UaWcVk11XMi2kmqzV5wn.uPQM3u"
   },
   "incharge.kina.dispensary@chak.org": {
     "email": "incharge.kina.dispensary@chak.org",
-    "password": "Chak!NupYWGq7",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kina Dispensary",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$sQrIN6saj978vWPgZeO2c.zNIsCD95PGdEXnwSd5wM..IWlLKx1t."
   },
   "incharge.kinoru.health.centre@chak.org": {
     "email": "incharge.kinoru.health.centre@chak.org",
-    "password": "Chak!mxtfqK2t",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kinoru Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$dDJRF8NujYlaPHsgwM3/XebsT7Se1a4P0ekF1uY7TWjHR6k8t5ZLy"
   },
   "incharge.kiritiri.health.centre@chak.org": {
     "email": "incharge.kiritiri.health.centre@chak.org",
-    "password": "Chak!reQd74jt",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Kiritiri Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$va3rzZZcAitefbrGqHBdRu3j.A77Z7bAQbQHV/qbHKHCfdVfxDd.2"
   },
   "incharge.lashau.fondo.health.centre@chak.org": {
     "email": "incharge.lashau.fondo.health.centre@chak.org",
-    "password": "Chak!WYdQQsnm",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Lashau Fondo Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$oIld6CX4O1br4F.8tHREPOefJaPSLAdHRAEKThQlgEupdZ6iaovEC"
   },
   "incharge.magutuni.sub.county.hospital@chak.org": {
     "email": "incharge.magutuni.sub.county.hospital@chak.org",
-    "password": "Chak!bYZGV56c",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Magutuni Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$PWQWpvIxI/MAC8gUYpPlketnwP4bRJwzd7R7gohiPn3LxwXBBphLS"
   },
   "incharge.manunga.health.centre@chak.org": {
     "email": "incharge.manunga.health.centre@chak.org",
-    "password": "Chak!Ee3aXyjX",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Manunga Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$GLxSRVCLivOA3S2edHl6tOLDIwsE0HzfwPvwT6P4QPc2jMCcJQ0ue"
   },
   "incharge.marimanti.sub.county.hospital@chak.org": {
     "email": "incharge.marimanti.sub.county.hospital@chak.org",
-    "password": "Chak!RBBh7saq",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Marimanti Sub County Hospital",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$r7Ldp7qii9Fb.tT2PHoYcOI60fSmiaENtN6sf4IXean7hC8bnIOou"
   },
   "incharge.mbeere.sub.county.hospital@chak.org": {
     "email": "incharge.mbeere.sub.county.hospital@chak.org",
-    "password": "Chak!7KnyAq6y",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mbeere Sub County Hospital",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$yHvl.yJf3m3ZRHTx1cUy4eXbuY9.uugAuHtqJ0DyVEE29vk7Jlrvy"
   },
   "incharge.mbeu.sub.county.hospital@chak.org": {
     "email": "incharge.mbeu.sub.county.hospital@chak.org",
-    "password": "Chak!6gUJFMrS",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mbeu Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$or4ElQEgUoGWGW3Y1Qvp3.tYtOtv1JSJigZO8V7XB8iN.SjanE4Wy"
   },
   "incharge.meru.teaching.and.referral.hospital@chak.org": {
     "email": "incharge.meru.teaching.and.referral.hospital@chak.org",
-    "password": "Chak!B8btYBMF",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Meru Teaching and Referral Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$Xuh7KA5d490/rTsKLuH8Tu8d6ba6A.mJSsBbUK5Z.hBpjEKWPDexa"
   },
   "incharge.miathene.hospital@chak.org": {
     "email": "incharge.miathene.hospital@chak.org",
-    "password": "Chak!hf5hFDyj",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Miathene Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$SkW.lszYxV1qGFSALDrrrOzCZgTmg94outHOoenUfxsNTlGSbSxBa"
   },
   "incharge.mikinduri.sub.county.hospital@chak.org": {
     "email": "incharge.mikinduri.sub.county.hospital@chak.org",
-    "password": "Chak!AK9Su7ze",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mikinduri Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$nahxG.Ii1pyYlGDQWq7KAOvHYNM.dMNvWttGJ.bXKsuSUa.Fn41JC"
   },
   "incharge.mikumbune.sub.county.hospital@chak.org": {
     "email": "incharge.mikumbune.sub.county.hospital@chak.org",
-    "password": "Chak!B5RQExXH",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mikumbune Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$MYs.JBJE5DqBchcpJF5FbefD4/PA6QavSNgLLi6D11EXX1OfdJqpq"
   },
   "incharge.mirangine.health.centre@chak.org": {
     "email": "incharge.mirangine.health.centre@chak.org",
-    "password": "Chak!SXZsB2tE",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mirangine Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$QLvzWWfSgWTV3lnG1MM9ZO.GQjwUeC6HuvLqQ7F7HeVkYtlVZ6ONC"
   },
   "incharge.mitunguu.health.centre@chak.org": {
     "email": "incharge.mitunguu.health.centre@chak.org",
-    "password": "Chak!ZhKZuzuS",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mitunguu Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$2Hz8vFSRcwGTT67GznNVE..1nhK9JolilM2gy3.RKkMiJLtcTPa7S"
   },
   "incharge.mpukoni.health.centre@chak.org": {
     "email": "incharge.mpukoni.health.centre@chak.org",
-    "password": "Chak!NWPxHYpB",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mpukoni Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$r6EN3SPXK1A6jG2dDp7GFu/ow8L0So4eEIw/r1IASl564n4cWPzg2"
   },
   "incharge.mumbuni.dispensary@chak.org": {
     "email": "incharge.mumbuni.dispensary@chak.org",
-    "password": "Chak!UUxKWUFF",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mumbuni Dispensary",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$/uffDycUTOTC1ACLozouB.9/LpRklTS0spsegk2yfJGgTj1By57fu"
   },
   "incharge.murungaru.health.centre@chak.org": {
     "email": "incharge.murungaru.health.centre@chak.org",
-    "password": "Chak!7sadCMcq",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Murungaru Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$dKPBr.pkP2URWDNXksGgoOnaoBV7ncqf7Q/YJ7SeVfxYyEyhwCAPm"
   },
   "incharge.muthambi.health.centre@chak.org": {
     "email": "incharge.muthambi.health.centre@chak.org",
-    "password": "Chak!uBTAK7Ef",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Muthambi Health Centre",
     "county": "Tharaka Nithi",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$N2M.oh4ZkcH9bF4Rl4Kxce3KbV.c3ah02BlDu9GBMtNRvv3GwSRaK"
   },
   "incharge.muthara.sub.county.hospital@chak.org": {
     "email": "incharge.muthara.sub.county.hospital@chak.org",
-    "password": "Chak!YVZDRhyV",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Muthara Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$1FZkuSAmdloEu.9e5kqo2eDlGSvCsI4HSlRyFNxjQDAh.myCV6pWq"
   },
   "incharge.mutuati.sub.county.hospital@chak.org": {
     "email": "incharge.mutuati.sub.county.hospital@chak.org",
-    "password": "Chak!yWCmncfk",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Mutuati Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$9Iebh9uJXhrfPQQBOvdBDuTNcpZiSNHjRAamYx0uLHPyZOvAnVZIK"
   },
   "incharge.ndaragwa.health.centre@chak.org": {
     "email": "incharge.ndaragwa.health.centre@chak.org",
-    "password": "Chak!3G4ADsbk",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Ndaragwa Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$gHTXNNmdX89XQxhmtcVfx.Ti3g2SeB8xjZQKHo/Soyp09Tzxcbpdy"
   },
   "incharge.nembure.health.center@chak.org": {
     "email": "incharge.nembure.health.center@chak.org",
-    "password": "Chak!XbHfUmEP",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Nembure Health Center",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$WkxMuLN2yeEwzRy6kxcggepJElAGXeK7BlPeuMVnkRbn8NGgW90Re"
   },
   "incharge.ngorika.health.centre@chak.org": {
     "email": "incharge.ngorika.health.centre@chak.org",
-    "password": "Chak!ZCKUACnr",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Ngorika Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$XrTUz7.PWao/rykCPQyZNezBlTHEfd6aNUY0AIaOcuFII3yVG7aG2"
   },
   "incharge.njabini.health.centre@chak.org": {
     "email": "incharge.njabini.health.centre@chak.org",
-    "password": "Chak!AQhDFu52",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Njabini Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$bG8nak3dxDRrjvLq2v1QSuPABLb.5rkQ4tMj7JzESN9IRX8WKDywu"
   },
   "incharge.nkubu.gk.dispensary@chak.org": {
     "email": "incharge.nkubu.gk.dispensary@chak.org",
-    "password": "Chak!r4FqUNed",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Nkubu Gk Dispensary",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$/1iWLs6aVMtgtrdb1PQ.seHLGnFzkoctH8gO7gNjsIzv1f8YfzqjC"
   },
   "incharge.nthambiro.dispensaryensary@chak.org": {
     "email": "incharge.nthambiro.dispensaryensary@chak.org",
-    "password": "Chak!ymWyap2k",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Nthambiro Dispensaryensary",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$0DULwwT67.mXzv703SZecu47Cdy3VqVBxS3K8tCYA1616KWABBIlq"
   },
   "incharge.nyambene.sub.county.hospital@chak.org": {
     "email": "incharge.nyambene.sub.county.hospital@chak.org",
-    "password": "Chak!JcaKmNEg",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "nyambene Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$1aQIlDPzG5KU4NMvHLd4lu7xDXD/pib/zwtX6ft.TjPkWzqOFhHJ2"
   },
   "incharge.olbolosat.dispensaryensary@chak.org": {
     "email": "incharge.olbolosat.dispensaryensary@chak.org",
-    "password": "Chak!73ZcBzDB",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Olbolosat Dispensaryensary",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$3ccGyk9iDpNx4aqy6HuM/ehZaXVhDy1GNwRX4.qxVNGlpFTYB7Tay"
   },
   "incharge.runyenjes.sub.county.hospital@chak.org": {
     "email": "incharge.runyenjes.sub.county.hospital@chak.org",
-    "password": "Chak!kmcY2mWm",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Runyenjes Sub County Hospital",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$YU5iQvZrRbPeqIK0ZaIsY.9M5j/6ot3tx76zI.pXBpP4yDqDAL.V6"
   },
   "incharge.shamata.health.centre@chak.org": {
     "email": "incharge.shamata.health.centre@chak.org",
-    "password": "Chak!7yW3QTT3",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Shamata Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$RldUxr4ZirtMyzHkAWoyaOclEMo67wnq6owirS0mQ8nBOTnBuXtKe"
   },
   "incharge.silibwet.health.centre@chak.org": {
     "email": "incharge.silibwet.health.centre@chak.org",
-    "password": "Chak!g8QZtDDk",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Silibwet Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$G9/NIli4KADOY3fi2aX/4e00RAy/j3/EuVG7vQbhNT4AVOA4DCMTO"
   },
   "incharge.st.john.of.god@chak.org": {
     "email": "incharge.st.john.of.god@chak.org",
-    "password": "Chak!24vdkjnC",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "St. John Of God",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$dM40ookVYXfXWGg0K91.uONnvSBz1L.7fDOhZ6bL3F2XrnditAXaa"
   },
   "incharge.st.theresa.kirua@chak.org": {
     "email": "incharge.st.theresa.kirua@chak.org",
-    "password": "Chak!AFYYSRJT",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "St. Theresa Kirua",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$LV/TnGgpRVCNJCT40jKw7Ox5aMVMODHeyw8wlYrohCYNuSYcW93jC"
   },
   "incharge.theera.health.centre@chak.org": {
     "email": "incharge.theera.health.centre@chak.org",
-    "password": "Chak!zEDRv6xy",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Theera Health Centre",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$f1/MG4ih8Rat.K69Pgo6Hu.hsysTe8DYWVD.rTom75a28lhv.Bvze"
   },
   "incharge.timau.sub.county.hospital@chak.org": {
     "email": "incharge.timau.sub.county.hospital@chak.org",
-    "password": "Chak!hRG4jcqj",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Timau Sub County Hospital",
     "county": "Meru",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$gLtW9XFAePgnplh4iFWruu9Vf9Lq8lXMypn1Oc7386yjVZKjQ5Ry6"
   },
   "incharge.ugweri.health.centre@chak.org": {
     "email": "incharge.ugweri.health.centre@chak.org",
-    "password": "Chak!w8m5mJcc",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Ugweri Health Centre",
     "county": "Embu",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$BU8uGXcuIz9r3IsNZipvPOIbrthAfzqoS9aCmvFOCXZG.M0Etu6Ke"
   },
   "incharge.wanjohi.health.centre@chak.org": {
     "email": "incharge.wanjohi.health.centre@chak.org",
-    "password": "Chak!mP3Bn29B",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Wanjohi Health Centre",
     "county": "Nyandarua",
     "jobTitle": "Facility In-Charge",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$QfSHcaVGdf8jVopEbF7tT.cKwRzQHG85mKN.lSvISqapYPbJxQYcG"
   },
   "countyrep.embu@chak.org": {
     "email": "countyrep.embu@chak.org",
-    "password": "Chak!qKTKuNXq",
     "role": "county_rep",
     "name": "County Representative",
     "facility": "",
     "county": "Embu",
     "jobTitle": "County Representative",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$PvW1jQ5kTqKp3oNyE8uY5uwsTFb5VmXKify29HK.vZv2hAGLPbR.m"
   },
   "countyrep.meru@chak.org": {
     "email": "countyrep.meru@chak.org",
-    "password": "Chak!Tw2KKqqH",
     "role": "county_rep",
     "name": "County Representative",
     "facility": "",
     "county": "Meru",
     "jobTitle": "County Representative",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$gjerQvP974E2NouXCUjGfuO2ja9G7bjurTawEAYgDsxDt5zZOHUy."
   },
   "countyrep.nyandarua@chak.org": {
     "email": "countyrep.nyandarua@chak.org",
-    "password": "Chak!Rp5ry8mB",
     "role": "county_rep",
     "name": "County Representative",
     "facility": "",
     "county": "Nyandarua",
     "jobTitle": "County Representative",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$kT8Cm0v94tPp5Cadij9BgO0nDpdJW60j2w2GAmfjdKWo613Ya/5R."
   },
   "countyrep.tharaka.nithi@chak.org": {
     "email": "countyrep.tharaka.nithi@chak.org",
-    "password": "Chak!2JXffUGF",
     "role": "county_rep",
     "name": "County Representative",
     "facility": "",
     "county": "Tharaka Nithi",
     "jobTitle": "County Representative",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$OFZdf4qt2VwWk6BzAfUP.uAx.5iGQEGklZr6gAIyu8DmG6kAvGLEe"
   },
   "hr@chak.org": {
     "email": "hr@chak.org",
-    "password": "Chak!PAFJRE25",
     "role": "program_hr",
     "name": "Program HR",
     "facility": "",
     "county": "",
     "jobTitle": "Human Resource Officer",
-    "phone": ""
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$wOAKWM/hOE0hymiPNgquwuCYA/1iftlveF7SmSMIFnhg6twTsMf3G"
   },
   "staff@chak.org": {
     "email": "staff@chak.org",
-    "password": "Chak!BCGUDam8",
-    "phone": "",
-    "idNumber": "",
     "role": "staff",
     "name": "Staff",
     "facility": "Main Facility",
     "county": "Nairobi",
-    "jobTitle": "Medical Officer"
+    "jobTitle": "Medical Officer",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$Vk1A7YEMKw/ueaFOMHTbruXEs0wlgwC26nJr3iXXXCvo9oaYYDwyu"
   },
   "incharge@chak.org": {
     "email": "incharge@chak.org",
-    "password": "Chak!wSmMy3XW",
-    "phone": "",
-    "idNumber": "",
     "role": "facility_incharge",
     "name": "Facility In-Charge",
     "facility": "Main Facility",
     "county": "Nairobi",
-    "jobTitle": "Facility In-Charge"
+    "jobTitle": "Facility In-Charge",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$bpI2fNzbAQNY/6dBviG82O8U9Zaa1541WbzcZa3EnucTDHOYjc2tG"
   },
   "countyrep@chak.org": {
     "email": "countyrep@chak.org",
-    "password": "Chak!F7XkakPh",
-    "phone": "",
-    "idNumber": "",
     "role": "county_rep",
     "name": "County Rep",
     "facility": "",
     "county": "Embu",
-    "jobTitle": "County Representative"
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$7FlEgNIUsjssFX0GUjmwBut8Fz6GBm1t1hhE7GPmorE0jPCXsfGFC"
   },
   "finance@chak.org": {
     "email": "finance@chak.org",
-    "password": "Chak!FN9ance7",
-    "phone": "",
-    "idNumber": "",
     "role": "finance",
     "name": "Finance Officer",
     "facility": "",
     "county": "",
-    "jobTitle": "Finance Officer"
+    "jobTitle": "Finance Officer",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$2aZ7fpxz3fDFIuxn6aiCQesHhYaTRBChpgdvx8sXll5JCFbfONVrS"
   }
 }

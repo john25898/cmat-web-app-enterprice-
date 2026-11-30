@@ -9,46 +9,45 @@ import ProgramHRDashboard from "@/components/ProgramHRDashboard";
 import FinanceDashboard from "@/components/FinanceDashboard";
 import { type AuthUser } from "@/lib/auth";
 
-const SESSION_KEY = "chak-session";
-
-function loadSession(): AuthUser | null {
-  try {
-    const raw = localStorage.getItem(SESSION_KEY);
-    if (!raw) return null;
-    const parsed = JSON.parse(raw);
-    if (!parsed || !parsed.email || !parsed.role) return null;
-    return parsed as AuthUser;
-  } catch {
-    return null;
-  }
-}
-
 export default function Home() {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isRestoring, setIsRestoring] = useState(true);
 
-  // Restore session on mount
+  // Restore the session from the signed HttpOnly cookie. The browser cannot
+  // read or forge it, so the server is the single source of truth.
   useEffect(() => {
-    setUser(loadSession());
-    setIsRestoring(false);
+    let cancelled = false;
+
+    (async () => {
+      try {
+        const response = await fetch("/api/auth/me", { cache: "no-store" });
+        const payload = (await response.json().catch(() => null)) as {
+          user?: AuthUser | null;
+        } | null;
+        if (!cancelled) setUser(payload?.user ?? null);
+      } catch {
+        if (!cancelled) setUser(null);
+      } finally {
+        if (!cancelled) setIsRestoring(false);
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   const handleLogin = (loggedInUser: AuthUser) => {
     setUser(loggedInUser);
-    try {
-      localStorage.setItem(SESSION_KEY, JSON.stringify(loggedInUser));
-    } catch {
-      // ignore storage errors
-    }
   };
 
-  const handleLogout = () => {
-    setUser(null);
+  const handleLogout = async () => {
     try {
-      localStorage.removeItem(SESSION_KEY);
+      await fetch("/api/auth/logout", { method: "POST" });
     } catch {
-      // ignore storage errors
+      // Clearing local state is enough to leave the app even if offline.
     }
+    setUser(null);
   };
 
   if (isRestoring) {

@@ -10,18 +10,60 @@ Staff timesheet capture, leave requests and multi-level approval workflow for CH
 
 ## Roles
 
-There are five roles. The role is selected on the login screen before signing in.
+There are five roles. Users sign in with **only their email and password** — there is no
+role picker. The server looks up the account and derives the role, facility and county
+from it, so a person cannot claim a role they do not hold.
 
-| Role | Purpose |
-|------|---------|
-| **Staff** | Fill in and submit daily/monthly timesheets, request leave |
+| Role                   | Purpose                                                      |
+| ---------------------- | ------------------------------------------------------------ |
+| **Staff**              | Fill in and submit daily/monthly timesheets, request leave   |
 | **Facility In-Charge** | Review and first-level approve timesheets for their facility |
-| **County Rep** | County-level review and approval |
-| **Program HR** | Final approval, employee master data and HR change requests |
-| **Finance** | Payroll-facing view of approved timesheets |
+| **County Rep**         | County-level review and approval                             |
+| **Program HR**         | Final approval, employee master data and HR change requests  |
+| **Finance**            | Payroll-facing view of approved timesheets                   |
 
-Role definitions live in `lib/auth.ts` (`UserRole`, `SECURED_ROLES`). The account list
-(264 accounts) lives in `data/users.json`.
+Role definitions live in `lib/auth.ts` (`UserRole`, `SECURED_ROLES`, `ROLE_LABELS`).
+The 264 credentials live in `data/users.json`; `data/roster.json` is a client-safe
+mirror of the same people **without** any password material.
+
+---
+
+## Authentication
+
+Passwords are verified on the server and the session is a signed cookie, so no
+credential is ever sent to the browser.
+
+- `data/users.json` stores a **bcrypt hash** per account (cost 10, unique salt). There
+  are no plaintext passwords in the repository.
+- `lib/auth-server.ts` is the only module that imports `data/users.json`. It is marked
+  `server-only`, so an accidental client import fails the build.
+- `POST /api/auth/login` checks the password with `bcryptjs` and, on success, sets an
+  `HttpOnly`, `SameSite=Lax`, 7-day cookie named `chak_session`.
+- `POST /api/auth/logout` clears the cookie. `GET /api/auth/me` restores the session on
+  page load.
+- The cookie holds a stateless HS256 JWT signed with `AUTH_SECRET` (see `lib/session.ts`).
+  Because it is `HttpOnly`, JavaScript cannot read or modify it.
+- `proxy.ts` rejects unauthenticated requests to every `/api/*` route except the three
+  auth endpoints above.
+
+### Rotating or adding passwords
+
+A plaintext list is only needed for the one-off migration and for producing the printed
+credentials document. To rotate:
+
+```bash
+node scripts/hash-passwords.mjs   # backfills passwordHash for records that still have a
+                                  # plaintext password, then re-emits data/roster.json
+node scripts/verify-hashes.mjs    # round-trips every hash and rejects wrong passwords
+node scripts/check-lockfile.mjs   # confirms pnpm-lock.yaml matches package.json
+node scripts/test-auth.mjs http://localhost:3000   # 26 end-to-end auth checks
+node scripts/scan-bundle.mjs      # fails if any secret reaches the client bundle
+```
+
+`scripts/hash-passwords.mjs` copies the original plaintext file to
+`.git/users.plaintext.backup.json` (inside `.git/`, so it is never committed) before
+rewriting `data/users.json`. Delete that backup once you are satisfied, and treat the
+generated credentials `.docx`/`.xlsx` as confidential — both are gitignored.
 
 ---
 
@@ -57,12 +99,26 @@ pnpm lint      # eslint
 Create `.env.local` in the project root:
 
 ```
+# Required in production. Signs the session cookie.
+AUTH_SECRET=<long-random-string>
+
+# Optional. Enables Supabase-backed sync.
 NEXT_PUBLIC_SUPABASE_URL=https://<project>.supabase.co
 NEXT_PUBLIC_SUPABASE_ANON_KEY=<anon-key>
 ```
 
-If these are not set, the app still runs — Supabase-backed sync is simply unavailable
-and data stays in browser storage.
+Generate a secret with:
+
+```bash
+node scripts/ensure-auth-secret.mjs
+```
+
+**`AUTH_SECRET` must be set on the deployed instance.** Without it the app falls back to
+a built-in development secret and logs a warning; because that fallback value is in the
+source, anyone could then forge a valid session cookie.
+
+If the Supabase variables are not set, the app still runs — Supabase-backed sync is
+simply unavailable and data stays in browser storage.
 
 ---
 
@@ -86,12 +142,15 @@ Optional: `supabase-timesheets-migration.sql` contains the timesheet-specific ad
 
 ```
 app/
-  page.tsx                      login gate + role router
+  page.tsx                      session restore + role router
   layout.tsx                    root layout and metadata
   globals.css                   Tailwind theme
+  api/auth/login/route.ts       verify password, set session cookie
+  api/auth/logout/route.ts      clear session cookie
+  api/auth/me/route.ts          restore session from cookie
   api/seed-timesheet/route.ts   dev helper to seed a timesheet
 components/
-  LoginPage.tsx                 role picker + credentials form
+  LoginPage.tsx                 email + password sign-in form
   StaffTimesheetDashboard.tsx   staff entry, submit, leave requests
   FacilityInchargeDashboard.tsx facility-level review and approval
   CountyRepDashboard.tsx        county-level review and approval
@@ -100,25 +159,39 @@ components/
   TimesheetReadOnlyView.tsx     shared read-only timesheet renderer
   ui/button.tsx
 lib/
-  auth.ts                       roles, accounts, authenticate()
+  auth.ts                       roles and labels (client-safe, no data)
+  auth-server.ts                bcrypt verification — imports users.json
+  session.ts                    sign / verify the session JWT
   timesheetBackend.ts           timesheet persistence
-  staffBackend.ts               employee/staff master data
+  staffBackend.ts               employee/staff master data (reads roster.json)
   leaveBackend.ts               leave request persistence
   timesheetDownload.ts          CSV/PDF export helpers
   utils.ts                      cn() and misc helpers
-data/users.json                 264 accounts
-scripts/                        credential / docs generators (Python)
+data/users.json                 264 accounts with bcrypt passwordHash
+data/roster.json                same people, identity fields only
+proxy.ts                        requires a session for /api/* routes
+scripts/                        migration, verification and doc generators
 ```
 
 ---
 
 ## Notes
 
-- Authentication is **client-side**, reading `data/users.json`. It is intended for
-  internal, trusted-network use — not a hardened public auth system.
+- Authentication is verified **server-side** against bcrypt hashes and the session is an
+  `HttpOnly` signed cookie. Nothing credential-related is sent to the browser — run
+  `node scripts/scan-bundle.mjs` after a build to confirm.
+- There is no user-management UI. Accounts are managed by editing the data files and
+  re-running `scripts/hash-passwords.mjs`. To add a person, add an entry with a plaintext
+  `password` and run the script; it will hash it and emit the roster row.
+- `data/users.json` is committed with **bcrypt hashes**, not plaintext. This is acceptable
+  (cost 10 with per-record salts) but treat the file as sensitive anyway.
 - `next.config.mjs` sets `typescript.ignoreBuildErrors: true`, so a build will succeed
   even with outstanding type errors. Fix them before relying on type safety.
-- Session is persisted in `localStorage` under the key `chak-session`.
+- The session lifetime is 7 days. Signing out clears the cookie; there is no server-side
+  revocation list, so a stolen cookie stays valid until it expires. Changing `AUTH_SECRET`
+  invalidates every session at once.
+- `data/roster.json` ships to the browser, so it includes names, emails and phone numbers.
+  Do not add salary or other confidential fields to it.
 
 ## Related
 

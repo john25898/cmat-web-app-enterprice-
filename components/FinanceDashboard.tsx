@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import type { AuthUser } from "@/lib/auth";
-import usersData from "@/data/users.json";
+import rosterData from "@/data/roster.json";
 import {
   pushLeavesToBackend,
   pullLeavesFromBackend,
@@ -56,11 +56,11 @@ const UNASSIGNED = "Unassigned";
 
 // ─── Facility → County lookup (from the employee roster) ─────────────────────
 // Some legacy records have no `staffCounty`, so we resolve the county from the
-// facility name using the users.json roster as a fallback.
+// facility name using the roster as a fallback.
 
 const FACILITY_COUNTY: Record<string, string> = (() => {
   const map: Record<string, string> = {};
-  Object.values(usersData as unknown as Record<string, any>).forEach((u) => {
+  Object.values(rosterData as unknown as Record<string, any>).forEach((u) => {
     if (u?.facility && u?.county && !map[u.facility]) {
       map[u.facility] = u.county;
     }

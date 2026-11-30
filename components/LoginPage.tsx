@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { Mail, ArrowRight, KeyRound } from "lucide-react";
-import { authenticate, type AuthUser } from "@/lib/auth";
+import { Mail, ArrowRight, KeyRound, Loader2 } from "lucide-react";
+import { type AuthUser } from "@/lib/auth";
 import { pushStaffToBackend } from "@/lib/staffBackend";
 
 interface LoginPageProps {
@@ -13,8 +13,9 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
@@ -28,19 +29,41 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       return;
     }
 
-    // The role is never user-selected; it is resolved from the account
-    // record so the dashboard shown always matches the real permissions.
-    const user = authenticate(email, password);
-    if (!user) {
+    setIsSubmitting(true);
+    try {
+      // Credentials are verified on the server against bcrypt hashes. The
+      // signed session arrives as an HttpOnly cookie, so nothing sensitive is
+      // stored in or readable from the browser.
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as {
+        user?: AuthUser;
+        error?: string;
+      } | null;
+
+      if (!response.ok || !payload?.user) {
+        setError(
+          payload?.error ??
+            "Invalid username or password. Check your credentials or contact Program HR.",
+        );
+        return;
+      }
+
+      onLogin(payload.user);
+      // Mirror the staff roster to the shared backend (HR dashboard reads it).
+      // Fire-and-forget; login itself is completely unaffected.
+      pushStaffToBackend();
+    } catch {
       setError(
-        "Invalid username or password. Check your credentials or contact Program HR.",
+        "Unable to reach the server. Check your connection and try again.",
       );
-      return;
+    } finally {
+      setIsSubmitting(false);
     }
-    onLogin(user);
-    // Mirror the staff roster to the shared backend (HR dashboard reads it).
-    // Fire-and-forget; login itself is completely unaffected.
-    pushStaffToBackend();
   };
 
   return (
@@ -120,10 +143,20 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
             {/* Submit */}
             <button
               type="submit"
-              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-200 transition-all hover:from-teal-700 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2"
+              disabled={isSubmitting}
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-teal-200 transition-all hover:from-teal-700 hover:to-emerald-700 focus:outline-none focus:ring-2 focus:ring-teal-500 focus:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-70"
             >
-              Sign In
-              <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+              {isSubmitting ? (
+                <>
+                  Signing In
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                </>
+              ) : (
+                <>
+                  Sign In
+                  <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+                </>
+              )}
             </button>
           </form>
 

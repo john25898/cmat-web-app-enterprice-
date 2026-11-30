@@ -16,3 +16,15 @@ node_modules
 
 # TypeScript incremental build cache
 tsconfig.tsbuildinfo
+
+# Credential artifacts — these contain live plaintext passwords.
+# Generate them locally with scripts/generate-logins-docx.py; never commit them.
+CHAK Timesheet Portal - Login Credentials.docx
+CHAK_Managerial_Logins.xlsx
+~$*.docx
+~$*.xlsx
+CHAK*Credentials*.docx
+CHAK*Logins*.xlsx
+
+# Package manager logs
+*.log
