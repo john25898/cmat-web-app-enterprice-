@@ -518,3 +518,56 @@ export async function upsertCollection(
     return added;
   });
 }
+
+/**
+ * Permanently remove records by id.
+ *
+ * This is the ONLY deleting path in the store, and it is deliberately narrow:
+ * the caller must name the exact ids, and the ids that were actually found are
+ * returned so the caller can report what changed. Union semantics on write mean
+ * nothing is ever removed by accident; this has to be asked for explicitly.
+ *
+ * Returns the ids that existed and were removed.
+ */
+export async function deleteRecords(
+  collection: Collection,
+  ids: string[],
+): Promise<string[]> {
+  const wanted = Array.from(
+    new Set(ids.map((id) => String(id ?? "").trim()).filter(Boolean)),
+  );
+  if (wanted.length === 0) return [];
+
+  return enqueue(async () => {
+    const existing = await readCollection(collection);
+    const present = new Set<string>();
+    for (const record of existing) {
+      const key = String((record as any)?.id ?? "");
+      if (key) present.add(key);
+    }
+    const target = wanted.filter((id) => present.has(id));
+    if (target.length === 0) return [];
+
+    if (REMOTE_ENABLED) {
+      // PostgREST: delete every row whose id is in the list.
+      const list = target.map((id) => `"${encodeURIComponent(id)}"`).join(",");
+      await remoteRequest(`${collection}?id=in.(${list})`, {
+        method: "DELETE",
+        headers: { prefer: "return=minimal" },
+      });
+      return target;
+    }
+
+    const doomed = new Set(target);
+    const kept = existing.filter(
+      (record) => !doomed.has(String((record as any)?.id ?? "")),
+    );
+
+    const file = fileFor(collection);
+    const tmp = `${file}.${process.pid}.tmp`;
+    await fs.writeFile(tmp, JSON.stringify(kept), "utf8");
+    await fs.rename(tmp, file);
+
+    return target;
+  });
+}

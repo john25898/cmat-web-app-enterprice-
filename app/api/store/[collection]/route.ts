@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
+  deleteRecords,
   describeStore,
   isCollection,
   readCollection,
@@ -13,8 +14,9 @@ import { READ_ONLY_ROLES, type AuthUser } from "@/lib/auth";
 // Auth is enforced by proxy.ts (see PUBLIC_API_PATHS there), so only a caller
 // holding a valid `chak_session` cookie can read or write.
 //
-//   GET  /api/store/<collection>              -> { records: [...] }
-//   POST /api/store/<collection> { records }  -> { ok, accepted }
+//   GET    /api/store/<collection>              -> { records: [...] }
+//   POST   /api/store/<collection> { records }  -> { ok, accepted }
+//   DELETE /api/store/<collection> { ids }      -> { ok, deleted: [...] }
 //
 // Reads are scoped to the caller: staff only get their own records, a facility
 // in-charge only gets their facility's, a county representative only gets
@@ -173,5 +175,70 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     ok: true,
     accepted,
     durable: describeStore().mode === "durable",
+  });
+}
+
+/**
+ * Permanently delete records by id.
+ *
+ * Restricted to Program HR: it is the only role that owns the record set as a
+ * whole. The caller has to name the exact ids (no filters, no "delete all"), so
+ * this cannot be used to wipe a collection by accident. DELETE is routed through
+ * the same store the app reads, which means it works whether the records sit in
+ * files or in the remote database — the reason the old file-only housekeeping
+ * task quietly removed nothing.
+ */
+export async function DELETE(req: NextRequest, ctx: Ctx) {
+  const { collection } = await ctx.params;
+
+  if (!isCollection(collection)) {
+    return NextResponse.json({ error: "Unknown collection." }, { status: 404 });
+  }
+
+  const user = await currentUser(req);
+  if (!user) {
+    return NextResponse.json(
+      { error: "Authentication required." },
+      { status: 401 },
+    );
+  }
+
+  if (user.role !== "program_hr") {
+    return NextResponse.json(
+      { error: "Only Program HR can delete records." },
+      { status: 403 },
+    );
+  }
+
+  let body: any;
+  try {
+    body = await req.json();
+  } catch {
+    return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
+  }
+
+  const ids = Array.isArray(body?.ids)
+    ? body.ids.map((id: unknown) => String(id ?? "").trim()).filter(Boolean)
+    : [];
+
+  if (ids.length === 0) {
+    return NextResponse.json(
+      { error: "Provide the ids to delete." },
+      { status: 400 },
+    );
+  }
+  if (ids.length > 50) {
+    return NextResponse.json(
+      { error: "Delete at most 50 records per request." },
+      { status: 413 },
+    );
+  }
+
+  const deleted = await deleteRecords(collection, ids);
+  return NextResponse.json({
+    ok: true,
+    deleted,
+    notFound: ids.filter((id: string) => !deleted.includes(id)),
+    remaining: (await readCollection(collection)).length,
   });
 }

@@ -33,6 +33,53 @@ die()  { printf '  ERROR: %s\n' "$*" >&2; exit 1; }
 
 stamp() { date -u +%Y%m%dT%H%M%SZ; }
 
+# Locate the directory the app is actually writing to.
+#
+# `DATA_DIR` comes from a workflow secret and is easy to get wrong; when it was
+# wrong, every data task found no file, printed a warning, exited 0 and the
+# workflow went green having changed nothing. So: trust DATA_DIR only when it
+# really holds a store, otherwise ask the service itself, then try the obvious
+# fallbacks. Callers must treat an empty result as fatal.
+discover_data_dir() {
+  if [ -f "$DATA_DIR/timesheets.json" ]; then
+    printf '%s' "$DATA_DIR"
+    return 0
+  fi
+
+  # The running unit's own environment is the source of truth for the app.
+  if command -v systemctl >/dev/null 2>&1; then
+    local from_unit
+    from_unit="$(systemctl show -p Environment "$SERVICE_NAME" 2>/dev/null \
+      | tr ' ' '\n' | sed -n 's/^CHAK_DATA_DIR=//p' | head -n1)"
+    if [ -n "${from_unit:-}" ] && [ -f "$from_unit/timesheets.json" ]; then
+      printf '%s' "$from_unit"
+      return 0
+    fi
+  fi
+
+  # A hand-written drop-in, for units that set the variable in a file.
+  local candidate
+  for candidate in "/etc/systemd/system/$SERVICE_NAME.service" \
+                   "/etc/systemd/system/$SERVICE_NAME.service.d"/*.conf \
+                   "/lib/systemd/system/$SERVICE_NAME.service"; do
+    [ -f "$candidate" ] || continue
+    local from_file
+    from_file="$(sed -n 's/^[[:space:]]*Environment=.*CHAK_DATA_DIR=\([^ "]*\).*/\1/p' "$candidate" | head -n1)"
+    if [ -n "${from_file:-}" ] && [ -f "$from_file/timesheets.json" ]; then
+      printf '%s' "$from_file"
+      return 0
+    fi
+  done
+
+  # Last resort: the in-repo default the app uses when CHAK_DATA_DIR is unset.
+  if [ -f "$REPO_DIR/.data/timesheets.json" ]; then
+    printf '%s' "$REPO_DIR/.data"
+    return 0
+  fi
+
+  return 1
+}
+
 # Copy one collection file into a fresh timestamped folder. Prints the path.
 snapshot() {
   local name="$1" src="$DATA_DIR/$name.json"
@@ -176,6 +223,21 @@ restart_and_wait() {
 log "housekeeping: $TASK"
 info "data dir : $DATA_DIR"
 info "repo     : $REPO_DIR @ $(git -C "$REPO_DIR" rev-parse --short HEAD 2>/dev/null || echo '?')"
+
+# Every task except a restart needs a real store. Resolve it now and refuse to
+# carry on without one, so a green run always means "found the data and acted on
+# it" rather than "looked in the wrong folder and gave up quietly".
+if [ "$TASK" != "restart-service" ]; then
+  resolved_data_dir="$(discover_data_dir || true)"
+  if [ -z "${resolved_data_dir:-}" ]; then
+    die "no store found. DATA_DIR=$DATA_DIR holds no timesheets.json, the $SERVICE_NAME unit does not set CHAK_DATA_DIR, and $REPO_DIR/.data has no store. Fix DATA_DIR in the workflow or set CHAK_DATA_DIR in the unit."
+  fi
+  if [ "$resolved_data_dir" != "$DATA_DIR" ]; then
+    warn "DATA_DIR=$DATA_DIR holds no store — using $resolved_data_dir instead"
+    DATA_DIR="$resolved_data_dir"
+    info "data dir : $DATA_DIR"
+  fi
+fi
 
 case "$TASK" in
 
