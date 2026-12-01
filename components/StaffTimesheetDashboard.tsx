@@ -23,6 +23,7 @@ import {
 import ChangePasswordButton from "@/components/ChangePasswordButton";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import type { AuthUser } from "@/lib/auth";
+import { PROJECTS, DEFAULT_PROJECT, OTHER_PROJECT } from "@/lib/projects";
 import {
   pushLeavesToBackend,
   pullLeavesFromBackend,
@@ -484,8 +485,14 @@ export default function StaffTimesheetDashboard({
   );
   const [activities, setActivities] = useState<TimesheetActivity[]>([]);
   const [showAddActivity, setShowAddActivity] = useState(false);
-  const [newProject, setNewProject] = useState("");
+  // Project is a dropdown so the name stays consistent on every record;
+  // the first entry (AFGHS-CHAK Daraja Project) is preselected.
+  const [newProject, setNewProject] = useState<string>(DEFAULT_PROJECT);
+  const [otherProject, setOtherProject] = useState("");
   const [newActivity, setNewActivity] = useState("");
+
+  const selectedProject =
+    newProject === OTHER_PROJECT ? otherProject.trim() : newProject;
 
   const [hourError, setHourError] = useState<string | null>(null);
 
@@ -744,19 +751,20 @@ export default function StaffTimesheetDashboard({
   };
 
   const handleAddActivity = () => {
-    if (!newProject.trim() || !newActivity.trim()) {
+    if (!selectedProject || !newActivity.trim()) {
       setToastMessage("Please enter both project and activity");
       return;
     }
     const newAct: TimesheetActivity = {
       id: "act_" + Date.now(),
-      project: newProject.trim(),
+      project: selectedProject,
       activity: newActivity.trim(),
       timeEntries: {},
     };
     const updated = [...activities, newAct];
     setActivities(updated);
-    setNewProject("");
+    setNewProject(DEFAULT_PROJECT);
+    setOtherProject("");
     setNewActivity("");
     setShowAddActivity(false);
     saveCurrentToStorage(updated);
@@ -1284,16 +1292,33 @@ export default function StaffTimesheetDashboard({
                         <label className="block text-[10px] font-semibold text-gray-500 uppercase mb-1">
                           Project
                         </label>
-                        <input
-                          type="text"
+                        <select
                           value={newProject}
                           onChange={(e) => setNewProject(e.target.value)}
-                          placeholder="Project name"
                           className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm focus:border-indigo-400 focus:outline-none"
-                          onKeyDown={(e) =>
-                            e.key === "Enter" && handleAddActivity()
-                          }
-                        />
+                        >
+                          {PROJECTS.map((project) => (
+                            <option key={project} value={project}>
+                              {project}
+                            </option>
+                          ))}
+                          <option value={OTHER_PROJECT}>
+                            Other (specify)…
+                          </option>
+                        </select>
+                        {newProject === OTHER_PROJECT && (
+                          <input
+                            type="text"
+                            value={otherProject}
+                            onChange={(e) => setOtherProject(e.target.value)}
+                            placeholder="Project name"
+                            autoFocus
+                            className="mt-2 w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm focus:border-indigo-400 focus:outline-none"
+                            onKeyDown={(e) =>
+                              e.key === "Enter" && handleAddActivity()
+                            }
+                          />
+                        )}
                       </div>
                       <div className="flex-1">
                         <label className="block text-[10px] font-semibold text-gray-500 uppercase mb-1">
@@ -1319,7 +1344,8 @@ export default function StaffTimesheetDashboard({
                       <button
                         onClick={() => {
                           setShowAddActivity(false);
-                          setNewProject("");
+                          setNewProject(DEFAULT_PROJECT);
+                          setOtherProject("");
                           setNewActivity("");
                         }}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-500 hover:bg-gray-50 transition-colors"
