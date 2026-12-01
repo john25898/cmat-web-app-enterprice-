@@ -92,9 +92,12 @@ drop_ids() {
 #
 # A record counts as test data when either:
 #   • its id starts with live_ / e2e_ / test_  (the automated probe records), or
-#   • it is a timesheet whose every activity project is literally "E2E Test"
-#     (the project name typed during the manual browser walkthrough).
-# A real submission matches neither, and everything it removes is printed.
+#   • it is a timesheet carrying ANY activity whose project is literally
+#     "E2E Test" (the name typed during the manual browser walkthrough).
+# Matching on any activity matters: a walkthrough often leaves a placeholder
+# project row next to the E2E one, and requiring every row to match missed the
+# record entirely. A real submission matches neither marker, and everything it
+# removes is printed.
 drop_e2e() {
   local name="$1" file="$DATA_DIR/$1.json"
   [ -f "$file" ] || { warn "$file does not exist — nothing to do"; return 0; }
@@ -114,12 +117,8 @@ drop_e2e() {
       const id = String(r.id ?? r.key ?? "");
       if (PREFIXES.some((p) => id.startsWith(p))) return true;
       const acts = Array.isArray(r.activities) ? r.activities : [];
-      return (
-        acts.length > 0 &&
-        acts.every(
-          (a) =>
-            String((a && a.project) || "").trim().toLowerCase() === MARKER,
-        )
+      return acts.some(
+        (a) => String((a && a.project) || "").trim().toLowerCase() === MARKER,
       );
     };
 

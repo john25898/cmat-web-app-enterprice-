@@ -11,8 +11,5 @@ export const PROJECTS = ["AFGHS-CHAK Daraja Project"] as const;
 
 export type ProjectName = (typeof PROJECTS)[number];
 
-/** Project preselected in the Add activity form. */
+/** Project prefilled in the Add activity form. */
 export const DEFAULT_PROJECT: ProjectName = "AFGHS-CHAK Daraja Project";
-
-/** Sentinel select value that reveals a free-text project input. */
-export const OTHER_PROJECT = "__other__";

@@ -23,7 +23,7 @@ import {
 import ChangePasswordButton from "@/components/ChangePasswordButton";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import type { AuthUser } from "@/lib/auth";
-import { PROJECTS, DEFAULT_PROJECT, OTHER_PROJECT } from "@/lib/projects";
+import { PROJECTS, DEFAULT_PROJECT } from "@/lib/projects";
 import {
   pushLeavesToBackend,
   pullLeavesFromBackend,
@@ -485,14 +485,12 @@ export default function StaffTimesheetDashboard({
   );
   const [activities, setActivities] = useState<TimesheetActivity[]>([]);
   const [showAddActivity, setShowAddActivity] = useState(false);
-  // Project is a dropdown so the name stays consistent on every record;
-  // the first entry (AFGHS-CHAK Daraja Project) is preselected.
+  // Project is prefilled with the project name and offers the known list as
+  // autocomplete, but stays a normal text input so it can always be typed.
   const [newProject, setNewProject] = useState<string>(DEFAULT_PROJECT);
-  const [otherProject, setOtherProject] = useState("");
   const [newActivity, setNewActivity] = useState("");
 
-  const selectedProject =
-    newProject === OTHER_PROJECT ? otherProject.trim() : newProject;
+  const selectedProject = newProject.trim();
 
   const [hourError, setHourError] = useState<string | null>(null);
 
@@ -764,7 +762,6 @@ export default function StaffTimesheetDashboard({
     const updated = [...activities, newAct];
     setActivities(updated);
     setNewProject(DEFAULT_PROJECT);
-    setOtherProject("");
     setNewActivity("");
     setShowAddActivity(false);
     saveCurrentToStorage(updated);
@@ -1292,33 +1289,37 @@ export default function StaffTimesheetDashboard({
                         <label className="block text-[10px] font-semibold text-gray-500 uppercase mb-1">
                           Project
                         </label>
-                        <select
+                        <input
+                          type="text"
+                          list="timesheet-project-options"
                           value={newProject}
                           onChange={(e) => setNewProject(e.target.value)}
+                          placeholder={DEFAULT_PROJECT}
                           className="w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm focus:border-indigo-400 focus:outline-none"
-                        >
+                          onKeyDown={(e) =>
+                            e.key === "Enter" && handleAddActivity()
+                          }
+                        />
+                        <datalist id="timesheet-project-options">
                           {PROJECTS.map((project) => (
-                            <option key={project} value={project}>
-                              {project}
-                            </option>
+                            <option key={project} value={project} />
                           ))}
-                          <option value={OTHER_PROJECT}>
-                            Other (specify)…
-                          </option>
-                        </select>
-                        {newProject === OTHER_PROJECT && (
-                          <input
-                            type="text"
-                            value={otherProject}
-                            onChange={(e) => setOtherProject(e.target.value)}
-                            placeholder="Project name"
-                            autoFocus
-                            className="mt-2 w-full rounded-lg border border-indigo-200 bg-white px-3 py-2 text-sm focus:border-indigo-400 focus:outline-none"
-                            onKeyDown={(e) =>
-                              e.key === "Enter" && handleAddActivity()
-                            }
-                          />
-                        )}
+                        </datalist>
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                          <span className="text-[10px] text-gray-500">
+                            Tap to fill:
+                          </span>
+                          {PROJECTS.map((project) => (
+                            <button
+                              key={project}
+                              type="button"
+                              onClick={() => setNewProject(project)}
+                              className="rounded-full border border-indigo-200 bg-white px-2 py-0.5 text-[10px] font-medium text-indigo-700 hover:bg-indigo-100 transition-colors"
+                            >
+                              {project}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                       <div className="flex-1">
                         <label className="block text-[10px] font-semibold text-gray-500 uppercase mb-1">
@@ -1345,7 +1346,6 @@ export default function StaffTimesheetDashboard({
                         onClick={() => {
                           setShowAddActivity(false);
                           setNewProject(DEFAULT_PROJECT);
-                          setOtherProject("");
                           setNewActivity("");
                         }}
                         className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm text-gray-500 hover:bg-gray-50 transition-colors"
