@@ -6,7 +6,8 @@ import {
   upsertCollection,
 } from "@/lib/server-store";
 import { readSessionToken, SESSION_COOKIE } from "@/lib/session";
-import type { AuthUser } from "@/lib/auth";
+import rosterData from "@/data/roster.json";
+import { READ_ONLY_ROLES, type AuthUser } from "@/lib/auth";
 
 // Shared data store for timesheets, leave requests and the staff mirror.
 // Auth is enforced by proxy.ts (see PUBLIC_API_PATHS there), so only a caller
@@ -15,9 +16,10 @@ import type { AuthUser } from "@/lib/auth";
 //   GET  /api/store/<collection>              -> { records: [...] }
 //   POST /api/store/<collection> { records }  -> { ok, accepted }
 //
-// Reads are scoped to the caller: staff only get their own records and a
-// facility in-charge only gets their facility's, while HR and finance roles
-// get the full pipeline they approve.
+// Reads are scoped to the caller: staff only get their own records, a facility
+// in-charge only gets their facility's, a county representative only gets
+// submitted records inside their own county, and HR and finance roles get the
+// full pipeline they approve.
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -29,6 +31,23 @@ function norm(value: unknown): string {
     .replace(/\s+/g, " ")
     .trim()
     .toLowerCase();
+}
+
+/** Facility → County, for legacy records that predate `staffCounty`. */
+const FACILITY_COUNTY: Record<string, string> = (() => {
+  const map: Record<string, string> = {};
+  Object.values(rosterData as unknown as Record<string, any>).forEach((u) => {
+    const facility = norm(u?.facility);
+    if (facility && u?.county && !map[facility]) map[facility] = norm(u.county);
+  });
+  return map;
+})();
+
+/** Resolve a timesheet's county from its own field, else its facility. */
+function countyOf(record: any): string {
+  const own = norm(record?.staffCounty);
+  if (own) return own;
+  return FACILITY_COUNTY[norm(record?.facility)] ?? "";
 }
 
 async function currentUser(req: NextRequest): Promise<AuthUser | null> {
@@ -56,6 +75,17 @@ function scopeForUser(
       const facility = norm(user.facility);
       if (!facility) return [];
       return records.filter((r) => norm(r?.facility) === facility);
+    }
+    case "county_rep": {
+      // Oversight only: their own county, and only records staff have already
+      // submitted. Drafts never leave the author's device, so a rep cannot see
+      // work in progress. The county comes from the signed session, not from
+      // the request, so it cannot be widened.
+      const county = norm(user.county);
+      if (!county) return [];
+      return records.filter(
+        (r) => norm(r?.status) !== "draft" && countyOf(r) === county,
+      );
     }
     default:
       // program_hr and finance approve across facilities.
@@ -102,6 +132,15 @@ export async function POST(req: NextRequest, ctx: Ctx) {
     return NextResponse.json(
       { error: "Authentication required." },
       { status: 401 },
+    );
+  }
+
+  // A read-only role must never be able to write through the API, even though
+  // its UI offers no write affordance.
+  if (READ_ONLY_ROLES.includes(user.role)) {
+    return NextResponse.json(
+      { error: "This role has read-only access." },
+      { status: 403 },
     );
   }
 
