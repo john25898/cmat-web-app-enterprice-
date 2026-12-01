@@ -2847,5 +2847,60 @@
     "phone": "",
     "idNumber": "",
     "passwordHash": "$2b$10$2aZ7fpxz3fDFIuxn6aiCQesHhYaTRBChpgdvx8sXll5JCFbfONVrS"
+  },
+  "countyrep.embu@chak.org": {
+    "email": "countyrep.embu@chak.org",
+    "role": "county_rep",
+    "name": "County Representative — Embu",
+    "facility": "",
+    "county": "Embu",
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$McisK72VEDEkk4..3dv8FOTudaZZAvHxxlIiTVGQqS/UyK6exNTx6"
+  },
+  "countyrep.meru@chak.org": {
+    "email": "countyrep.meru@chak.org",
+    "role": "county_rep",
+    "name": "County Representative — Meru",
+    "facility": "",
+    "county": "Meru",
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$ewPPqY4hCTAP4jfp5q5iiunGzP9nibNPfXhxkAN9Y3sRO8e1y2Jgy"
+  },
+  "countyrep.nyandarua@chak.org": {
+    "email": "countyrep.nyandarua@chak.org",
+    "role": "county_rep",
+    "name": "County Representative — Nyandarua",
+    "facility": "",
+    "county": "Nyandarua",
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$Y7dRpUJfTDECzUSkLEweBOEpH2TxPV1e9ehK1XrtzrwaAyEUWzhgu"
+  },
+  "countyrep.tharaka.nithi@chak.org": {
+    "email": "countyrep.tharaka.nithi@chak.org",
+    "role": "county_rep",
+    "name": "County Representative — Tharaka Nithi",
+    "facility": "",
+    "county": "Tharaka Nithi",
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$fyJqlgRimLpAqQQJ/DB/T.92BMh7D/46.PkWEqve1SeDBRZsRT1Ze"
+  },
+  "countyrep.nairobi@chak.org": {
+    "email": "countyrep.nairobi@chak.org",
+    "role": "county_rep",
+    "name": "County Representative — Nairobi",
+    "facility": "",
+    "county": "Nairobi",
+    "jobTitle": "County Representative",
+    "phone": "",
+    "idNumber": "",
+    "passwordHash": "$2b$10$CBOwBOCgi0qx7hGYrgLNTuqo3ZuXtLDz.AQbjGIGbFgIK4jAVMvEK"
   }
 }

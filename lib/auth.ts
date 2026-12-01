@@ -10,7 +10,22 @@
  * repository (github.com/john25898/CMAT). This app is now timesheets only.
  */
 
-export type UserRole = "staff" | "facility_incharge" | "program_hr" | "finance";
+export type UserRole =
+  | "staff"
+  | "facility_incharge"
+  | "county_rep"
+  | "program_hr"
+  | "finance";
+
+/**
+ * County Representatives are an OVERSIGHT role, not an approval step.
+ *
+ * Timesheets flow Staff → Facility In-Charge → Program HR → Finance. A county
+ * rep can open any timesheet that has already been submitted by staff in their
+ * own county, but they cannot approve, return, sign or forward anything. Nothing
+ * is ever routed to them — they only watch.
+ */
+export const READ_ONLY_ROLES: UserRole[] = ["county_rep"];
 
 export interface AuthUser {
   email: string;
@@ -27,6 +42,7 @@ export interface AuthUser {
 export const SECURED_ROLES: UserRole[] = [
   "staff",
   "facility_incharge",
+  "county_rep",
   "program_hr",
   "finance",
 ];
@@ -34,6 +50,7 @@ export const SECURED_ROLES: UserRole[] = [
 export const ROLE_LABELS: Record<UserRole, string> = {
   staff: "Staff",
   facility_incharge: "Facility In-Charge",
+  county_rep: "County Representative",
   program_hr: "Program HR",
   finance: "Finance",
 };

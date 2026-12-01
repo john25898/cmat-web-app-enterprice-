@@ -20,6 +20,7 @@ on:
         options:
           - store-status
           - remove-test-records
+          - remove-e2e-records
           - restart-service
           - backup-store
 

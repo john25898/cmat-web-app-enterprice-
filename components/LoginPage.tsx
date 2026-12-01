@@ -9,46 +9,107 @@ interface LoginPageProps {
   onLogin: (user: AuthUser) => void;
 }
 
+/**
+ * Which kind of failure a message describes.
+ *
+ * `credentials` means the server actively rejected the password. `server` means
+ * the request never reached the credential check (5xx, gateway error, timeout),
+ * so it says nothing about whether the password was right. The two must never be
+ * shown with the same wording: telling someone their password is wrong when the
+ * box is simply busy sends them to Program HR for a reset they do not need.
+ */
+type ErrorKind = "credentials" | "server";
+
+interface LoginAttempt {
+  status: number;
+  payload: { user?: AuthUser; error?: string } | null;
+}
+
+/** One login request, with a hard timeout so a hung box cannot hang the form. */
+async function attemptLogin(
+  email: string,
+  password: string,
+): Promise<LoginAttempt> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 20000);
+  try {
+    // Credentials are verified on the server against bcrypt hashes. The signed
+    // session arrives as an HttpOnly cookie, so nothing sensitive is stored in
+    // or readable from the browser.
+    const response = await fetch("/api/auth/login", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password }),
+      signal: controller.signal,
+    });
+
+    const payload = (await response.json().catch(() => null)) as {
+      user?: AuthUser;
+      error?: string;
+    } | null;
+
+    return { status: response.status, payload };
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export default function LoginPage({ onLogin }: LoginPageProps) {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [errorKind, setErrorKind] = useState<ErrorKind>("credentials");
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const showError = (message: string, kind: ErrorKind) => {
+    setError(message);
+    setErrorKind(kind);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setError("");
 
     if (!email || !password) {
-      setError("Please fill in all fields");
+      showError("Please fill in all fields", "credentials");
       return;
     }
 
     if (!email.includes("@")) {
-      setError("Please enter a valid email address");
+      showError("Please enter a valid email address", "credentials");
       return;
     }
 
     setIsSubmitting(true);
     try {
-      // Credentials are verified on the server against bcrypt hashes. The
-      // signed session arrives as an HttpOnly cookie, so nothing sensitive is
-      // stored in or readable from the browser.
-      const response = await fetch("/api/auth/login", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email, password }),
-      });
+      let attempt = await attemptLogin(email, password);
 
-      const payload = (await response.json().catch(() => null)) as {
-        user?: AuthUser;
-        error?: string;
-      } | null;
+      // The origin occasionally returns 502/504 under load, or a gateway error
+      // page that is not JSON. Retrying once transparently turns most of those
+      // into a successful sign-in instead of a scary message.
+      if (attempt.status >= 500 || attempt.status === 0) {
+        await new Promise((resolve) => setTimeout(resolve, 1200));
+        attempt = await attemptLogin(email, password);
+      }
 
-      if (!response.ok || !payload?.user) {
-        setError(
+      const { status, payload } = attempt;
+
+      // A definite rejection from the credential check.
+      if (status === 400 || status === 401 || status === 403) {
+        showError(
           payload?.error ??
             "Invalid username or password. Check your credentials or contact Program HR.",
+          "credentials",
+        );
+        return;
+      }
+
+      // Anything else, or a 200 with no user, is a server-side problem.
+      if (status >= 500 || !payload?.user) {
+        showError(
+          `The portal is temporarily unavailable (server error ${status}). ` +
+            `Your password was not rejected — please try again in a minute.`,
+          "server",
         );
         return;
       }
@@ -58,8 +119,9 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
       // Fire-and-forget; login itself is completely unaffected.
       pushStaffToBackend();
     } catch {
-      setError(
+      showError(
         "Unable to reach the server. Check your connection and try again.",
+        "server",
       );
     } finally {
       setIsSubmitting(false);
@@ -85,9 +147,16 @@ export default function LoginPage({ onLogin }: LoginPageProps) {
         {/* Login Card */}
         <div className="rounded-2xl border border-gray-100 bg-white p-8 shadow-lg shadow-gray-200/50">
           <form onSubmit={handleSubmit} className="space-y-5">
-            {/* Error */}
+            {/* Error — styled by kind, so a busy server never looks like a
+                wrong password. */}
             {error && (
-              <div className="rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700">
+              <div
+                className={
+                  errorKind === "server"
+                    ? "rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800"
+                    : "rounded-xl border border-red-100 bg-red-50 px-4 py-3 text-sm text-red-700"
+                }
+              >
                 {error}
               </div>
             )}

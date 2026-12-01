@@ -7,7 +7,8 @@
 #   ssh test@<box> "TASK=store-status bash -s" < deploy/housekeeping.sh
 #
 # ── Environment ────────────────────────────────────────────────────────────
-#   TASK          store-status | remove-test-records | restart-service | backup-store
+#   TASK          store-status | remove-test-records | remove-e2e-records |
+#                 restart-service | backup-store
 #   DATA_DIR      /opt/timesheets-data    (the store's CHAK_DATA_DIR)
 #   REPO_DIR      /opt/timesheets         (used for the git sha in the summary)
 #   SERVICE_NAME  timesheets
@@ -86,6 +87,76 @@ drop_ids() {
   ' "$file" "$prefix"
 }
 
+# Drop end-to-end test records, identified by unambiguous markers only.
+# Usage: drop_e2e <collection>
+#
+# A record counts as test data when either:
+#   • its id starts with live_ / e2e_ / test_  (the automated probe records), or
+#   • it is a timesheet whose every activity project is literally "E2E Test"
+#     (the project name typed during the manual browser walkthrough).
+# A real submission matches neither, and everything it removes is printed.
+drop_e2e() {
+  local name="$1" file="$DATA_DIR/$1.json"
+  [ -f "$file" ] || { warn "$file does not exist — nothing to do"; return 0; }
+
+  local bak
+  bak="$(snapshot "$name")" || return 1
+  info "snapshot : $bak"
+
+  node -e '
+    const fs = require("fs");
+    const file = process.argv[1];
+    const PREFIXES = ["live_", "e2e_", "test_"];
+    const MARKER = "e2e test";
+
+    const isTest = (r) => {
+      if (!r || typeof r !== "object") return false;
+      const id = String(r.id ?? r.key ?? "");
+      if (PREFIXES.some((p) => id.startsWith(p))) return true;
+      const acts = Array.isArray(r.activities) ? r.activities : [];
+      return (
+        acts.length > 0 &&
+        acts.every(
+          (a) =>
+            String((a && a.project) || "").trim().toLowerCase() === MARKER,
+        )
+      );
+    };
+
+    const rows = JSON.parse(fs.readFileSync(file, "utf8"));
+    if (!Array.isArray(rows)) {
+      console.error("  not a JSON array — refusing to touch it");
+      process.exit(1);
+    }
+
+    const kept = [], dropped = [];
+    for (const r of rows) (isTest(r) ? dropped : kept).push(r);
+
+    if (!dropped.length) {
+      console.log("  matched   : 0 (nothing changed)");
+      process.exit(0);
+    }
+
+    const tmp = file + ".tmp";
+    fs.writeFileSync(tmp, JSON.stringify(kept), "utf8");
+    fs.renameSync(tmp, file);
+
+    console.log("  matched   : " + dropped.length + " -> removed");
+    for (const r of dropped) {
+      const who = r.staffEmail || r.email || "(no email)";
+      const what = r.leaveType || r.project || (r.activities && r.activities[0] && r.activities[0].project) || "";
+      console.log(
+        "              " + String(r.id ?? r.key) +
+        "  " + who +
+        "  " + (r.status || "?") +
+        (r.year != null ? "  " + r.year + "-" + String(Number(r.month) + 1).padStart(2, "0") : "") +
+        (what ? "  [" + what + "]" : ""),
+      );
+    }
+    console.log("  remaining : " + kept.length);
+  ' "$file"
+}
+
 restart_and_wait() {
   log "Restarting $SERVICE_NAME"
   if ! sudo -n systemctl restart "$SERVICE_NAME"; then
@@ -141,6 +212,23 @@ case "$TASK" in
     restart_and_wait || die "cleanup done on disk but the restart failed — run the restart-service task"
     ;;
 
+  remove-e2e-records)
+    # Removes records created by the end-to-end walkthroughs and NOTHING else.
+    # A record is test data only when one of these unambiguous markers matches:
+    #   • its id starts with live_ / e2e_ / test_   (the probe records)
+    #   • every activity project on a timesheet is literally "E2E Test"
+    #     (the project name typed during the manual walkthrough)
+    # Real submissions never match either, and a snapshot is taken first.
+    log "Removing end-to-end test records"
+    for c in $COLLECTIONS; do
+      info "$c"
+      drop_e2e "$c"
+    done
+    log "Counts after cleanup"
+    for c in $COLLECTIONS; do info "$c: $(count_of "$c")"; done
+    restart_and_wait || die "cleanup done on disk but the restart failed — run the restart-service task"
+    ;;
+
   restart-service)
     restart_and_wait
     ;;
@@ -161,7 +249,7 @@ case "$TASK" in
     ;;
 
   *)
-    die "unknown TASK '$TASK' (expected one of: store-status, remove-test-records, restart-service, backup-store)"
+    die "unknown TASK '$TASK' (expected one of: store-status, remove-test-records, remove-e2e-records, restart-service, backup-store)"
     ;;
 esac
 

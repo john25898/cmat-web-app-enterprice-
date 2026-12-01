@@ -10,20 +10,35 @@ Staff timesheet capture, leave requests and multi-level approval workflow for CH
 
 ## Roles
 
-There are four roles. Users sign in with **only their email and password** — there is no
+There are five roles. Users sign in with **only their email and password** — there is no
 role picker. The server looks up the account and derives the role, facility and county
 from it, so a person cannot claim a role they do not hold.
 
-| Role                   | Purpose                                                      |
-| ---------------------- | ------------------------------------------------------------ |
-| **Staff**              | Fill in and submit daily/monthly timesheets, request leave   |
-| **Facility In-Charge** | Review and first-level approve timesheets for their facility |
-| **Program HR**         | Final approval, employee master data and HR change requests  |
-| **Finance**            | Payroll-facing view of approved timesheets                   |
+| Role                      | Purpose                                                             |
+| ------------------------- | ------------------------------------------------------------------- |
+| **Staff**                 | Fill in and submit daily/monthly timesheets, request leave          |
+| **Facility In-Charge**    | Review and first-level approve timesheets for their facility        |
+| **Program HR**            | Final approval, employee master data and HR change requests         |
+| **Finance**               | Payroll-facing view of approved timesheets                          |
+| **County Representative** | Oversight only — reads timesheets already submitted in their county |
 
 Role definitions live in `lib/auth.ts` (`UserRole`, `SECURED_ROLES`, `ROLE_LABELS`).
-The 259 credentials live in `data/users.json`; `data/roster.json` is a client-safe
+The 264 credentials live in `data/users.json`; `data/roster.json` is a client-safe
 mirror of the same people **without** any password material.
+
+### The County Representative is not an approval step
+
+The approval chain is **Staff → Facility In-Charge → Program HR → Finance**. A County
+Representative sits outside that chain entirely:
+
+- Nothing is ever routed, emailed or forwarded to them.
+- They see **only timesheets that staff have already submitted** (drafts are invisible)
+  **in their own county**, and they can open and download those records.
+- They cannot approve, return, sign, edit or forward anything — there are no such
+  controls on their screens and no write path in `components/CountyRepDashboard.tsx`.
+
+County reps are created one per county with staff in the roster, at
+`countyrep.<county>@chak.org` (see `scripts/add-county-reps.mjs`).
 
 ---
 

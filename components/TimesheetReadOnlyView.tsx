@@ -10,6 +10,7 @@ import {
   AlertCircle,
   CheckCircle,
   FileText,
+  Eye,
 } from "lucide-react";
 import { downloadTimesheetPDF } from "@/lib/timesheetDownload";
 import { exportTimesheetReport } from "@/lib/utils";
@@ -20,7 +21,7 @@ import type { TimesheetSubmission } from "./StaffTimesheetDashboard";
 interface TimesheetReadOnlyViewProps {
   submission: TimesheetSubmission;
   onClose: () => void;
-  role: "facility_incharge" | "program_hr" | "finance";
+  role: "facility_incharge" | "county_rep" | "program_hr" | "finance";
   onApprove?: () => void;
   onReturn?: (feedback: string) => void;
 }
@@ -182,12 +183,16 @@ export default function TimesheetReadOnlyView({
       ? "from-indigo-50 to-white"
       : role === "finance"
         ? "from-sky-50 to-white"
-        : "from-emerald-50 to-white";
+        : role === "county_rep"
+          ? "from-violet-50 to-white"
+          : "from-emerald-50 to-white";
 
   // ── Check if this role can act ──
-  // Finance is strictly read-only — it never approves or returns.
+  // Finance and County Representative are strictly read-only — neither ever
+  // approves or returns. The county rep is an oversight role: records are seen
+  // after staff submit them and nothing is routed to them for a decision.
   const canActOn =
-    role === "finance"
+    role === "finance" || role === "county_rep"
       ? false
       : role === "facility_incharge"
         ? submission.status === "pending"
@@ -636,7 +641,9 @@ export default function TimesheetReadOnlyView({
           </div>
 
           {/* ── Pre-approval Chain Info (role-specific) ── */}
-          {role === "program_hr" && (
+          {/* The county rep sees this purely as context: who reviewed the
+              record, without any ability to act on it. */}
+          {(role === "program_hr" || role === "county_rep") && (
             <div className="space-y-2">
               {submission.reviewedBy && (
                 <div className="rounded-lg bg-indigo-50 border border-indigo-200 p-3">
@@ -727,45 +734,53 @@ export default function TimesheetReadOnlyView({
         )}
 
         {/* Already processed badge */}
-        {!canActOn && submission.status !== "pending" && (
-          <div className="flex shrink-0 items-center gap-2 border-t border-gray-100 px-6 py-4 bg-gray-50/50">
-            {submission.status === "facility_approved" &&
-            role === "facility_incharge" ? (
-              <>
-                <Check className="h-4 w-4 text-indigo-600" />
-                <span className="text-sm font-medium text-indigo-700">
-                  You already approved this timesheet
-                </span>
-              </>
-            ) : submission.status === "approved" && role === "program_hr" ? (
-              <>
-                <Check className="h-4 w-4 text-green-600" />
-                <span className="text-sm font-medium text-green-700">
-                  HR Approved - Final
-                </span>
-              </>
-            ) : submission.status === "approved" ? (
-              <>
-                <Check className="h-4 w-4 text-green-600" />
-                <span className="text-sm font-medium text-green-700">
-                  Fully Approved
-                </span>
-              </>
-            ) : submission.status === "returned" ? (
-              <>
-                <RotateCcw className="h-4 w-4 text-red-500" />
-                <span className="text-sm font-medium text-red-700">
-                  Returned
-                </span>
-                {submission.reviewFeedback && (
-                  <span className="text-xs text-gray-400">
-                    &mdash; {submission.reviewFeedback}
+        {!canActOn &&
+          (role === "county_rep" || submission.status !== "pending") && (
+            <div className="flex shrink-0 items-center gap-2 border-t border-gray-100 px-6 py-4 bg-gray-50/50">
+              {role === "county_rep" ? (
+                <>
+                  <Eye className="h-4 w-4 text-violet-600" />
+                  <span className="text-sm font-medium text-violet-700">
+                    View only — county oversight
                   </span>
-                )}
-              </>
-            ) : null}
-          </div>
-        )}
+                </>
+              ) : submission.status === "facility_approved" &&
+                role === "facility_incharge" ? (
+                <>
+                  <Check className="h-4 w-4 text-indigo-600" />
+                  <span className="text-sm font-medium text-indigo-700">
+                    You already approved this timesheet
+                  </span>
+                </>
+              ) : submission.status === "approved" && role === "program_hr" ? (
+                <>
+                  <Check className="h-4 w-4 text-green-600" />
+                  <span className="text-sm font-medium text-green-700">
+                    HR Approved - Final
+                  </span>
+                </>
+              ) : submission.status === "approved" ? (
+                <>
+                  <Check className="h-4 w-4 text-green-600" />
+                  <span className="text-sm font-medium text-green-700">
+                    Fully Approved
+                  </span>
+                </>
+              ) : submission.status === "returned" ? (
+                <>
+                  <RotateCcw className="h-4 w-4 text-red-500" />
+                  <span className="text-sm font-medium text-red-700">
+                    Returned
+                  </span>
+                  {submission.reviewFeedback && (
+                    <span className="text-xs text-gray-400">
+                      &mdash; {submission.reviewFeedback}
+                    </span>
+                  )}
+                </>
+              ) : null}
+            </div>
+          )}
       </div>
     </div>
   );
